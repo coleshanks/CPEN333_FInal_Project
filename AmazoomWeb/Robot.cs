@@ -26,6 +26,11 @@ namespace AmazoomWeb
 
 		public static void movement()
         {
+			// if robot is in first row, can move left, right and down
+			// if robot is in last row, can move left, right and up
+			// if robot is in middle rows, can only move up or down
+			// this is assuming the layout is always like in the diagram in the project description
+			// and different warehouses only vary in number of rows and columns they have.
         }
 
 		public static void grabItem(Item ItemTaken)
