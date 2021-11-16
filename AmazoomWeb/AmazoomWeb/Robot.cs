@@ -35,7 +35,7 @@ namespace AmazoomWeb
 		 */
 		public static void movement(int targetRow, int targetColumn)
         {
-			while (targetColumn != currentColumn && targetRow != currentRow)
+			while (targetColumn != currentColumn || targetRow != currentRow)
 			{
 				if (currentColumn == targetColumn) // robot already in same column as item
 				{
