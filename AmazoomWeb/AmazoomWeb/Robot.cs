@@ -14,38 +14,76 @@ namespace AmazoomWeb
 	public class Robot
 	{
 		int robotID = 0;
-		int xLocation = 0;
-		int yLocation = 0;
+		static int currentRow = 1;
+		static int currentColumn = 1;
 		static int weightCapacity = 0;
-		static List<Item> ItemList = new List<Item>();
+		static List<Item> ItemsPicked = new List<Item>();
+		static int maxRow = 1; // Warehouse max size
+		static int maxColumn = 1; // Warehouse max size
 
-		public Robot(int IDValue)
+		public Robot(int IDValue, Warehouse warehouseID)
 		{
 			robotID = IDValue;
+			maxColumn = warehouseID.xDim;
+			maxRow = warehouseID.yDim;
 		}
 
-		public static void movement()
+		/*
+		 * Method that matches current location to target location
+		 * @param targetRow row to be reached
+		 * @param targetColumn column to be reached
+		 */
+		public static void movement(int targetRow, int targetColumn)
         {
-			// if robot is in first row, can move left, right and down
-			// if robot is in last row, can move left, right and up
-			// if robot is in middle rows, can only move up or down
-			// this is assuming the layout is always like in the diagram in the project description
-			// and different warehouses only vary in number of rows and columns they have.
+			while (targetColumn != currentColumn && targetRow != currentRow)
+			{
+				if (currentColumn == targetColumn) // robot already in same column as item
+				{
+					if (currentRow < targetRow)
+						currentRow++;
+					else
+						currentRow--;
+				}
+				else if (currentRow == maxRow || currentRow == 1) // robot reached end of shelves, need to reach correct column
+				{
+					if (currentColumn < targetColumn)
+						currentColumn++;
+					else
+						currentColumn--;
+				}
+				else // need to reach end of shelves
+				{
+					if (currentRow > maxRow / 2)
+						currentRow++;
+					else
+						currentRow--;
+                }
+            }
         }
 
-		public static void grabItem(Item ItemTaken)
+		/*
+		 * Method that moves the robot to grab an item
+		 * @param ItemTaken item to be taken by the robot
+		 * @returns false if the item would exceed weight limit of robot, true if the item was grabbed
+		 */
+		public static bool grabItem(Item ItemTaken)
 		{
 			if (weightCapacity + ItemTaken.weight > 3)
 			{
-				return;
-			}
-			else
-			{
-				ItemList.Add(ItemTaken);
-				weightCapacity = weightCapacity + ItemTaken.weight;
+				return false;
 			}
 
+			int targetcolumn = ItemTaken.location.column - 'A' + 1;
+			int targetrow = ItemTaken.location.row;
+
+			movement(targetrow, targetcolumn);
+	
+			ItemsPicked.Add(ItemTaken);
+			weightCapacity = weightCapacity + ItemTaken.weight;
+
+			return true;
 		}
+
 		public static void loadItem()
 		{
 
