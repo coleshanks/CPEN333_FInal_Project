@@ -14,18 +14,21 @@ namespace AmazoomWeb
 	public class Robot
 	{
 		int robotID = 0;
-		static int currentRow = 1;
-		static int currentColumn = 1;
+		static int currentRow = 0;//start at origin 0,0
+		static int currentColumn = 0; //start at origin 0,0
 		static int weightCapacity = 0;
 		static List<Item> ItemsPicked = new List<Item>();
 		static int maxRow = 1; // Warehouse max size
 		static int maxColumn = 1; // Warehouse max size
+		static Battery robotBattery;
+		
 
 		public Robot(int IDValue, Warehouse warehouseID)
 		{
 			robotID = IDValue;
 			maxColumn = warehouseID.xDim;
 			maxRow = warehouseID.yDim;
+			robotBattery = new Battery(warehouseID.xDim, warehouseID.yDim);
 		}
 
 		/*
@@ -34,6 +37,24 @@ namespace AmazoomWeb
 		 * @param targetColumn column to be reached
 		 */
 		public static void movement(int targetRow, int targetColumn)
+        {
+			if (targetColumn + targetRow > robotBattery.BatteryCapacity) // not enough battery
+			{
+				dockRobot();
+			}
+			else
+			{
+                if (targetColumn == /*some data value in hash*/ && targetRow > /*some value in hash*/)
+                {
+					dockRobot();
+                }
+                else
+                {
+					robotInMotion(targetRow, targetColumn);
+                }
+			}
+        }
+		public static void robotInMotion(int targetRow, int targetColumn)
         {
 			while (targetColumn != currentColumn || targetRow != currentRow)
 			{
@@ -57,8 +78,15 @@ namespace AmazoomWeb
 						currentRow++;
 					else
 						currentRow--;
-                }
-            }
+				}
+				robotBattery.BatteryUse();
+			}
+		}
+
+		public static void dockRobot()
+        {
+			//move to dock station
+			robotBattery.BatteryCharge();
         }
 
 		/*
