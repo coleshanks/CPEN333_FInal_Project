@@ -15,9 +15,9 @@ namespace AmazoomWeb
     {
         public int BatteryCapacity = 10;
         
-        public Battery()
+        public Battery(int xdim, int ydim)
         {
-            
+            BatteryCapacity = xdim + ydim;
         }
 
         public void BatteryCharge()

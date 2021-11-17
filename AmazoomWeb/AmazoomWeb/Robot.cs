@@ -58,34 +58,46 @@ namespace AmazoomWeb
         {
 			while (targetColumn != currentColumn || targetRow != currentRow)
 			{
-				if (currentColumn == targetColumn) // robot already in same column as item
-				{
-					if (currentRow < targetRow)
-						currentRow++;
-					else
-						currentRow--;
-				}
-				else if (currentRow == maxRow || currentRow == 1) // robot reached end of shelves, need to reach correct column
-				{
-					if (currentColumn < targetColumn)
-						currentColumn++;
-					else
-						currentColumn--;
-				}
-				else // need to reach end of shelves
-				{
-					if (currentRow > maxRow / 2)
-						currentRow++;
-					else
-						currentRow--;
-				}
-				robotBattery.BatteryUse();
+					if (currentColumn == targetColumn) // robot already in same column as item
+					{
+						if (currentRow < targetRow)
+							currentRow++;
+						else
+							currentRow--;
+					}
+					else if (currentRow == maxRow || currentRow == 1) // robot reached end of shelves, need to reach correct column
+					{
+						if (currentColumn < targetColumn)
+							currentColumn++;
+						else
+							currentColumn--;
+					}
+					else // need to reach end of shelves
+					{
+						if (currentRow > maxRow / 2)
+							currentRow++;
+						else
+							currentRow--;
+					}
+					robotBattery.BatteryUse();
 			}
 		}
 
 		public static void dockRobot()
         {
-			//move to dock station
+			if(currentColumn > 0 && currentRow > 0)//move to dock station
+			{
+				robotInMotion(currentColumn, maxRow-1);
+				if (maxRow == /*a robot in hash row value */) {
+					while (currentColumn == /*robot in return column value*/)//do nothing
+					{
+					}
+				}
+				robotInMotion(0, currentRow); //go left
+				//unload into truck
+				robotInMotion(0, 0);
+            }
+			
 			robotBattery.BatteryCharge();
         }
 
