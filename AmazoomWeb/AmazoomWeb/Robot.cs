@@ -18,8 +18,8 @@ namespace AmazoomWeb
 		static int currentColumn = 0; //start at origin 0,0
 		static int weightCapacity = 0;
 		static List<Item> ItemsPicked = new List<Item>();
-		static int maxRow = 1; // Warehouse max size
-		static int maxColumn = 1; // Warehouse max size
+		static int maxRow = 0; // Warehouse max size
+		static int maxColumn = 0; // Warehouse max size
 		static Battery robotBattery;
 		static int numberOfTrucks = 10;
 		public static TruckQueue QueueofTrucks = new TruckQueue(numberOfTrucks);
@@ -91,14 +91,14 @@ namespace AmazoomWeb
         {
 			if(currentColumn > 0 && currentRow > 0)//move to dock station
 			{
-				robotInMotion(currentColumn, maxRow-1);
+				robotInMotion(maxRow-1, currentColumn);
 				if (maxRow == /*a robot in hash row value */) {
 					while (currentColumn == /*robot in return column value*/)//do nothing
 					{
 					}
 				}
-				robotInMotion(0, currentRow); //go left
-				for (truckIndex = 0; truckIndex < numberOfTrucks; truckIndex++) {
+				robotInMotion(currentRow,0); //go left
+				for (truckIndex = 0; truckIndex < numberOfTrucks; truckIndex++) {//waits for truck
 					if (loadItem(QueueofTrucks.TruckList.Peek()) == false)
 					{
 						Truck holderTruck = QueueofTrucks.TruckList.Peek();
@@ -107,6 +107,11 @@ namespace AmazoomWeb
 					}
 					else
 					{
+
+						QueueofTrucks.TruckList.Peek().truckWeightCapacity += ItemsPicked[0].weight;
+						QueueofTrucks.TruckList.Peek().truckVolumeaCapacity += ItemsPicked[0].volume;
+						ItemsPicked.RemoveAt(0);
+
 						robotInMotion(0, 0);
 					}
 				}
