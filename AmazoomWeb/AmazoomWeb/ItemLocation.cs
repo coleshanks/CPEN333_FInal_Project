@@ -19,8 +19,7 @@ namespace AmazoomWeb
 
 		/* 
 		 * The method generates a random location for the item
-		 * @param xDim length of the warehouse (number of columns)
-		 * @param yDim width of the warehouse (number of rows)
+		 * @param warehouseID gives the dimension of the warehouse
 		 */
 		public ItemLocation(Warehouse warehouseID)
         {
