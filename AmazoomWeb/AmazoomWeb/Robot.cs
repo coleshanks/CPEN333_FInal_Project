@@ -21,6 +21,10 @@ namespace AmazoomWeb
 		static int maxRow = 1; // Warehouse max size
 		static int maxColumn = 1; // Warehouse max size
 		static Battery robotBattery;
+		static int numberOfTrucks = 10;
+		public static TruckQueue QueueofTrucks = new TruckQueue(numberOfTrucks);
+		public static int truckIndex = 0;
+		static int lastIndex = 0;
 		
 
 		public Robot(int IDValue, Warehouse warehouseID)
@@ -94,8 +98,18 @@ namespace AmazoomWeb
 					}
 				}
 				robotInMotion(0, currentRow); //go left
-				//unload into truck
-				robotInMotion(0, 0);
+				for (truckIndex = 0; truckIndex < numberOfTrucks; truckIndex++) {
+					if (loadItem(QueueofTrucks.TruckList.Peek()) == false)
+					{
+						Truck holderTruck = QueueofTrucks.TruckList.Peek();
+						holderTruck.SendForDelivery(holderTruck);
+						QueueofTrucks.TruckList.Dequeue();
+					}
+					else
+					{
+						robotInMotion(0, 0);
+					}
+				}
             }
 			
 			robotBattery.BatteryCharge();
@@ -106,12 +120,8 @@ namespace AmazoomWeb
 		 * @param ItemTaken item to be taken by the robot
 		 * @returns false if the item would exceed weight limit of robot, true if the item was grabbed
 		 */
-		public static bool grabItem(Item ItemTaken)
+		public static void grabItem(Item ItemTaken)
 		{
-			if (weightCapacity + ItemTaken.weight > 3)
-			{
-				return false;
-			}
 
 			int targetcolumn = ItemTaken.location.column - 'A' + 1;
 			int targetrow = ItemTaken.location.row;
@@ -119,14 +129,22 @@ namespace AmazoomWeb
 			movement(targetrow, targetcolumn);
 	
 			ItemsPicked.Add(ItemTaken);
-			weightCapacity = weightCapacity + ItemTaken.weight;
 
-			return true;
 		}
 
-		public static void loadItem()
+		public static bool loadItem(Truck DeliveryTruck)
 		{
 
+			if (DeliveryTruck.truckWeightCapacity + ItemsPicked[0].weight <= DeliveryTruck.maxWeight &&
+				DeliveryTruck.truckVolumeaCapacity + ItemsPicked[0].volume <= DeliveryTruck.maxVolume)
+			{
+				DeliveryTruck.TruckItems.Add(ItemsPicked[0]);
+			}
+            else
+            {
+				return false;
+            }
+			return true;
 		}
 	}
 }
