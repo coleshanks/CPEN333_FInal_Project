@@ -13,7 +13,7 @@ namespace AmazoomWeb
 {
 	public class Robot
 	{
-		int robotID = 0;
+		static int robotID = 0;
 		static int currentRow = 0;//start at origin 0,0
 		static int currentColumn = 0; //start at origin 0,0
 		static int weightCapacity = 0;
@@ -25,6 +25,7 @@ namespace AmazoomWeb
 		public static TruckQueue QueueofTrucks = new TruckQueue(numberOfTrucks);
 		public static int truckIndex = 0;
 		static int lastIndex = 0;
+		int[] Coordinate = new int[2];
 		
 
 		public Robot(int IDValue, Warehouse warehouseID)
@@ -40,26 +41,38 @@ namespace AmazoomWeb
 		 * @param targetRow row to be reached
 		 * @param targetColumn column to be reached
 		 */
-		public static void movement(int targetRow, int targetColumn)
+		public static bool movement(int targetRow, int targetColumn, Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord)
         {
 			if (targetColumn + targetRow > robotBattery.BatteryCapacity) // not enough battery
 			{
-				dockRobot();
+				dockRobot(RobotDictionaryXCoord, RobotDictionaryYcoord);
+				return false;
 			}
 			else
 			{
-                if (targetColumn == /*some data value in hash*/ && targetRow > /*some value in hash*/)
-                {
-					dockRobot();
-                }
-                else
-                {
-					robotInMotion(targetRow, targetColumn);
-                }
+				if (RobotDictionaryXCoord.ContainsValue(targetColumn))
+				{
+					int keyHolderMovement = RobotDictionaryXCoord.FirstOrDefault(x => x.Value == targetColumn).Key;
+					if (targetRow > RobotDictionaryYcoord[keyHolderMovement])//if there is another robot in the way
+					{
+						dockRobot(RobotDictionaryXCoord, RobotDictionaryYcoord);
+					}
+					else
+					{
+						robotInMotion(targetRow, targetColumn, RobotDictionaryXCoord, RobotDictionaryYcoord);
+					}
+					return true;
+				}
+				else
+				{
+					robotInMotion(targetRow, targetColumn, RobotDictionaryXCoord, RobotDictionaryYcoord);
+				}
+				return true;
+
 			}
         }
-		public static void robotInMotion(int targetRow, int targetColumn)
-        {
+		public static void robotInMotion(int targetRow, int targetColumn, Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord)
+		{
 			while (targetColumn != currentColumn || targetRow != currentRow)
 			{
 					if (currentColumn == targetColumn) // robot already in same column as item
@@ -83,21 +96,26 @@ namespace AmazoomWeb
 						else
 							currentRow--;
 					}
+
+					RobotDictionaryXCoord[robotID] = currentColumn;
+					RobotDictionaryYcoord[robotID] = currentRow;
+					
 					robotBattery.BatteryUse();
 			}
 		}
 
-		public static void dockRobot()
+		public static void dockRobot(Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord)
         {
 			if(currentColumn > 0 && currentRow > 0)//move to dock station
 			{
-				robotInMotion(maxRow-1, currentColumn);
-				if (maxRow == /*a robot in hash row value */) {
-					while (currentColumn == /*robot in return column value*/)//do nothing
+				robotInMotion(maxRow-1, currentColumn, RobotDictionaryXCoord, RobotDictionaryYcoord);
+				if (RobotDictionaryYcoord.ContainsValue(maxRow)) {
+					int keyHolderDock = RobotDictionaryYcoord.FirstOrDefault(x => x.Value == maxRow).Key;
+					while (currentColumn == RobotDictionaryXCoord[keyHolderDock] && RobotDictionaryYcoord[keyHolderDock] == maxRow)//do nothing
 					{
 					}
 				}
-				robotInMotion(currentRow,0); //go left
+				robotInMotion(currentRow,0, RobotDictionaryXCoord, RobotDictionaryYcoord); //go left
 				for (truckIndex = 0; truckIndex < numberOfTrucks; truckIndex++) {//waits for truck
 					if (loadItem(QueueofTrucks.TruckList.Peek()) == false)
 					{
@@ -112,7 +130,7 @@ namespace AmazoomWeb
 						QueueofTrucks.TruckList.Peek().truckVolumeaCapacity += ItemsPicked[0].volume;
 						ItemsPicked.RemoveAt(0);
 
-						robotInMotion(0, 0);
+						robotInMotion(0, 0, RobotDictionaryXCoord, RobotDictionaryYcoord);
 					}
 				}
             }
@@ -125,15 +143,17 @@ namespace AmazoomWeb
 		 * @param ItemTaken item to be taken by the robot
 		 * @returns false if the item would exceed weight limit of robot, true if the item was grabbed
 		 */
-		public static void grabItem(Item ItemTaken)
+		public static void grabItem(Item ItemTaken, Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord)
 		{
 
 			int targetcolumn = ItemTaken.location.column - 'A' + 1;
 			int targetrow = ItemTaken.location.row;
 
-			movement(targetrow, targetcolumn);
-	
-			ItemsPicked.Add(ItemTaken);
+			if (movement(targetrow, targetcolumn, RobotDictionaryXCoord, RobotDictionaryYcoord))
+			{
+
+				ItemsPicked.Add(ItemTaken);
+			}
 
 		}
 
