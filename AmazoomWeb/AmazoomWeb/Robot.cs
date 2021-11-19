@@ -111,7 +111,7 @@ namespace AmazoomWeb
 				robotInMotion(maxRow-1, currentColumn, RobotDictionaryXCoord, RobotDictionaryYcoord);
 				if (RobotDictionaryYcoord.ContainsValue(maxRow)) {
 					int keyHolderDock = RobotDictionaryYcoord.FirstOrDefault(x => x.Value == maxRow).Key;
-					while (currentColumn == RobotDictionaryXCoord[keyHolderDock] && RobotDictionaryYcoord[keyHolderDock] == maxRow)//do nothing
+					while (RobotDictionaryYcoord[keyHolderDock] == maxRow)//do nothing
 					{
 					}
 				}
