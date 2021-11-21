@@ -28,5 +28,9 @@ namespace AmazoomWeb
             TruckForDelivery.truckVolumeaCapacity = 0;
             TruckForDelivery.truckWeightCapacity = 0;
         }
+        public void stockItems(Item stockItem) //pull from database and stock it into truck
+        {
+            TruckItems.Add(stockItem);
+        }
     }
 }
