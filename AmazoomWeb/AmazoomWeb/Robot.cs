@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.HttpsPolicy;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using System.Collections.Concurrent;
 
 namespace AmazoomWeb
 {
@@ -22,7 +23,7 @@ namespace AmazoomWeb
 		static int maxColumn = 0; // Warehouse max size
 		static Battery robotBattery;
 		static int numberOfTrucks = 10;
-		public static TruckQueue QueueofTrucks = new TruckQueue(numberOfTrucks);
+		public static TruckQueue QueueofDeliveryTrucks = new TruckQueue(numberOfTrucks);
 		public static int truckIndex = 0;
 		static int lastIndex = 0;
 		int[] Coordinate = new int[2];
@@ -117,17 +118,17 @@ namespace AmazoomWeb
 				}
 				robotInMotion(currentRow,0, RobotDictionaryXCoord, RobotDictionaryYcoord); //go left
 				for (truckIndex = 0; truckIndex < numberOfTrucks; truckIndex++) {//waits for truck
-					if (loadItem(QueueofTrucks.TruckList.Peek()) == false)
+					if (loadItem(QueueofDeliveryTrucks.TruckList.Peek()) == false)
 					{
-						Truck holderTruck = QueueofTrucks.TruckList.Peek();
+						Truck holderTruck = QueueofDeliveryTrucks.TruckList.Peek();
 						holderTruck.SendForDelivery(holderTruck);
-						QueueofTrucks.TruckList.Dequeue();
+						QueueofDeliveryTrucks.TruckList.Dequeue();
 					}
 					else
 					{
 
-						QueueofTrucks.TruckList.Peek().truckWeightCapacity += ItemsPicked[0].weight;
-						QueueofTrucks.TruckList.Peek().truckVolumeaCapacity += ItemsPicked[0].volume;
+						QueueofDeliveryTrucks.TruckList.Peek().truckWeightCapacity += ItemsPicked[0].weight;
+						QueueofDeliveryTrucks.TruckList.Peek().truckVolumeaCapacity += ItemsPicked[0].volume;
 						ItemsPicked.RemoveAt(0);
 
 						robotInMotion(0, 0, RobotDictionaryXCoord, RobotDictionaryYcoord);
@@ -163,13 +164,26 @@ namespace AmazoomWeb
 			if (DeliveryTruck.truckWeightCapacity + ItemsPicked[0].weight <= DeliveryTruck.maxWeight &&
 				DeliveryTruck.truckVolumeaCapacity + ItemsPicked[0].volume <= DeliveryTruck.maxVolume)
 			{
-				DeliveryTruck.TruckItems.Add(ItemsPicked[0]);
+				DeliveryTruck.TruckItems.Enqueue(ItemsPicked[0]);
 			}
             else
             {
 				return false;
             }
+			//decrease item count 
 			return true;
+		}
+		public static void stockItem(Truck StockingTruck, int targetColumn, int targetRow, Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord)
+        {
+			robotInMotion(0, maxColumn, RobotDictionaryXCoord, RobotDictionaryYcoord);
+			robotInMotion(maxRow, maxColumn, RobotDictionaryXCoord, RobotDictionaryYcoord);
+			robotInMotion(maxRow, 0, RobotDictionaryXCoord, RobotDictionaryYcoord);
+			Item robotStockItem = StockingTruck.TruckItems.Dequeue();
+			ItemsPicked.Add(robotStockItem);
+			dockRobot(RobotDictionaryXCoord, RobotDictionaryYcoord);
+			robotInMotion(targetRow, targetColumn, RobotDictionaryXCoord, RobotDictionaryYcoord);
+			//increase item count
+			dockRobot(RobotDictionaryXCoord, RobotDictionaryYcoord);
 		}
 	}
 }
