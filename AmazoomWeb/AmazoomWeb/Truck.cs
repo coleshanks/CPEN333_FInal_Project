@@ -18,7 +18,7 @@ namespace AmazoomWeb
         public int maxVolume = 10;
         public int truckVolumeaCapacity = 0;
         public int truckWeightCapacity = 0;
-        public List<Item> TruckItems = new List<Item>();
+        public Queue<Item> TruckItems = new Queue<Item>();
         public Truck(int ID)
         {
             IDNum = ID;
@@ -27,6 +27,10 @@ namespace AmazoomWeb
         {
             TruckForDelivery.truckVolumeaCapacity = 0;
             TruckForDelivery.truckWeightCapacity = 0;
+        }
+        public void stockItems(Item stockItem) //pull from database and stock it into truck
+        {
+            TruckItems.Enqueue(stockItem);
         }
     }
 }
