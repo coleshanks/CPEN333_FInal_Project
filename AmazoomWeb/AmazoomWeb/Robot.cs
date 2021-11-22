@@ -33,7 +33,7 @@ namespace AmazoomWeb
 		{
 			robotID = IDValue;
 			maxColumn = warehouseID.xDim;
-			maxRow = warehouseID.yDim;
+			maxRow = warehouseID.yDim - 1;
 			robotBattery = new Battery(warehouseID.xDim, warehouseID.yDim);
 		}
 
@@ -116,7 +116,7 @@ namespace AmazoomWeb
 					{
 					}
 				}
-				robotInMotion(currentRow,0, RobotDictionaryXCoord, RobotDictionaryYcoord); //go left
+				robotInMotion(maxRow,0, RobotDictionaryXCoord, RobotDictionaryYcoord); //go left
 				for (truckIndex = 0; truckIndex < numberOfTrucks; truckIndex++) {//waits for truck
 					if (loadItem(QueueofDeliveryTrucks.TruckList.Peek()) == false)
 					{

@@ -32,7 +32,7 @@ namespace AmazoomWeb
 			column = (char)rand.Next('A', maxColumn);
 
 			// Random row of item
-			row = rand.Next(2, yDim - 1);
+			row = rand.Next(1, yDim - 2);
 
 			// Random side of item
 			if (column == 'A')
