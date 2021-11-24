@@ -50,7 +50,7 @@ namespace AmazoomWeb
 				return false;
 			}
 			else
-			{
+			{	
 				if (RobotDictionaryXCoord.ContainsValue(targetColumn))
 				{
 					int keyHolderMovement = RobotDictionaryXCoord.FirstOrDefault(x => x.Value == targetColumn).Key;
@@ -72,6 +72,12 @@ namespace AmazoomWeb
 
 			}
         }
+		/*
+		 * @param targetRow is the row to send robot
+		 * @param targetColumn is the column to send robot
+		 * @param dictionary that holds x coords of all the robots
+		 * @param dictionary that holds y coords of all the robots
+		 */
 		public static void robotInMotion(int targetRow, int targetColumn, Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord)
 		{
 			while (targetColumn != currentColumn || targetRow != currentRow)
@@ -83,7 +89,7 @@ namespace AmazoomWeb
 						else
 							currentRow--;
 					}
-					else if (currentRow == maxRow || currentRow == 1) // robot reached end of shelves, need to reach correct column
+					else if (currentRow == maxRow || currentRow == 0) // robot reached end of shelves, need to reach correct column
 					{
 						if (currentColumn < targetColumn)
 							currentColumn++;
@@ -104,7 +110,12 @@ namespace AmazoomWeb
 					robotBattery.BatteryUse();
 			}
 		}
-
+		/*
+		 * Method to move robot to eitehr charge or to an original location
+		 * @param Dictioanry that hold x coordinates of all the robots
+		 * @param Dictionary that holds y coordinates of all the robots
+		 * 
+		 */
 		public static void dockRobot(Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord)
         {
 			if(currentColumn > 0 && currentRow > 0)//move to dock station
@@ -118,20 +129,20 @@ namespace AmazoomWeb
 				}
 				robotInMotion(maxRow,0, RobotDictionaryXCoord, RobotDictionaryYcoord); //go left
 				for (truckIndex = 0; truckIndex < numberOfTrucks; truckIndex++) {//waits for truck
-					if (loadItem(QueueofDeliveryTrucks.TruckList.Peek()) == false)
+					if (loadItem(QueueofDeliveryTrucks.TruckList.Peek()) == false) //if you can't add items to truck anymore
 					{
-						Truck holderTruck = QueueofDeliveryTrucks.TruckList.Peek();
-						holderTruck.SendForDelivery(holderTruck);
-						QueueofDeliveryTrucks.TruckList.Dequeue();
+						Truck holderTruck = QueueofDeliveryTrucks.TruckList.Peek(); //get the item of top of queue
+						holderTruck.SendForDelivery(holderTruck); //sends the truck out for delivery
+						QueueofDeliveryTrucks.TruckList.Dequeue(); //pops it out of queue
 					}
 					else
 					{
 
-						QueueofDeliveryTrucks.TruckList.Peek().truckWeightCapacity += ItemsPicked[0].weight;
-						QueueofDeliveryTrucks.TruckList.Peek().truckVolumeaCapacity += ItemsPicked[0].volume;
+						QueueofDeliveryTrucks.TruckList.Peek().truckWeightCapacity += ItemsPicked[0].weight; //looks at top of queue and adds the weight
+						QueueofDeliveryTrucks.TruckList.Peek().truckVolumeaCapacity += ItemsPicked[0].volume;//looks at top of queue and adds the volume
 						ItemsPicked.RemoveAt(0);
 
-						robotInMotion(0, 0, RobotDictionaryXCoord, RobotDictionaryYcoord);
+						dockRobot(RobotDictionaryXCoord, RobotDictionaryYcoord);//move it back to origin
 					}
 				}
             }
@@ -142,6 +153,8 @@ namespace AmazoomWeb
 		/*
 		 * Method that moves the robot to grab an item
 		 * @param ItemTaken item to be taken by the robot
+		 * @param Dictioanry that hold x coordinates of all the robots
+		 * @param Dictionary that holds y coordinates of all the robots
 		 * @returns false if the item would exceed weight limit of robot, true if the item was grabbed
 		 */
 		public static void grabItem(Item ItemTaken, Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord)
@@ -150,40 +163,54 @@ namespace AmazoomWeb
 			int targetcolumn = ItemTaken.location.column - 'A' + 1;
 			int targetrow = ItemTaken.location.row;
 
-			if (movement(targetrow, targetcolumn, RobotDictionaryXCoord, RobotDictionaryYcoord))
+			if (movement(targetrow, targetcolumn, RobotDictionaryXCoord, RobotDictionaryYcoord)) //if you can move to that location
 			{
 
-				ItemsPicked.Add(ItemTaken);
+				ItemsPicked.Add(ItemTaken); // Load item into robot ite mlist
 			}
 
 		}
-
+		/*
+		 * Method that loads items from robot to delivery trucl
+		 * @param truck robot is loading item onto
+		 * @bool returns true if loaded else false
+		*/
 		public static bool loadItem(Truck DeliveryTruck)
 		{
 
 			if (DeliveryTruck.truckWeightCapacity + ItemsPicked[0].weight <= DeliveryTruck.maxWeight &&
-				DeliveryTruck.truckVolumeaCapacity + ItemsPicked[0].volume <= DeliveryTruck.maxVolume)
+				DeliveryTruck.truckVolumeaCapacity + ItemsPicked[0].volume <= DeliveryTruck.maxVolume) //checks if not over truck weight and volume capacity
 			{
-				DeliveryTruck.TruckItems.Enqueue(ItemsPicked[0]);
+				DeliveryTruck.TruckItems.Enqueue(ItemsPicked[0]); // add items if you can
+				return true;
 			}
             else
             {
 				return false;
             }
 			//decrease item count 
-			return true;
 		}
+		/*
+		 * Method that grabs item from stocking truck and loads onto robot
+		 * @param strockingtruck is the truck that robot grabs from
+		 * @param targetColumn is column item is located at
+		 * @param targetRow is row item is located at
+		 * @param dictionary that holds x coordinates of all the robots
+		 * @param dictioanry that holds y cooridnates of all the robots
+		 */
 		public static void stockItem(Truck StockingTruck, int targetColumn, int targetRow, Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord)
         {
-			robotInMotion(0, maxColumn, RobotDictionaryXCoord, RobotDictionaryYcoord);
-			robotInMotion(maxRow, maxColumn, RobotDictionaryXCoord, RobotDictionaryYcoord);
-			robotInMotion(maxRow, 0, RobotDictionaryXCoord, RobotDictionaryYcoord);
-			Item robotStockItem = StockingTruck.TruckItems.Dequeue();
-			ItemsPicked.Add(robotStockItem);
-			dockRobot(RobotDictionaryXCoord, RobotDictionaryYcoord);
-			robotInMotion(targetRow, targetColumn, RobotDictionaryXCoord, RobotDictionaryYcoord);
-			//increase item count
-			dockRobot(RobotDictionaryXCoord, RobotDictionaryYcoord);
+			robotInMotion(0, maxColumn, RobotDictionaryXCoord, RobotDictionaryYcoord); // go to far right corner of ware house
+			robotInMotion(maxRow, maxColumn, RobotDictionaryXCoord, RobotDictionaryYcoord); //go to top right corner
+			robotInMotion(maxRow, 0, RobotDictionaryXCoord, RobotDictionaryYcoord); //go to top left corner (loading bay)
+			Item robotStockItem = StockingTruck.TruckItems.Dequeue(); //pop item out of truck
+			ItemsPicked.Add(robotStockItem); // add item to robot 
+			dockRobot(RobotDictionaryXCoord, RobotDictionaryYcoord); // move robot to 0,0 location original stocking
+			robotInMotion(targetRow, targetColumn, RobotDictionaryXCoord, RobotDictionaryYcoord); //send robot to item location
+			//int numberOfItemsInStock = DatabaseInterface.InventoryNumber;//get item count
+																								  //increase item count
+			ItemsPicked.Remove(robotStockItem);//take item off robot
+			dockRobot(RobotDictionaryXCoord, RobotDictionaryYcoord);//go back to docking location 0,0
 		}
 	}
 }
