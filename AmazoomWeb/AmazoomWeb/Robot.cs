@@ -89,7 +89,7 @@ namespace AmazoomWeb
 						else
 							currentRow--;
 					}
-					else if (currentRow == maxRow || currentRow == 1) // robot reached end of shelves, need to reach correct column
+					else if (currentRow == maxRow || currentRow == 0) // robot reached end of shelves, need to reach correct column
 					{
 						if (currentColumn < targetColumn)
 							currentColumn++;
