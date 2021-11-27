@@ -11,17 +11,22 @@ namespace AmazoomWeb
 {
     public class DatabaseInterface
     {
-        public DatabaseInterface()
+        private readonly IConfiguration _configuration;
+        private readonly IWebHostEnvironment _env;
+
+        public DatabaseInterface(IConfiguration configuration, IWebHostEnvironment env)
         {
+            _configuration = configuration;
+            _env = env;
         }
 
-    public static int InventoryNumber(string ItemName)
+    public int InventoryNumber(string ItemName)
         {
             string query = @"
                 select
                     ItemCount,
-                from dbo.ItemInventory",
-                where ItemName = " + ItemName + @";
+                from dbo.ItemInventory,
+                where ItemName = ' + ItemName + @'";
 
             DataTable table = new DataTable();
             string sqlDataSource = _configuration.GetConnectionString("AmazoomWebAppCon");
@@ -38,7 +43,7 @@ namespace AmazoomWeb
                     myCon.Close();
                 }
             }
-            return table.Itemcount;
+            return table.Itemcount; //table data type issue
         }
 
     public void InventoryChange(string ItemName,int ItemCount){
