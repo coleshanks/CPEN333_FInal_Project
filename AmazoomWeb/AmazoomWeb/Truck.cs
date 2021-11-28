@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.HttpsPolicy;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using System.Collections.Concurrent;
 
 namespace AmazoomWeb
 {
@@ -23,10 +24,11 @@ namespace AmazoomWeb
         {
             IDNum = ID;
         }
-        public void SendForDelivery(Truck TruckForDelivery)
+        public void SendForDelivery(Truck TruckForDelivery, ConcurrentQueue<Truck> QueueofDeliveryTrucks)
         {
             TruckForDelivery.truckVolumeaCapacity = 0;
             TruckForDelivery.truckWeightCapacity = 0;
+            QueueofDeliveryTrucks.Enqueue(TruckForDelivery); //put it at end of queue
         }
         public void stockItems(Item stockItem) //pull from database and stock it into truck
         {

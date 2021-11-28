@@ -23,18 +23,19 @@ namespace AmazoomWeb
 		static int maxColumn = 0; // Warehouse max size
 		static Battery robotBattery;
 		static int numberOfTrucks = 10;
-		public static TruckQueue QueueofDeliveryTrucks = new TruckQueue(numberOfTrucks);
+		public static TruckQueue QueueofDeliveryTrucks;
 		public static int truckIndex = 0;
 		static int lastIndex = 0;
 		int[] Coordinate = new int[2];
 		
 
-		public Robot(int IDValue, Warehouse warehouseID)
+		public Robot(int IDValue, int warehouseColumns, int warehouseRows, ref TruckQueue truckQueue)
 		{
 			robotID = IDValue;
-			maxColumn = warehouseID.xDim;
-			maxRow = warehouseID.yDim;
-			robotBattery = new Battery(warehouseID.xDim, warehouseID.yDim);
+			maxColumn = warehouseColumns;
+			maxRow = warehouseRows;
+			robotBattery = new Battery(warehouseColumns, warehouseColumns);
+			QueueofDeliveryTrucks = truckQueue;
 		}
 
 		/*
@@ -129,17 +130,19 @@ namespace AmazoomWeb
 				}
 				robotInMotion(maxRow,0, RobotDictionaryXCoord, RobotDictionaryYcoord); //go left
 				for (truckIndex = 0; truckIndex < numberOfTrucks; truckIndex++) {//waits for truck
-					if (loadItem(QueueofDeliveryTrucks.TruckList.Peek()) == false) //if you can't add items to truck anymore
+					Truck holderTruck;
+					QueueofDeliveryTrucks.TruckList.TryPeek(out holderTruck);
+					if (loadItem(holderTruck) == false) //if you can't add items to truck anymore
 					{
-						Truck holderTruck = QueueofDeliveryTrucks.TruckList.Peek(); //get the item of top of queue
-						holderTruck.SendForDelivery(holderTruck); //sends the truck out for delivery
-						QueueofDeliveryTrucks.TruckList.Dequeue(); //pops it out of queue
+                        QueueofDeliveryTrucks.TruckList.TryDequeue(out holderTruck); //get the item of top of queue and pops it
+						holderTruck.SendForDelivery(holderTruck, QueueofDeliveryTrucks.TruckList); //sends the truck out for delivery
 					}
 					else
 					{
-
-						QueueofDeliveryTrucks.TruckList.Peek().truckWeightCapacity += ItemsPicked[0].weight; //looks at top of queue and adds the weight
-						QueueofDeliveryTrucks.TruckList.Peek().truckVolumeaCapacity += ItemsPicked[0].volume;//looks at top of queue and adds the volume
+                        QueueofDeliveryTrucks.TruckList.TryPeek(out holderTruck);
+						holderTruck.truckWeightCapacity += ItemsPicked[0].weight; //looks at top of queue and adds the weight
+						QueueofDeliveryTrucks.TruckList.TryPeek(out holderTruck);
+						holderTruck.truckVolumeaCapacity += ItemsPicked[0].volume;//looks at top of queue and adds the volume
 						ItemsPicked.RemoveAt(0);
 
 						dockRobot(RobotDictionaryXCoord, RobotDictionaryYcoord);//move it back to origin
