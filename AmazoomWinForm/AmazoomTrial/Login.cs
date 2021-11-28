@@ -17,17 +17,18 @@ namespace AmazoomTrial
             InitializeComponent();
         }
 
-        //static List<Amazoom> users = new List<Amazoom>();
-        //static Amazoom[] users = new Amazoom[100];
-        //static int i = 0;
-
-        private void button1_Click(object sender, EventArgs e)
+        private void buttonLogin_MouseClick(object sender, MouseEventArgs e)
         {
-            Amazoom f2 = new Amazoom();
-            f2.ShowDialog();
-            //users[i] = new Amazoom();
-            //users[i].ShowDialog();
-            //i++;
+            if (textBoxUsername.Text == "User" && textBoxPassword.Text == "12345")
+            {
+                labelInvalid.Hide();
+                Amazoom form2 = new Amazoom();
+                form2.ShowDialog();
+            }
+            else
+            {
+                labelInvalid.Show();
+            }
         }
     }
 }
