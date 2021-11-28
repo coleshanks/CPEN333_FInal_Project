@@ -19,8 +19,7 @@ namespace AmazoomWeb
 
 		/* 
 		 * The method generates a random location for the item
-		 * @param xDim length of the warehouse (number of columns)
-		 * @param yDim width of the warehouse (number of rows)
+		 * @param warehouseID gives the dimension of the warehouse
 		 */
 		public ItemLocation(Warehouse warehouseID)
         {
@@ -33,7 +32,7 @@ namespace AmazoomWeb
 			column = (char)rand.Next('A', maxColumn);
 
 			// Random row of item
-			row = rand.Next(2, yDim - 1);
+			row = rand.Next(1, yDim - 2);
 
 			// Random side of item
 			if (column == 'A')

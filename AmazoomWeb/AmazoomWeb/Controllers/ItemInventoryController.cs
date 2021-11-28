@@ -52,7 +52,7 @@ namespace AmazoomWeb.Controllers
             }
             return new JsonResult(table);
         }
-        
+
         
         [HttpPost]
         public JsonResult Post(ItemInventory item)
