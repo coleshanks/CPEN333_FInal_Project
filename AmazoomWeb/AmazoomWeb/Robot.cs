@@ -34,7 +34,7 @@ namespace AmazoomWeb
 			robotID = IDValue;
 			maxColumn = warehouseID.xDim;
 			maxRow = warehouseID.yDim - 1;
-			robotBattery = new Battery(warehouseID.xDim, warehouseID.yDim);
+			robotBattery = new Battery(warehouseID);
 		}
 
 		/*
