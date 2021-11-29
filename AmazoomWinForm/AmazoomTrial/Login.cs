@@ -18,17 +18,18 @@ namespace AmazoomTrial
         }
 
         public static string username;
+        static Amazoom[] amazooms = new Amazoom[100];
+        static int i = 0;
         private void buttonLogin_MouseClick(object sender, MouseEventArgs e)
         {
             if (textBoxUsername.Text == "User" && textBoxPassword.Text == "12345")
             {
                 labelInvalid.Hide();
                 username = textBoxUsername.Text;
-                Task t = Task.Run(() =>
-                {                  
-                    Amazoom form2 = new Amazoom();
-                    form2.ShowDialog();
-                });
+
+                amazooms[i] = new Amazoom();
+                amazooms[i].Show();
+                i++;
             }
             else
             {

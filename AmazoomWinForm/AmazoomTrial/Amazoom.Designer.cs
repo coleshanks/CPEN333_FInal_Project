@@ -31,6 +31,8 @@ namespace AmazoomTrial
         {
             this.label1 = new System.Windows.Forms.Label();
             this.labelUser = new System.Windows.Forms.Label();
+            this.button1 = new System.Windows.Forms.Button();
+            this.labelHello = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // label1
@@ -51,11 +53,33 @@ namespace AmazoomTrial
             this.labelUser.TabIndex = 1;
             this.labelUser.Text = "Hello";
             // 
+            // button1
+            // 
+            this.button1.Location = new System.Drawing.Point(211, 266);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(75, 23);
+            this.button1.TabIndex = 2;
+            this.button1.Text = "Click me";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
+            // 
+            // labelHello
+            // 
+            this.labelHello.AutoSize = true;
+            this.labelHello.Font = new System.Drawing.Font("Microsoft Sans Serif", 28.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelHello.Location = new System.Drawing.Point(228, 335);
+            this.labelHello.Name = "labelHello";
+            this.labelHello.Size = new System.Drawing.Size(133, 55);
+            this.labelHello.TabIndex = 3;
+            this.labelHello.Text = "Hello";
+            // 
             // Amazoom
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.labelHello);
+            this.Controls.Add(this.button1);
             this.Controls.Add(this.labelUser);
             this.Controls.Add(this.label1);
             this.Name = "Amazoom";
@@ -70,6 +94,8 @@ namespace AmazoomTrial
 
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label labelUser;
+        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Label labelHello;
     }
 }
 

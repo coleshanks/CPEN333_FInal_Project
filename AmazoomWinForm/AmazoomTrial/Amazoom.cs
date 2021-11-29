@@ -21,5 +21,13 @@ namespace AmazoomTrial
         {
             labelUser.Text = "Hello " + Login.username + "!"; 
         }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            if (labelHello.Visible == true)
+                labelHello.Hide();
+            else
+                labelHello.Show();
+        }
     }
 }
