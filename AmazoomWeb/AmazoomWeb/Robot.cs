@@ -168,8 +168,9 @@ namespace AmazoomWeb
 
 			if (movement(targetrow, targetcolumn, RobotDictionaryXCoord, RobotDictionaryYcoord)) //if you can move to that location
 			{
-
-				ItemsPicked.Add(ItemTaken); // Load item into robot ite mlist
+				ItemsPicked.Add(ItemTaken); // Load item into robot item list
+				int numberOfItemsInstock = DatabaseInterface.InventoryNumber(ItemTaken.name);
+				DatabaseInterface.InventoryChange(ItemTaken.name, --numberOfItemsInstock);
 			}
 
 		}
@@ -191,7 +192,7 @@ namespace AmazoomWeb
             {
 				return false;
             }
-			//decrease item count 
+
 		}
 		/*
 		 * Method that grabs item from stocking truck and loads onto robot
@@ -210,8 +211,8 @@ namespace AmazoomWeb
 			ItemsPicked.Add(robotStockItem); // add item to robot 
 			dockRobot(RobotDictionaryXCoord, RobotDictionaryYcoord); // move robot to 0,0 location original stocking
 			robotInMotion(targetRow, targetColumn, RobotDictionaryXCoord, RobotDictionaryYcoord); //send robot to item location
-			//int numberOfItemsInStock = DatabaseInterface.InventoryNumber;//get item count
-																								  //increase item count
+            int numberOfItemsInStock = DatabaseInterface.InventoryNumber(robotStockItem.name);//get item count
+			DatabaseInterface.InventoryChange(robotStockItem.name,++numberOfItemsInStock);//increase item count
 			ItemsPicked.Remove(robotStockItem);//take item off robot
 			dockRobot(RobotDictionaryXCoord, RobotDictionaryYcoord);//go back to docking location 0,0
 		}
