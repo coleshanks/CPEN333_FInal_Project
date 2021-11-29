@@ -16,5 +16,10 @@ namespace AmazoomTrial
         {
             InitializeComponent();
         }
+
+        private void Amazoom_Load(object sender, EventArgs e)
+        {
+            labelUser.Text = "Hello " + Login.username + "!"; 
+        }
     }
 }

@@ -30,6 +30,7 @@ namespace AmazoomTrial
         private void InitializeComponent()
         {
             this.label1 = new System.Windows.Forms.Label();
+            this.labelUser = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // label1
@@ -41,14 +42,25 @@ namespace AmazoomTrial
             this.label1.TabIndex = 0;
             this.label1.Text = "Amazoom";
             // 
+            // labelUser
+            // 
+            this.labelUser.AutoSize = true;
+            this.labelUser.Location = new System.Drawing.Point(66, 31);
+            this.labelUser.Name = "labelUser";
+            this.labelUser.Size = new System.Drawing.Size(40, 17);
+            this.labelUser.TabIndex = 1;
+            this.labelUser.Text = "Hello";
+            // 
             // Amazoom
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.labelUser);
             this.Controls.Add(this.label1);
             this.Name = "Amazoom";
             this.Text = "Amazoom";
+            this.Load += new System.EventHandler(this.Amazoom_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -57,6 +69,7 @@ namespace AmazoomTrial
         #endregion
 
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label labelUser;
     }
 }
 

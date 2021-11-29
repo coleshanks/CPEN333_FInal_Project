@@ -46,10 +46,9 @@ namespace AmazoomTrial
             // 
             labelUsername.AutoSize = true;
             labelUsername.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            labelUsername.Location = new System.Drawing.Point(12, 106);
-            labelUsername.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            labelUsername.Location = new System.Drawing.Point(16, 130);
             labelUsername.Name = "labelUsername";
-            labelUsername.Size = new System.Drawing.Size(97, 24);
+            labelUsername.Size = new System.Drawing.Size(124, 29);
             labelUsername.TabIndex = 3;
             labelUsername.Text = "Username";
             // 
@@ -57,10 +56,9 @@ namespace AmazoomTrial
             // 
             labelPassword.AutoSize = true;
             labelPassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            labelPassword.Location = new System.Drawing.Point(12, 139);
-            labelPassword.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            labelPassword.Location = new System.Drawing.Point(16, 171);
             labelPassword.Name = "labelPassword";
-            labelPassword.Size = new System.Drawing.Size(92, 24);
+            labelPassword.Size = new System.Drawing.Size(120, 29);
             labelPassword.TabIndex = 4;
             labelPassword.Text = "Password";
             // 
@@ -68,40 +66,40 @@ namespace AmazoomTrial
             // 
             labelWelcome.AutoSize = true;
             labelWelcome.Font = new System.Drawing.Font("MV Boli", 19.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            labelWelcome.Location = new System.Drawing.Point(4, 7);
-            labelWelcome.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            labelWelcome.Location = new System.Drawing.Point(10, 9);
             labelWelcome.Name = "labelWelcome";
-            labelWelcome.Size = new System.Drawing.Size(305, 34);
+            labelWelcome.Size = new System.Drawing.Size(374, 44);
             labelWelcome.TabIndex = 5;
             labelWelcome.Text = "Welcome to Amazoom!";
             // 
             // textBoxUsername
             // 
             this.textBoxUsername.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBoxUsername.Location = new System.Drawing.Point(115, 103);
-            this.textBoxUsername.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.textBoxUsername.Location = new System.Drawing.Point(153, 127);
+            this.textBoxUsername.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.textBoxUsername.Name = "textBoxUsername";
-            this.textBoxUsername.Size = new System.Drawing.Size(162, 28);
+            this.textBoxUsername.Size = new System.Drawing.Size(215, 34);
             this.textBoxUsername.TabIndex = 0;
+            this.textBoxUsername.KeyDown += new System.Windows.Forms.KeyEventHandler(this.textBoxUsername_KeyDown);
             // 
             // textBoxPassword
             // 
             this.textBoxPassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBoxPassword.Location = new System.Drawing.Point(115, 136);
-            this.textBoxPassword.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.textBoxPassword.Location = new System.Drawing.Point(153, 167);
+            this.textBoxPassword.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.textBoxPassword.Name = "textBoxPassword";
             this.textBoxPassword.PasswordChar = '*';
-            this.textBoxPassword.Size = new System.Drawing.Size(162, 28);
+            this.textBoxPassword.Size = new System.Drawing.Size(215, 34);
             this.textBoxPassword.TabIndex = 1;
             this.textBoxPassword.UseSystemPasswordChar = true;
             // 
             // buttonLogin
             // 
             this.buttonLogin.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonLogin.Location = new System.Drawing.Point(80, 209);
-            this.buttonLogin.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.buttonLogin.Location = new System.Drawing.Point(107, 257);
+            this.buttonLogin.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.buttonLogin.Name = "buttonLogin";
-            this.buttonLogin.Size = new System.Drawing.Size(134, 33);
+            this.buttonLogin.Size = new System.Drawing.Size(179, 41);
             this.buttonLogin.TabIndex = 2;
             this.buttonLogin.Text = "Log in";
             this.buttonLogin.UseVisualStyleBackColor = false;
@@ -110,10 +108,9 @@ namespace AmazoomTrial
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(25, 62);
-            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label1.Location = new System.Drawing.Point(17, 74);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(269, 13);
+            this.label1.Size = new System.Drawing.Size(362, 17);
             this.label1.TabIndex = 6;
             this.label1.Text = "please enter User as username and 12345 as password";
             // 
@@ -121,19 +118,18 @@ namespace AmazoomTrial
             // 
             this.labelInvalid.AutoSize = true;
             this.labelInvalid.ForeColor = System.Drawing.Color.Red;
-            this.labelInvalid.Location = new System.Drawing.Point(74, 176);
-            this.labelInvalid.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.labelInvalid.Location = new System.Drawing.Point(99, 217);
             this.labelInvalid.Name = "labelInvalid";
-            this.labelInvalid.Size = new System.Drawing.Size(147, 13);
+            this.labelInvalid.Size = new System.Drawing.Size(196, 17);
             this.labelInvalid.TabIndex = 7;
             this.labelInvalid.Text = "Invalid username or password";
             this.labelInvalid.Visible = false;
             // 
             // Login
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(312, 263);
+            this.ClientSize = new System.Drawing.Size(392, 321);
             this.Controls.Add(this.labelInvalid);
             this.Controls.Add(this.label1);
             this.Controls.Add(labelWelcome);
@@ -142,7 +138,7 @@ namespace AmazoomTrial
             this.Controls.Add(this.buttonLogin);
             this.Controls.Add(this.textBoxPassword);
             this.Controls.Add(this.textBoxUsername);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "Login";
             this.Text = "Login";
             this.ResumeLayout(false);
