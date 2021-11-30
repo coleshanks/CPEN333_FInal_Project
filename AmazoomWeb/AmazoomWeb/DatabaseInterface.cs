@@ -352,6 +352,168 @@ namespace AmazoomWeb
                 }
             }
         }
+        public static int WarehouseStock()
+        {
+            string query = @"
+            select ItemID from dbo.ItemInventory where ItemCount = 0 ";
+
+            DataTable table = new DataTable();
+            string sqlDataSource = connectionString;
+            SqlDataReader myReader;
+            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+            {
+                myCon.Open();
+                using (SqlCommand myCommand = new SqlCommand(query, myCon))
+                {
+                    myReader = myCommand.ExecuteReader();
+                    table.Load(myReader); ;
+
+                    myReader.Close();
+                    myCon.Close();
+                }
+            }
+            int ItemRestocked = table.Rows[0].Field<int>(0);
+            return ItemRestocked;
+        }
+        public static string NameFromID(int ItemID)
+        {
+            string query = @"
+            select ItemID from dbo.ItemInventory where ItemID = " + ItemID.ToString() + @"";
+
+            DataTable table = new DataTable();
+            string sqlDataSource = connectionString;
+            SqlDataReader myReader;
+            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+            {
+                myCon.Open();
+                using (SqlCommand myCommand = new SqlCommand(query, myCon))
+                {
+                    myReader = myCommand.ExecuteReader();
+                    table.Load(myReader); ;
+
+                    myReader.Close();
+                    myCon.Close();
+                }
+            }
+            string ItemRestocked = table.Rows[0].Field<string>(0);
+            return ItemRestocked;
+        }
+        public static int WeightFromID(int ItemID)
+        {
+            string query = @"
+            select ItemWeight from dbo.ItemInventory where ItemID = " + ItemID.ToString() + @"";
+
+            DataTable table = new DataTable();
+            string sqlDataSource = connectionString;
+            SqlDataReader myReader;
+            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+            {
+                myCon.Open();
+                using (SqlCommand myCommand = new SqlCommand(query, myCon))
+                {
+                    myReader = myCommand.ExecuteReader();
+                    table.Load(myReader); ;
+
+                    myReader.Close();
+                    myCon.Close();
+                }
+            }
+            int ItemWeight = table.Rows[0].Field<int>(0);
+            return ItemWeight;
+        }
+        public static int VolumeFromID(int ItemID)
+        {
+            string query = @"
+            select ItemVolume from dbo.ItemInventory where ItemID = " + ItemID.ToString() + @"";
+
+            DataTable table = new DataTable();
+            string sqlDataSource = connectionString;
+            SqlDataReader myReader;
+            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+            {
+                myCon.Open();
+                using (SqlCommand myCommand = new SqlCommand(query, myCon))
+                {
+                    myReader = myCommand.ExecuteReader();
+                    table.Load(myReader); ;
+
+                    myReader.Close();
+                    myCon.Close();
+                }
+            }
+            int ItemVolume = table.Rows[0].Field<int>(0);
+            return ItemVolume;
+        }
+        public static int WarehouseFromID(int ItemID)
+        {
+            string query = @"
+            select WarehouseID from dbo.ItemInventory where ItemID = " + ItemID.ToString() + @"";
+
+            DataTable table = new DataTable();
+            string sqlDataSource = connectionString;
+            SqlDataReader myReader;
+            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+            {
+                myCon.Open();
+                using (SqlCommand myCommand = new SqlCommand(query, myCon))
+                {
+                    myReader = myCommand.ExecuteReader();
+                    table.Load(myReader); ;
+
+                    myReader.Close();
+                    myCon.Close();
+                }
+            }
+            int WarehouseID = table.Rows[0].Field<int>(0);
+            return WarehouseID;
+        }
+        public static int XFromID(int ItemID)
+        {
+            string query = @"
+            select ItemLocation_x from dbo.ItemInventory where ItemID = " + ItemID.ToString() + @"";
+
+            DataTable table = new DataTable();
+            string sqlDataSource = connectionString;
+            SqlDataReader myReader;
+            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+            {
+                myCon.Open();
+                using (SqlCommand myCommand = new SqlCommand(query, myCon))
+                {
+                    myReader = myCommand.ExecuteReader();
+                    table.Load(myReader); ;
+
+                    myReader.Close();
+                    myCon.Close();
+                }
+            }
+            int ItemX = table.Rows[0].Field<int>(0);
+            return ItemX;
+        }
+        public static int YFromID(int ItemID)
+        {
+            string query = @"
+            select ItemLocation_y from dbo.ItemInventory where ItemID = " + ItemID.ToString() + @"";
+
+            DataTable table = new DataTable();
+            string sqlDataSource = connectionString;
+            SqlDataReader myReader;
+            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+            {
+                myCon.Open();
+                using (SqlCommand myCommand = new SqlCommand(query, myCon))
+                {
+                    myReader = myCommand.ExecuteReader();
+                    table.Load(myReader); ;
+
+                    myReader.Close();
+                    myCon.Close();
+                }
+            }
+            int ItemY = table.Rows[0].Field<int>(0);
+            return ItemY;
+        }
+
         
 
 
