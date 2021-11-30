@@ -62,6 +62,7 @@
     <Compile Include="DatabaseInterface.cs" />
     <Compile Include="Item.cs" />
     <Compile Include="Robot.cs" />
+    <Compile Include="Testing\Battery_Test.cs" />
     <Compile Include="Truck.cs" />
     <Compile Include="TruckQueue.cs" />
     <Compile Include="Warehouse.cs" />
@@ -120,5 +121,6 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

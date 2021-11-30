@@ -6,9 +6,7 @@ namespace AmazoomWeb
 {
     public class DatabaseInterface
     {
-        public static string connectionString = "Data Source = localhost;Initial Catalog=AmazoomDB; Integrated Security=false; User Id=sa; Password=Password.1";
-
-      
+        public static string connectionString = "Data Source = localhost;Initial Catalog=AmazoomDB; Integrated Security=true";
 
         public DatabaseInterface()
         {

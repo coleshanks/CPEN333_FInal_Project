@@ -21,8 +21,7 @@ namespace AmazoomTrial
         [STAThread]
         static void Main()
         {
-            //int obj = DatabaseInterface.InventoryNumber("Apron");
-            //DatabaseInterface.InventoryChange("Bowl", 3);
+            //int obj = DatabaseInterface.InventoryNumber("Froggy chair");
             //Console.WriteLine("{0}", obj);
             //Initialization
 
