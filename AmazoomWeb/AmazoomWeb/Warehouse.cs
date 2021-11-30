@@ -30,7 +30,18 @@ namespace AmazoomWeb
             }
 
 		}
+		public static void createNewWarehouse()
+		{
+			int IDholder = DatabaseInterface.WarehouseLoad();
+			IDholder++;
+			string IDValue = IDholder.ToString();
+			string Xvalue = .ToString();
+			string Yvalue = .ToString();
 
+			DatabaseInterface.addWarehouse(Xvalue,Yvalue,IDValue);
+			warehouseList.Add(new Warehouse(warehouseXsize, warehouseYsize, robotNum, i, ref ListOfTrucks));
+			
+		}
 
 	}
 }

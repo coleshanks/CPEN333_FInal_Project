@@ -160,17 +160,20 @@ namespace AmazoomWeb
 		 * @param Dictionary that holds y coordinates of all the robots
 		 * @returns false if the item would exceed weight limit of robot, true if the item was grabbed
 		 */
-		public static void grabItem(Item ItemTaken, Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord)
+		public static void grabItem(string ItemName, Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord)
 		{
 
-			int targetcolumn = ItemTaken.location.column - 'A' + 1;
-			int targetrow = ItemTaken.location.row;
+			int targetcolumn = DatabaseInterface.ItemXLocation(ItemName);
+			int targetrow = DatabaseInterface.ItemYLocation(ItemName);
+			int ItemVolume = DatabaseInterface.ItemVolume(ItemName);
+			int ItemWeight = DatabaseInterface.ItemWeight(ItemName);
 
 			if (movement(targetrow, targetcolumn, RobotDictionaryXCoord, RobotDictionaryYcoord)) //if you can move to that location
 			{
+				int numberOfItemsInstock = DatabaseInterface.InventoryNumber(ItemName);
+				DatabaseInterface.InventoryChange(ItemName, --numberOfItemsInstock);
+				Item ItemTaken = new Item(ItemName,1,ItemWeight,ItemVolume);
 				ItemsPicked.Add(ItemTaken); // Load item into robot item list
-				int numberOfItemsInstock = DatabaseInterface.InventoryNumber(ItemTaken.name);
-				DatabaseInterface.InventoryChange(ItemTaken.name, --numberOfItemsInstock);
 			}
 
 		}
