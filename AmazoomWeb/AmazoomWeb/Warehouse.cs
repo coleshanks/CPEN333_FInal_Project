@@ -7,6 +7,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using System.Collections.Concurrent;
+using System.Threading;
 namespace AmazoomWeb
 {
 	public class Warehouse
@@ -15,7 +16,7 @@ namespace AmazoomWeb
 		public int yDim = 0;
 		public int ID = 0;
 		Random rand = new Random();
-		public ConcurrentQueue<Robot> robotInWarehouse = new ConcurrentQueue<Robot>();
+		public ConcurrentStack<Robot> robotInWarehouse = new ConcurrentStack<Robot>();
 
 		public Warehouse(int xsize, int ysize, int numOfRobots, int warehouseID, ref TruckQueue truckQueue)//Constructor
 		{
@@ -26,7 +27,7 @@ namespace AmazoomWeb
 
 			for (int i = 0; i < numOfRobots; i++)
             {
-				robotInWarehouse.Enqueue(new Robot(i, xsize, ysize, ref truckQueue));
+				robotInWarehouse.Push(new Robot(i, xsize, ysize, ref truckQueue));
             }
 
 		}
@@ -35,7 +36,7 @@ namespace AmazoomWeb
 			int IDholder = DatabaseInterface.WarehouseLoad();
 			IDholder++;
 			string IDValue = IDholder.ToString();
-			string Xvalue = .ToString();
+			string Xvalue = .Text;
 			string Yvalue = .ToString();
 
 			DatabaseInterface.addWarehouse(Xvalue,Yvalue,IDValue);
