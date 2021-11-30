@@ -143,7 +143,7 @@ namespace AmazoomWeb
                         QueueofDeliveryTrucks.TruckList.TryPeek(out holderTruck);
 						holderTruck.truckWeightCapacity += ItemsPicked[0].weight; //looks at top of queue and adds the weight
 						QueueofDeliveryTrucks.TruckList.TryPeek(out holderTruck);
-						holderTruck.truckVolumeaCapacity += ItemsPicked[0].volume;//looks at top of queue and adds the volume
+						holderTruck.truckVolumeCapacity += ItemsPicked[0].volume;//looks at top of queue and adds the volume
 						ItemsPicked.RemoveAt(0);
 
 						dockRobot(RobotDictionaryXCoord, RobotDictionaryYcoord);//move it back to origin
@@ -188,7 +188,7 @@ namespace AmazoomWeb
 		{
 
 			if (DeliveryTruck.truckWeightCapacity + ItemsPicked[0].weight <= DeliveryTruck.maxWeight &&
-				DeliveryTruck.truckVolumeaCapacity + ItemsPicked[0].volume <= DeliveryTruck.maxVolume) //checks if not over truck weight and volume capacity
+				DeliveryTruck.truckVolumeCapacity + ItemsPicked[0].volume <= DeliveryTruck.maxVolume) //checks if not over truck weight and volume capacity
 			{
 				DeliveryTruck.TruckItems.Enqueue(ItemsPicked[0]); // add items if you can
 				return true;
@@ -207,7 +207,7 @@ namespace AmazoomWeb
 		 * @param dictionary that holds x coordinates of all the robots
 		 * @param dictioanry that holds y cooridnates of all the robots
 		 */
-		public static void stockItem(Truck StockingTruck, int targetColumn, int targetRow, Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord)
+		public void stockItem(Truck StockingTruck, int targetColumn, int targetRow, Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord)
         {
 			robotInMotion(0, maxColumn, RobotDictionaryXCoord, RobotDictionaryYcoord); // go to far right corner of ware house
 			robotInMotion(maxRow, maxColumn, RobotDictionaryXCoord, RobotDictionaryYcoord); //go to top right corner
