@@ -28,7 +28,6 @@ namespace AmazoomWeb
         Console.WriteLine("{0}",obj);
        //Initialization
 
-       Console.Write("Insert number of warehouses = ");
        int warehouseNum = DatabaseInterface.WarehouseLoad();
        for (int i = 0; i <= warehouseNum; i++)
         {
@@ -37,17 +36,6 @@ namespace AmazoomWeb
 
            warehouseList.Add(new Warehouse(warehouseXsize, warehouseYsize, robotNum, i, ref ListOfTrucks));
         }
-
-    //    Console.WriteLine("{0}", warehouseList.Count());
-    //    Console.WriteLine("{0}", ListOfTrucks.TruckList.Count());
-
-    //    int totalRobotCount = 0;
-    //    for (int i = 0; i < warehouseNum; i++)
-    //    {
-    //        totalRobotCount += warehouseList[i].robotInWarehouse.Count();
-    //        // Console.WriteLine("{0}",totalRobotCount);
-    //    }
-    //    Console.WriteLine("{0}", totalRobotCount);
 
 
        }
