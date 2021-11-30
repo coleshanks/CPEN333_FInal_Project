@@ -32,5 +32,15 @@ namespace AmazoomTrial
         {
             this.Close();
         }
+
+        private void buttonAddItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void buttonViewInventory_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

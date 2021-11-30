@@ -21,27 +21,27 @@ namespace AmazoomTrial
         [STAThread]
         static void Main()
         {
-            int obj = DatabaseInterface.InventoryNumber("Apron");
-            DatabaseInterface.InventoryChange("Bowl", 3);
-            Console.WriteLine("{0}", obj);
+            //int obj = DatabaseInterface.InventoryNumber("Apron");
+            //DatabaseInterface.InventoryChange("Bowl", 3);
+            //Console.WriteLine("{0}", obj);
             //Initialization
 
-            Console.Write("Insert number of robots = ");
-            int robotNum = Convert.ToInt32(Console.ReadLine());
+            //Console.Write("Insert number of robots = ");
+            //int robotNum = Convert.ToInt32(Console.ReadLine());
 
-            Console.Write("Insert number of trucks = ");
-            int truckNum = Convert.ToInt32(Console.ReadLine());
-            TruckQueue ListOfTrucks = new TruckQueue(truckNum);
+            //Console.Write("Insert number of trucks = ");
+            //int truckNum = Convert.ToInt32(Console.ReadLine());
+            //TruckQueue ListOfTrucks = new TruckQueue(truckNum);
 
-            Console.Write("Insert number of warehouses = ");
-            int warehouseNum = DatabaseInterface.WarehouseLoad();
-            for (int i = 0; i <= warehouseNum; i++)
-            {
-                int warehouseXsize = DatabaseInterface.warehouseXsize(i);
-                int warehouseYsize = DatabaseInterface.warehouseYsize(i);
+            //Console.Write("Insert number of warehouses = ");
+            //int warehouseNum = DatabaseInterface.WarehouseLoad();
+            //for (int i = 0; i <= warehouseNum; i++)
+            //{
+            //    int warehouseXsize = DatabaseInterface.warehouseXsize(i);
+            //    int warehouseYsize = DatabaseInterface.warehouseYsize(i);
 
-                warehouseList.Add(new Warehouse(warehouseXsize, warehouseYsize, robotNum, i, ref ListOfTrucks));
-            }
+            //    warehouseList.Add(new Warehouse(warehouseXsize, warehouseYsize, robotNum, i, ref ListOfTrucks));
+            //}
 
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);

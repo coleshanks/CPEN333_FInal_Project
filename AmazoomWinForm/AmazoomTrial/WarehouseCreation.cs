@@ -31,8 +31,8 @@ namespace AmazoomTrial
             }
             else
             {
-                // Code to create warehouse
-                
+                // Code to create warehouse, might need to do it in a background thread
+                //Warehouse.createNewWarehouse(textBoxxDim.Text, textBoxyDim.Text);
 
                 MessageBox.Show("Warehouse Created!");
                 this.Close();
