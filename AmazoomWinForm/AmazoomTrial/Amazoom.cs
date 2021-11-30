@@ -34,14 +34,10 @@ namespace AmazoomTrial
             {
                 listBoxSelectedItems.Items.Add(itemChecked);
             }
-            //foreach(object items in checkedListBoxItems.Items)
-            //{
-            //    if (Convert.ToInt32(checkedListBoxItems.GetItemCheckState(checkedListBoxItems.Items.IndexOf(items)) ) == 1)
-            //    {
-            //        listBoxSelectedItems.Items.Add(items);
-            //        checkedListBoxItems.SetItemCheckState(checkedListBoxItems.Items.IndexOf(items), 0);
-            //    }
-            //}
+            foreach (int i in checkedListBoxItems.CheckedIndices)
+            {
+                checkedListBoxItems.SetItemCheckState(i, CheckState.Unchecked);
+            }
         }
 
         private void buttonRemovefromCart_Click(object sender, EventArgs e)
