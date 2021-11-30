@@ -27,6 +27,7 @@ namespace AmazoomWeb
 		public static int truckIndex = 0;
 		static int lastIndex = 0;
 		int[] Coordinate = new int[2];
+		Truck RobotTruck;
 		
 
 		public Robot(int IDValue, int warehouseColumns, int warehouseRows, ref TruckQueue truckQueue)
@@ -34,7 +35,7 @@ namespace AmazoomWeb
 			robotID = IDValue;
 			maxColumn = warehouseColumns;
 			maxRow = warehouseRows;
-			robotBattery = new Battery(warehouseColumns, warehouseColumns);
+			robotBattery = new Battery(warehouseRows, warehouseColumns);
 			QueueofDeliveryTrucks = truckQueue;
 		}
 
@@ -45,7 +46,7 @@ namespace AmazoomWeb
 		 */
 		public static bool movement(int targetRow, int targetColumn, Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord)
         {
-			if (targetColumn + targetRow > robotBattery.BatteryCapacity) // not enough battery
+			if (2*targetColumn + 2*targetRow > robotBattery.BatteryCapacity) // not enough battery
 			{
 				dockRobot(RobotDictionaryXCoord, RobotDictionaryYcoord);
 				return false;
@@ -160,7 +161,7 @@ namespace AmazoomWeb
 		 * @param Dictionary that holds y coordinates of all the robots
 		 * @returns false if the item would exceed weight limit of robot, true if the item was grabbed
 		 */
-		public static void grabItem(string ItemName, Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord)
+		public void grabItem(string ItemName, Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord)
 		{
 
 			int targetcolumn = DatabaseInterface.ItemXLocation(ItemName);
@@ -175,6 +176,7 @@ namespace AmazoomWeb
 				Item ItemTaken = new Item(ItemName,1,ItemWeight,ItemVolume);
 				ItemsPicked.Add(ItemTaken); // Load item into robot item list
 			}
+			dockRobot(RobotDictionaryXCoord,RobotDictionaryYcoord);
 
 		}
 		/*
@@ -219,5 +221,14 @@ namespace AmazoomWeb
 			ItemsPicked.Remove(robotStockItem);//take item off robot
 			dockRobot(RobotDictionaryXCoord, RobotDictionaryYcoord);//go back to docking location 0,0
 		}
+		public void grabOrStock(string holderStarter, int targetColumn, int targetRow, Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord, string ItemName){
+			if(holderStarter == "g")
+				grabItem(ItemName,RobotDictionaryXCoord,RobotDictionaryYcoord);
+			else if(holderStarter == "s")
+				stockItem(RobotTruck, targetColumn, targetRow, RobotDictionaryXCoord,RobotDictionaryYcoord);
+		}
+
+
 	}
+
 }
