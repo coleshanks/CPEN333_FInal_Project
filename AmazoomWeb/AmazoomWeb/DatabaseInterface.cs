@@ -200,6 +200,32 @@ namespace AmazoomWeb
             return ItemLocationX;
         }
 
+        public static int ShelfLocation(string Item)
+        {
+           string query = @"
+                select
+                    ShelfNum
+                from dbo.ItemInventory
+                where ItemName  = '" + Item + @"'";;
+           DataTable table = new DataTable();
+           string sqlDataSource = connectionString;
+           SqlDataReader myReader;
+           using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+           {
+               myCon.Open();
+               using (SqlCommand myCommand = new SqlCommand(query, myCon))
+               {
+                   myReader = myCommand.ExecuteReader();
+                   table.Load(myReader); ;
+
+                   myReader.Close();
+                   myCon.Close();   
+               }
+           }
+           int ShelfLocation = table.Rows[0].Field<int>(0);
+            return ShelfLocation;
+        }
+
         public static int WarehouseLoad()
         {
            string query = @"SELECT MAX(WarehouseID) AS max_WarehouseID
