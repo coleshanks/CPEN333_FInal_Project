@@ -13,18 +13,18 @@ namespace AmazoomWeb
 {
     public class Battery
     {
-        public int BatteryCapacity = 10;
-        public int BatteryLevel = 10;
+        public int BatteryCapacity = 0;
+        int xdim;
+        int ydim;
         
         public Battery(warehouse warehouseID)
         {
-            BatteryCapacity = (warehouseID.xdim + warehouseID.ydim)*2;
-            BatteryLevel = BatteryCapacity;
+            BatteryCapacity = xdim * ydim;
         }
 
         public void BatteryCharge()
         {
-            while (BatteryLevel < BatteryCapacity)
+            while (BatteryCapacity < (xdim*ydim))
             {
                 BatteryLevel++;
             }

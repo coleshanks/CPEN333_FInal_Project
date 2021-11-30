@@ -8,12 +8,13 @@ using Microsoft.AspNetCore.HttpsPolicy;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using System.Collections.Concurrent;
 
 namespace AmazoomWeb
 {
     public class TruckQueue
     {
-        public Queue<Truck> TruckList = new Queue<Truck>();
+        public ConcurrentQueue<Truck> TruckList = new ConcurrentQueue<Truck>();
         public TruckQueue(int truckNumber)
         {
             for (int i = 0; i < truckNumber; i++)
