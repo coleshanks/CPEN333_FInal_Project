@@ -37,7 +37,7 @@ namespace AmazoomWeb
 			IDholder++;
 			string IDValue = IDholder.ToString();
 			string Xvalue = .Text;
-			string Yvalue = .ToString();
+			string Yvalue = .Text;
 
 			DatabaseInterface.addWarehouse(Xvalue,Yvalue,IDValue);
 			
