@@ -1,0 +1,54 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace AmazoomTrial
+{
+    public partial class WarehouseCreation : Form
+    {
+        public WarehouseCreation()
+        {
+            InitializeComponent();
+        }
+
+        private void buttonCancel_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void buttonCreate_Click(object sender, EventArgs e)
+        {
+            if (Convert.ToInt32(textBoxxDim.Text) <= 3 || Convert.ToInt32(textBoxyDim.Text) <= 3)
+            {
+                labelInvalidNumber.Show();
+            }
+            else
+            {
+                // Code to create warehouse
+
+                MessageBox.Show("Warehouse Created!");
+                this.Close();
+            }
+        }
+
+        private void textBox_KeyUp(object sender, KeyEventArgs e)
+        {
+            labelInvalidNumber.Hide();
+            if (textBoxxDim.Text != "" && textBoxyDim.Text != "")
+            {
+                buttonCreate.Enabled = true;
+            }
+            else
+            {
+                buttonCreate.Enabled = false;
+            }
+        }
+
+    }
+}

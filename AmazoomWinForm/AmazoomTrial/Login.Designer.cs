@@ -37,6 +37,7 @@ namespace AmazoomTrial
             this.buttonLogin = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.labelInvalid = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
             labelUsername = new System.Windows.Forms.Label();
             labelPassword = new System.Windows.Forms.Label();
             labelWelcome = new System.Windows.Forms.Label();
@@ -108,11 +109,11 @@ namespace AmazoomTrial
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(17, 74);
+            this.label1.Location = new System.Drawing.Point(45, 74);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(362, 17);
+            this.label1.Size = new System.Drawing.Size(307, 17);
             this.label1.TabIndex = 6;
-            this.label1.Text = "please enter User as username and 12345 as password";
+            this.label1.Text = "User login: username - User, password - 12345";
             // 
             // labelInvalid
             // 
@@ -125,11 +126,21 @@ namespace AmazoomTrial
             this.labelInvalid.Text = "Invalid username or password";
             this.labelInvalid.Visible = false;
             // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(18, 93);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(360, 17);
+            this.label2.TabIndex = 8;
+            this.label2.Text = "Manager login: username - Manager, password - qwerty";
+            // 
             // Login
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(392, 321);
+            this.Controls.Add(this.label2);
             this.Controls.Add(this.labelInvalid);
             this.Controls.Add(this.label1);
             this.Controls.Add(labelWelcome);
@@ -153,6 +164,7 @@ namespace AmazoomTrial
         private System.Windows.Forms.Button buttonLogin;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label labelInvalid;
+        private System.Windows.Forms.Label label2;
     }
 }
 

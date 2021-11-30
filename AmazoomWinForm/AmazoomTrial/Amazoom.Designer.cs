@@ -29,73 +29,71 @@ namespace AmazoomTrial
         /// </summary>
         private void InitializeComponent()
         {
-            this.label1 = new System.Windows.Forms.Label();
-            this.labelUser = new System.Windows.Forms.Label();
-            this.button1 = new System.Windows.Forms.Button();
-            this.labelHello = new System.Windows.Forms.Label();
+            System.Windows.Forms.PictureBox pictureBoxBanner;
+            System.Windows.Forms.Label label1;
+            this.labelLogOut = new System.Windows.Forms.Label();
+            pictureBoxBanner = new System.Windows.Forms.PictureBox();
+            label1 = new System.Windows.Forms.Label();
+            ((System.ComponentModel.ISupportInitialize)(pictureBoxBanner)).BeginInit();
             this.SuspendLayout();
+            // 
+            // pictureBoxBanner
+            // 
+            pictureBoxBanner.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            pictureBoxBanner.BackColor = System.Drawing.SystemColors.MenuHighlight;
+            pictureBoxBanner.Location = new System.Drawing.Point(0, 0);
+            pictureBoxBanner.Margin = new System.Windows.Forms.Padding(0);
+            pictureBoxBanner.Name = "pictureBoxBanner";
+            pictureBoxBanner.Size = new System.Drawing.Size(870, 48);
+            pictureBoxBanner.TabIndex = 4;
+            pictureBoxBanner.TabStop = false;
+            // 
+            // labelLogOut
+            // 
+            this.labelLogOut.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.labelLogOut.AutoSize = true;
+            this.labelLogOut.BackColor = System.Drawing.SystemColors.MenuHighlight;
+            this.labelLogOut.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.labelLogOut.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelLogOut.Location = new System.Drawing.Point(799, 18);
+            this.labelLogOut.Name = "labelLogOut";
+            this.labelLogOut.Size = new System.Drawing.Size(58, 18);
+            this.labelLogOut.TabIndex = 5;
+            this.labelLogOut.Text = "Log out";
+            this.labelLogOut.Click += new System.EventHandler(this.labelLogOut_Click);
             // 
             // label1
             // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(299, 136);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(70, 17);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "Amazoom";
-            // 
-            // labelUser
-            // 
-            this.labelUser.AutoSize = true;
-            this.labelUser.Location = new System.Drawing.Point(66, 31);
-            this.labelUser.Name = "labelUser";
-            this.labelUser.Size = new System.Drawing.Size(40, 17);
-            this.labelUser.TabIndex = 1;
-            this.labelUser.Text = "Hello";
-            // 
-            // button1
-            // 
-            this.button1.Location = new System.Drawing.Point(211, 266);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(75, 23);
-            this.button1.TabIndex = 2;
-            this.button1.Text = "Click me";
-            this.button1.UseVisualStyleBackColor = true;
-            this.button1.Click += new System.EventHandler(this.button1_Click);
-            // 
-            // labelHello
-            // 
-            this.labelHello.AutoSize = true;
-            this.labelHello.Font = new System.Drawing.Font("Microsoft Sans Serif", 28.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelHello.Location = new System.Drawing.Point(228, 335);
-            this.labelHello.Name = "labelHello";
-            this.labelHello.Size = new System.Drawing.Size(133, 55);
-            this.labelHello.TabIndex = 3;
-            this.labelHello.Text = "Hello";
+            label1.AutoSize = true;
+            label1.BackColor = System.Drawing.SystemColors.MenuHighlight;
+            label1.Font = new System.Drawing.Font("MV Boli", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            label1.Location = new System.Drawing.Point(2, 9);
+            label1.Name = "label1";
+            label1.Size = new System.Drawing.Size(123, 31);
+            label1.TabIndex = 6;
+            label1.Text = "Amazoom";
             // 
             // Amazoom
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Controls.Add(this.labelHello);
-            this.Controls.Add(this.button1);
-            this.Controls.Add(this.labelUser);
-            this.Controls.Add(this.label1);
+            this.AutoScroll = true;
+            this.ClientSize = new System.Drawing.Size(869, 533);
+            this.Controls.Add(label1);
+            this.Controls.Add(this.labelLogOut);
+            this.Controls.Add(pictureBoxBanner);
             this.Name = "Amazoom";
             this.Text = "Amazoom";
             this.Load += new System.EventHandler(this.Amazoom_Load);
+            ((System.ComponentModel.ISupportInitialize)(pictureBoxBanner)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
-
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label labelUser;
-        private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.Label labelHello;
+        private System.Windows.Forms.Label labelLogOut;
     }
 }
 

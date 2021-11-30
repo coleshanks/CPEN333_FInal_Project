@@ -1,0 +1,36 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace AmazoomTrial
+{
+    public partial class Manager : Form
+    {
+        public Manager()
+        {
+            InitializeComponent();
+        }
+
+        private void buttonCreateWarehouse_Click(object sender, EventArgs e)
+        {
+            WarehouseCreation form1 = new WarehouseCreation();
+            form1.ShowDialog();
+        }
+
+        private void buttonStockItems_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void labelLogOut_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+    }
+}

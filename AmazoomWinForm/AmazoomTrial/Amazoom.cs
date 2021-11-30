@@ -19,15 +19,12 @@ namespace AmazoomTrial
 
         private void Amazoom_Load(object sender, EventArgs e)
         {
-            labelUser.Text = "Hello " + Login.username + "!"; 
+            //labelUser.Text = "Hello " + Login.username + "!"; 
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void labelLogOut_Click(object sender, EventArgs e)
         {
-            if (labelHello.Visible == true)
-                labelHello.Hide();
-            else
-                labelHello.Show();
+            this.Close();
         }
     }
 }
