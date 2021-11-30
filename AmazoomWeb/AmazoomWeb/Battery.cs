@@ -17,8 +17,10 @@ namespace AmazoomWeb
         int xdim;
         int ydim;
         
-        public Battery(warehouse warehouseID)
+        public Battery(int warehouseRows, int warehouseColumns)
         {
+            xdim = warehouseColumns;
+            ydim = warehouseRows;
             BatteryCapacity = xdim * ydim;
         }
 
@@ -26,13 +28,13 @@ namespace AmazoomWeb
         {
             while (BatteryCapacity < (xdim*ydim))
             {
-                BatteryLevel++;
+                BatteryCapacity++;
             }
         }
 
         public void BatteryUse()
         {
-            BatteryLevel--;
+            BatteryCapacity--;
         }
 
     }

@@ -35,7 +35,7 @@ namespace AmazoomWeb
 			robotID = IDValue;
 			maxColumn = warehouseColumns;
 			maxRow = warehouseRows;
-			robotBattery = new Battery(warehouseColumns, warehouseColumns);
+			robotBattery = new Battery(warehouseRows, warehouseColumns);
 			QueueofDeliveryTrucks = truckQueue;
 		}
 
