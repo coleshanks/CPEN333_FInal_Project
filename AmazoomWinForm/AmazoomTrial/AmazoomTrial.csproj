@@ -39,6 +39,9 @@
     <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
@@ -61,8 +64,10 @@
     <Compile Include="Battery.cs" />
     <Compile Include="DatabaseInterface.cs" />
     <Compile Include="Item.cs" />
+    <Compile Include="Models\ItemInventory.cs" />
     <Compile Include="Robot.cs" />
     <Compile Include="Testing\Battery_Test.cs" />
+    <Compile Include="Testing\Program_Test.cs" />
     <Compile Include="Truck.cs" />
     <Compile Include="TruckQueue.cs" />
     <Compile Include="Warehouse.cs" />
@@ -107,7 +112,7 @@
     <EmbeddedResource Include="WarehouseCreation.resx">
       <DependentUpon>WarehouseCreation.cs</DependentUpon>
     </EmbeddedResource>
-    <None Include="appsettings.Development.json" />
+    <None Include="packages.config" />
     <None Include="Properties\app.manifest" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>

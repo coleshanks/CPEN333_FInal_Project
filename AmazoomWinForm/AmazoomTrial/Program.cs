@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using AmazoomWeb;
+using AmazoomTrial.Models;
 using System.Threading;
 
 namespace AmazoomTrial
@@ -21,8 +22,14 @@ namespace AmazoomTrial
         [STAThread]
         static void Main()
         {
-            int obj = DatabaseInterface.InventoryNumber("Froggy chair");
-            Console.WriteLine("{0}", obj);
+            List<UpdateStockList> obj = DatabaseInterface.UpdateStockList();
+
+            for (int i = 0; i< obj.Count; i++)
+            {
+                Console.WriteLine("{0}", obj[i].ItemName);
+            }
+
+            
             //Initialization
 
             //Console.Write("Insert number of robots = ");

@@ -10,9 +10,9 @@ namespace AmazoomTrial
 {
     static class Program_Test
     {
-        static void Main()
-        {
-            //Battery
-        }
+        //static void Main()
+        //{
+        //    Battery
+        //}
     }
 }

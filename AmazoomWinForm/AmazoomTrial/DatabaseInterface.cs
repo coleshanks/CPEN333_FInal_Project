@@ -1,7 +1,8 @@
 ﻿using System.Data.SqlClient;
 using System.Data;
-using AmazoomTrial;
+using AmazoomTrial.Models;
 using System.Collections.Generic;
+using Newtonsoft.Json;
 
 namespace AmazoomWeb
 {
@@ -508,35 +509,7 @@ namespace AmazoomWeb
             return ItemY;
         }
 
-        public static int NumberOfStockedItems()
-        {
-            string query = @"
-            COUNT(select ItemName from dbo.ItemInventory where ItemCount > 0) ";
-
-            DataTable table = new DataTable();
-            string sqlDataSource = connectionString;
-            SqlDataReader myReader;
-            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
-            {
-                myCon.Open();
-                using (SqlCommand myCommand = new SqlCommand(query, myCon))
-                {
-                    myReader = myCommand.ExecuteReader();
-                    table.Load(myReader); ;
-
-                    myReader.Close();
-                    myCon.Close();
-                }
-            }
-                List<string> ItemList = new List<string>();
-                for (int i = 0; i < )
-                    string ItemRestocked = table.Rows[i].Field<string>(0);
-                return ItemRestocked;
-        }
-
-
-
-        public static int UpdateStockList()
+        public static List<UpdateStockList> UpdateStockList()
         {
             string query = @"
             select ItemName from dbo.ItemInventory where ItemCount > 0 ";
@@ -556,10 +529,11 @@ namespace AmazoomWeb
                     myCon.Close();
                 }
             }
-            List<string> ItemList = new List<string>();
-            for (int i = 0; i < )
-            string ItemRestocked = table.Rows[i].Field<string>(0);
-            return ItemRestocked;
+
+            string json = JsonConvert.SerializeObject(table);
+            List<UpdateStockList> ItemList = JsonConvert.DeserializeObject<List<UpdateStockList>>(json);
+
+            return ItemList;
         }
 
 
