@@ -46,7 +46,7 @@ namespace AmazoomWeb
 		 */
 		public static bool movement(int targetRow, int targetColumn, Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord)
         {
-			if (targetColumn + targetRow > robotBattery.BatteryCapacity) // not enough battery
+			if (2*targetColumn + 2*targetRow > robotBattery.BatteryCapacity) // not enough battery
 			{
 				dockRobot(RobotDictionaryXCoord, RobotDictionaryYcoord);
 				return false;
