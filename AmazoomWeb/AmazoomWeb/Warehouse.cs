@@ -39,7 +39,6 @@ namespace AmazoomWeb
 			string Yvalue = .ToString();
 
 			DatabaseInterface.addWarehouse(Xvalue,Yvalue,IDValue);
-			warehouseList.Add(new Warehouse(warehouseXsize, warehouseYsize, robotNum, i, ref ListOfTrucks));
 			
 		}
 

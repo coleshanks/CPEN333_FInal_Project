@@ -53,6 +53,10 @@ namespace AmazoomWeb
 
        }
 
+       public static void BuyProduct (string ItemName){
+          
+       }
+
 
     }
 }
