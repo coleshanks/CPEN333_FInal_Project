@@ -7,7 +7,7 @@ namespace AmazoomWeb
 {
     public class DatabaseInterface
     {
-        public static string connectionString = "Data Source = localhost;Initial Catalog=AmazoomDB; Integrated Security=false; User Id=sa; Password=Password.1";
+        public static string connectionString = "Data Source = localhost;Initial Catalog=AmazoomDB; Integrated Security=true";
 
       
 
@@ -510,35 +510,7 @@ namespace AmazoomWeb
             return ItemY;
         }
 
-        public static int NumberOfStockedItems()
-        {
-            string query = @"
-            COUNT(select ItemName from dbo.ItemInventory where ItemCount > 0) ";
-
-            DataTable table = new DataTable();
-            string sqlDataSource = connectionString;
-            SqlDataReader myReader;
-            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
-            {
-                myCon.Open();
-                using (SqlCommand myCommand = new SqlCommand(query, myCon))
-                {
-                    myReader = myCommand.ExecuteReader();
-                    table.Load(myReader); ;
-
-                    myReader.Close();
-                    myCon.Close();
-                }
-            }
-                List<string> ItemList = new List<string>();
-                for (int i = 0; i < )
-                    string ItemRestocked = table.Rows[i].Field<string>(0);
-                return ItemRestocked;
-        }
-
-
-
-        public static int UpdateStockList()
+        public static List<string> UpdateStockList()
         {
             string query = @"
             select ItemName from dbo.ItemInventory where ItemCount > 0 ";
@@ -559,9 +531,12 @@ namespace AmazoomWeb
                 }
             }
             List<string> ItemList = new List<string>();
-            for (int i = 0; i < )
-            string ItemRestocked = table.Rows[i].Field<string>(0);
-            return ItemRestocked;
+            for (int i = 0; i < 382; i++)
+            {
+                string ItemRestocked = table.Rows[i].Field<string>(0);
+                ItemList.Add(ItemRestocked);
+            }
+            return ItemList;
         }
 
 

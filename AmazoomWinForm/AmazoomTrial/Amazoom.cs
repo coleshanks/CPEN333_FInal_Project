@@ -20,7 +20,14 @@ namespace AmazoomTrial
 
         private void Amazoom_Load(object sender, EventArgs e)
         {
-            labelUsername.Text = "Hello " + Login.username + "!"; 
+            labelUsername.Text = "Hello " + Login.username + "!";
+
+            List<string> InStockItems = DatabaseInterface.UpdateStockList();
+
+            foreach (string item in InStockItems)
+            {
+                checkedListBoxItems.Items.Add(item);
+            }
         }
 
         private void labelLogOut_Click(object sender, EventArgs e)

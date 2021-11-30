@@ -98,14 +98,9 @@ namespace AmazoomTrial
             this.checkedListBoxItems.CheckOnClick = true;
             this.checkedListBoxItems.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.checkedListBoxItems.FormattingEnabled = true;
-            this.checkedListBoxItems.Items.AddRange(new object[] {
-            "rock",
-            "butter",
-            "costume",
-            "battery"});
             this.checkedListBoxItems.Location = new System.Drawing.Point(12, 143);
             this.checkedListBoxItems.Name = "checkedListBoxItems";
-            this.checkedListBoxItems.Size = new System.Drawing.Size(298, 378);
+            this.checkedListBoxItems.Size = new System.Drawing.Size(298, 354);
             this.checkedListBoxItems.TabIndex = 8;
             // 
             // listBoxSelectedItems

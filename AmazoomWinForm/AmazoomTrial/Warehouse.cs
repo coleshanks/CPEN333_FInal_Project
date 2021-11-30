@@ -2,12 +2,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Logging;
 using System.Collections.Concurrent;
 using System.Threading;
+using AmazoomTrial;
+
 namespace AmazoomWeb
 {
 	public class Warehouse
@@ -31,13 +29,11 @@ namespace AmazoomWeb
             }
 
 		}
-		public static void createNewWarehouse()
+		public static void createNewWarehouse(string Xvalue, string Yvalue)
 		{
 			int IDholder = DatabaseInterface.WarehouseLoad();
 			IDholder++;
 			string IDValue = IDholder.ToString();
-			string Xvalue = .Text;
-			string Yvalue = .Text;
 
 			DatabaseInterface.addWarehouse(Xvalue,Yvalue,IDValue);
 			
