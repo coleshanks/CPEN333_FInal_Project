@@ -26,8 +26,8 @@ namespace AmazoomTrial
         {
             labelUsername.Text = "Hello " + Login.username + "!";
 
-            //List<UpdateStockList> obj = DatabaseInterface.AllItemsList();
-            List<UpdateStockList> obj = DatabaseInterface.UpdateStockList();
+            List<UpdateStockList> obj = DatabaseInterface.AllItemsList();
+            //List<UpdateStockList> obj = DatabaseInterface.UpdateStockList();
 
             for (int i = 0; i < obj.Count; i++)
             {
@@ -45,16 +45,16 @@ namespace AmazoomTrial
         {
             foreach (object itemChecked in checkedListBoxItems.CheckedItems)
             {
-                //int numberOfStock = DatabaseInterface.InventoryNumber(itemChecked.ToString());
-                //if (numberOfStock > 0)
-                //{
-                listBoxSelectedItems.Items.Add(itemChecked);
-                // DatabaseInterface.InventoryChange(itemChecked.ToString(), --numberOfStock);
-                //}
-                //else
-                //{
-                //    MessageBox.Show(itemChecked.ToString() + " is out of stock");
-                //}
+                int numberOfStock = DatabaseInterface.InventoryNumber(itemChecked.ToString());
+                if (numberOfStock > 0)
+                {
+                    listBoxSelectedItems.Items.Add(itemChecked);
+                    DatabaseInterface.InventoryChange(itemChecked.ToString(), --numberOfStock);
+                }
+                else
+                {
+                    MessageBox.Show(itemChecked.ToString() + " is out of stock");
+                }
             }
             foreach (int i in checkedListBoxItems.CheckedIndices)
             {
@@ -64,9 +64,9 @@ namespace AmazoomTrial
 
         private void buttonRemovefromCart_Click(object sender, EventArgs e)
         {
+            int numberOfStock = DatabaseInterface.InventoryNumber(listBoxSelectedItems.SelectedItem.ToString());
+            DatabaseInterface.InventoryChange(listBoxSelectedItems.SelectedItem.ToString(), ++numberOfStock);
             listBoxSelectedItems.Items.Remove(listBoxSelectedItems.SelectedItem);
-            //int numberOfStock = DatabaseInterface.InventoryNumber(listBoxSelectedItems.SelectedItem.ToString());
-            //DatabaseInterface.InventoryChange(listBoxSelectedItems.SelectedItem.ToString(), ++numberOfStock);
         }
 
         private void listBoxSelectedItems_SelectedIndexChanged(object sender, EventArgs e)

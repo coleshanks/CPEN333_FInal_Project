@@ -29,7 +29,7 @@ namespace AmazoomTrial
                 Console.WriteLine("{0}", obj[i].ItemName);
             }
 
-
+            //DatabaseInterface.InventoryChange("Caterpillar costume", 1);
             //        //Initialization
 
             //        Console.Write("Insert number of robots = ");
@@ -56,24 +56,24 @@ namespace AmazoomTrial
 
         public static void BuyProduct(string ItemName)
         {
-            int InventoryNumber = DatabaseInterface.InventoryNumber(ItemName);
+            //int InventoryNumber = DatabaseInterface.InventoryNumber(ItemName);
             int warehouseNumber = DatabaseInterface.FindWarehouseID(ItemName);
-            if (InventoryNumber > 0)
+            //if (InventoryNumber > 0)
+            //{
+            Robot holderRobot;
+            if (warehouseList[warehouseNumber].robotInWarehouse.TryPop(out holderRobot) == true)
             {
-                Robot holderRobot;
-                if (warehouseList[warehouseNumber].robotInWarehouse.TryPop(out holderRobot) == true)
-                {
-                    Task thread = new Task(() => holderRobot.grabItem(ItemName, RobotDictionaryXcoord, RobotDictionaryYcoord));
-                }
-                else
-                {
-                    ShowError();
-                }
+                Task thread = new Task(() => holderRobot.grabItem(ItemName, RobotDictionaryXcoord, RobotDictionaryYcoord));
             }
             else
             {
                 ShowError();
             }
+            //}
+            //else
+            //{
+            //    ShowError();
+            //}
         }
 
         public static void ShowError()

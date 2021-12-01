@@ -167,8 +167,8 @@ namespace AmazoomWeb
 			if (movement(targetrow, targetcolumn, RobotDictionaryXCoord, RobotDictionaryYcoord)) //if you can move to that location
 			{
 				Console.WriteLine("got item");
-				int numberOfItemsInstock = DatabaseInterface.InventoryNumber(ItemName);
-				DatabaseInterface.InventoryChange(ItemName, --numberOfItemsInstock);
+				//int numberOfItemsInstock = DatabaseInterface.InventoryNumber(ItemName);
+				//DatabaseInterface.InventoryChange(ItemName, --numberOfItemsInstock);
 				Item ItemTaken = new Item(ItemName,1,ItemWeight,ItemVolume);
 				ItemsPicked.Add(ItemTaken); // Load item into robot item list
 			}
