@@ -219,7 +219,7 @@ namespace AmazoomWeb
             int numberOfItemsInStock = DatabaseInterface.InventoryNumber(robotStockItem.name);//get item count
 			DatabaseInterface.InventoryChange(robotStockItem.name,++numberOfItemsInStock);//increase item count
 			ItemsPicked.Remove(robotStockItem);//take item off robot
-			dockRobot(RobotDictionaryXCoord, RobotDictionaryYcoord);//go back to docking location 0,0
+			robotInMotion(0,0,RobotDictionaryXCoord, RobotDictionaryYcoord);//go back to docking location 0,0
 		}
 		public void grabOrStock(string holderStarter, int targetColumn, int targetRow, Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord, string ItemName){
 			if(holderStarter == "g")

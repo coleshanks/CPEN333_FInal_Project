@@ -14,9 +14,15 @@ namespace AmazoomWeb
             testWarehouse.Add(new Warehouse(10,10,10,1,ref listOfTrucks));
             Functions = new Actions(testWarehouse, listOfTrucks);
         }
-        public void TestBuy(){
+        public void TestBuy()
+        {
             string Item = "Halo";
             Functions.BuyProduct(Item);
+        }
+
+        public void TestRestock()
+        {
+            Functions.StockProduct();
         }
     }
 }

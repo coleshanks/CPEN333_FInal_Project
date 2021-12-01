@@ -12,9 +12,8 @@ namespace AmazoomTrial
     {
         static void Main()
         {
-            Console.WriteLine("hi");
             RobotTest TestCase = new RobotTest();
-            TestCase.TestBuy();
+            TestCase.TestRestock();
             int obj = DatabaseInterface.InventoryNumber("Halo");
             Console.WriteLine("{0}", obj);
         }

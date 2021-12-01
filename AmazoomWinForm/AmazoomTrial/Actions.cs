@@ -18,17 +18,17 @@ namespace AmazoomWeb
           int warehouseNumber = DatabaseInterface.FindWarehouseID(ItemName);
           if (InventoryNumber > 0 )
           {
-              Console.WriteLine("there is stock");
-              Console.WriteLine("it is in warehouse {0} ",warehouseNumber);
-              Console.WriteLine("There are {0}", InventoryNumber);
+            Console.WriteLine("there is stock");
+            Console.WriteLine("it is in warehouse {0} ",warehouseNumber);
+            Console.WriteLine("There are {0}", InventoryNumber);
             Robot holderRobot;
             if(warehouseList[warehouseNumber].robotInWarehouse.TryPop(out holderRobot)==true){
-                Console.WriteLine("sending a robot");
-                    Action<object> action = (object obj) => { holderRobot.grabItem(ItemName, warehouseList[warehouseNumber].RobotDictionaryXcoord, warehouseList[warehouseNumber].RobotDictionaryYcoord); };
-                    Task thread = new Task(action, "alpha");
-                    thread.Start();
-                    //thread.Wait();
-                    //holderRobot.grabItem(ItemName,warehouseList[warehouseNumber].RobotDictionaryXcoord,warehouseList[warehouseNumber].RobotDictionaryYcoord);
+              Console.WriteLine("sending a robot");
+              Action<object> action = (object obj) => { holderRobot.grabItem(ItemName, warehouseList[warehouseNumber].RobotDictionaryXcoord, warehouseList[warehouseNumber].RobotDictionaryYcoord); };
+              Task thread = new Task(action, "alpha");
+              thread.Start();
+            //thread.Wait();
+            //holderRobot.grabItem(ItemName,warehouseList[warehouseNumber].RobotDictionaryXcoord,warehouseList[warehouseNumber].RobotDictionaryYcoord);
 
                 }
             else{
@@ -47,6 +47,7 @@ namespace AmazoomWeb
          while(restockProduct > 0){
             Truck holderTruck;
             ListOfTrucks.TruckList.TryPeek(out holderTruck);
+            
             while(holderTruck.truckVolumeCapacity < holderTruck.maxVolume && holderTruck.truckWeightCapacity < holderTruck.maxWeight){
                string ItemName = DatabaseInterface.NameFromID(restockProduct);
                int ItemWeight = DatabaseInterface.WeightFromID(restockProduct);
@@ -62,7 +63,8 @@ namespace AmazoomWeb
                Robot holderRobot;
                if(warehouseList[WarehousNum].robotInWarehouse.TryPop(out holderRobot) == true){
                   Task task = new Task(() => holderRobot.stockItem(holderTruck,ItemX,ItemY,warehouseList[WarehousNum].RobotDictionaryXcoord,warehouseList[WarehousNum].RobotDictionaryYcoord));
-                  }
+                            task.Start();
+                        }
                }
                //go restock
                ListOfTrucks.TruckList.TryDequeue(out holderTruck);
