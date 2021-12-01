@@ -1,7 +1,11 @@
-﻿using System.Data.SqlClient;
+﻿
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Configuration;
+using System.Data.SqlClient;
 using System.Data;
-using AmazoomTrial;
-using System.Collections.Generic;
+using AmazoomWeb.Models;
+using Microsoft.AspNetCore.Hosting;
 
 namespace AmazoomWeb
 {
@@ -510,63 +514,7 @@ namespace AmazoomWeb
             return ItemY;
         }
 
-        public static int NumberOfStockedItems()
-        {
-            string query = @"
-            COUNT(select ItemName from dbo.ItemInventory where ItemCount > 0) ";
-
-            DataTable table = new DataTable();
-            string sqlDataSource = connectionString;
-            SqlDataReader myReader;
-            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
-            {
-                myCon.Open();
-                using (SqlCommand myCommand = new SqlCommand(query, myCon))
-                {
-                    myReader = myCommand.ExecuteReader();
-                    table.Load(myReader); ;
-
-                    myReader.Close();
-                    myCon.Close();
-                }
-            }
-                List<string> ItemList = new List<string>();
-                for (int i = 0; i < )
-                    string ItemRestocked = table.Rows[i].Field<string>(0);
-                return ItemRestocked;
-        }
-
-
-
-        public static int UpdateStockList()
-        {
-            string query = @"
-            select ItemName from dbo.ItemInventory where ItemCount > 0 ";
-
-            DataTable table = new DataTable();
-            string sqlDataSource = connectionString;
-            SqlDataReader myReader;
-            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
-            {
-                myCon.Open();
-                using (SqlCommand myCommand = new SqlCommand(query, myCon))
-                {
-                    myReader = myCommand.ExecuteReader();
-                    table.Load(myReader); ;
-
-                    myReader.Close();
-                    myCon.Close();
-                }
-            }
-            List<string> ItemList = new List<string>();
-            for (int i = 0; i < )
-            string ItemRestocked = table.Rows[i].Field<string>(0);
-            return ItemRestocked;
-        }
-
-
-
-
+        
 
 
     }

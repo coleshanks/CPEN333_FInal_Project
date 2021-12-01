@@ -44,7 +44,7 @@ namespace AmazoomWeb
 		 * @param targetRow row to be reached
 		 * @param targetColumn column to be reached
 		 */
-		public static bool movement(int targetRow, int targetColumn, Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord)
+		public bool movement(int targetRow, int targetColumn, Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord)
         {
 			if (2*targetColumn + 2*targetRow > robotBattery.BatteryCapacity) // not enough battery
 			{
@@ -53,7 +53,7 @@ namespace AmazoomWeb
 			}
 			else
 			{	
-				if (RobotDictionaryXCoord.ContainsValue(targetColumn))
+				if (RobotDictionaryXCoord.ContainsValue(targetColumn) == true)
 				{
 					int keyHolderMovement = RobotDictionaryXCoord.FirstOrDefault(x => x.Value == targetColumn).Key;
 					if (targetRow > RobotDictionaryYcoord[keyHolderMovement])//if there is another robot in the way
@@ -118,7 +118,7 @@ namespace AmazoomWeb
 		 * @param Dictionary that holds y coordinates of all the robots
 		 * 
 		 */
-		public static void dockRobot(Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord)
+		public void dockRobot(Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord)
         {
 			if(currentColumn > 0 && currentRow > 0)//move to dock station
 			{
@@ -171,12 +171,14 @@ namespace AmazoomWeb
 
 			if (movement(targetrow, targetcolumn, RobotDictionaryXCoord, RobotDictionaryYcoord)) //if you can move to that location
 			{
+				Console.WriteLine("got item");
 				int numberOfItemsInstock = DatabaseInterface.InventoryNumber(ItemName);
 				DatabaseInterface.InventoryChange(ItemName, --numberOfItemsInstock);
 				Item ItemTaken = new Item(ItemName,1,ItemWeight,ItemVolume);
 				ItemsPicked.Add(ItemTaken); // Load item into robot item list
 			}
 			dockRobot(RobotDictionaryXCoord,RobotDictionaryYcoord);
+			Console.WriteLine("Delivered item");
 
 		}
 		/*
