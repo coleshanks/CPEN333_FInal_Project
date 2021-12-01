@@ -24,13 +24,13 @@ namespace AmazoomWeb
             Robot holderRobot;
             if(warehouseList[warehouseNumber].robotInWarehouse.TryPop(out holderRobot)==true){
                 Console.WriteLine("sending a robot");
-            //     Action<object> action = (object obj) =>{holderRobot.grabItem(ItemName,warehouseList[warehouseNumber].RobotDictionaryXcoord,warehouseList[warehouseNumber].RobotDictionaryYcoord);};
-            //    Task thread = new Task(action, "alpha");
-            //    thread.Start();
-            //    thread.Wait();
-            holderRobot.grabItem(ItemName,warehouseList[warehouseNumber].RobotDictionaryXcoord,warehouseList[warehouseNumber].RobotDictionaryYcoord);
-            
-            }
+                    Action<object> action = (object obj) => { holderRobot.grabItem(ItemName, warehouseList[warehouseNumber].RobotDictionaryXcoord, warehouseList[warehouseNumber].RobotDictionaryYcoord); };
+                    Task thread = new Task(action, "alpha");
+                    thread.Start();
+                    //thread.Wait();
+                    //holderRobot.grabItem(ItemName,warehouseList[warehouseNumber].RobotDictionaryXcoord,warehouseList[warehouseNumber].RobotDictionaryYcoord);
+
+                }
             else{
                 Console.WriteLine("no stock");
                ShowError();

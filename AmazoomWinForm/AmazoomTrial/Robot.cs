@@ -140,7 +140,8 @@ namespace AmazoomWeb
 						holderTruck.truckVolumeCapacity += ItemsPicked[0].volume;//looks at top of queue and adds the volume
 						ItemsPicked.RemoveAt(0);
 
-						dockRobot(RobotDictionaryXCoord, RobotDictionaryYcoord);//move it back to origin
+						robotInMotion(0,0,RobotDictionaryXCoord, RobotDictionaryYcoord);//move it back to origin
+						break;
 					}
 				}
             }
@@ -170,7 +171,9 @@ namespace AmazoomWeb
 				DatabaseInterface.InventoryChange(ItemName, --numberOfItemsInstock);
 				Item ItemTaken = new Item(ItemName,1,ItemWeight,ItemVolume);
 				ItemsPicked.Add(ItemTaken); // Load item into robot item list
+
 			}
+			Console.WriteLine("{0}", ItemsPicked[0].name);
 			dockRobot(RobotDictionaryXCoord,RobotDictionaryYcoord);
 			Console.WriteLine("Delivered item");
 
@@ -182,6 +185,7 @@ namespace AmazoomWeb
 		*/
 		public static bool loadItem(Truck DeliveryTruck)
 		{
+
 
 			if (DeliveryTruck.truckWeightCapacity + ItemsPicked[0].weight <= DeliveryTruck.maxWeight &&
 				DeliveryTruck.truckVolumeCapacity + ItemsPicked[0].volume <= DeliveryTruck.maxVolume) //checks if not over truck weight and volume capacity
