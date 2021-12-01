@@ -75,5 +75,10 @@ namespace AmazoomTrial
                 // buy items in list box
             }
         }
+
+        private void textBoxSearch_KeyUp(object sender, KeyEventArgs e)
+        {
+
+        }
     }
 }

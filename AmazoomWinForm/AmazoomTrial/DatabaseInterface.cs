@@ -531,7 +531,8 @@ namespace AmazoomWeb
                 }
             }
             List<string> ItemList = new List<string>();
-            for (int i = 0; i < 382; i++)
+            int maxNum = NumOfInstockItems();
+            for (int i = 0; i < maxNum; i++)
             {
                 string ItemRestocked = table.Rows[i].Field<string>(0);
                 ItemList.Add(ItemRestocked);
@@ -539,10 +540,28 @@ namespace AmazoomWeb
             return ItemList;
         }
 
+        public static int NumOfInstockItems()
+        {
+            string query = @"
+            select COUNT(*) from dbo.ItemInventory where ItemCount > 0";
 
+            DataTable table = new DataTable();
+            string sqlDataSource = connectionString;
+            SqlDataReader myReader;
+            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+            {
+                myCon.Open();
+                using (SqlCommand myCommand = new SqlCommand(query, myCon))
+                {
+                    myReader = myCommand.ExecuteReader();
+                    table.Load(myReader); ;
 
-
-
-
+                    myReader.Close();
+                    myCon.Close();
+                }
+            }
+            int InStockItems = table.Rows[0].Field<int>(0);
+            return InStockItems;
+        }
     }
 }

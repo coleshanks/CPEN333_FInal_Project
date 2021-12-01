@@ -38,6 +38,7 @@ namespace AmazoomTrial
             this.labelUsername = new System.Windows.Forms.Label();
             this.buttonRemovefromCart = new System.Windows.Forms.Button();
             this.buttonBuyItems = new System.Windows.Forms.Button();
+            this.textBoxSearch = new System.Windows.Forms.TextBox();
             pictureBoxBanner = new System.Windows.Forms.PictureBox();
             label1 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(pictureBoxBanner)).BeginInit();
@@ -95,10 +96,12 @@ namespace AmazoomTrial
             // 
             // checkedListBoxItems
             // 
+            this.checkedListBoxItems.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
             this.checkedListBoxItems.CheckOnClick = true;
             this.checkedListBoxItems.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.checkedListBoxItems.FormattingEnabled = true;
-            this.checkedListBoxItems.Location = new System.Drawing.Point(12, 143);
+            this.checkedListBoxItems.Location = new System.Drawing.Point(12, 168);
             this.checkedListBoxItems.Name = "checkedListBoxItems";
             this.checkedListBoxItems.Size = new System.Drawing.Size(298, 354);
             this.checkedListBoxItems.TabIndex = 8;
@@ -151,12 +154,22 @@ namespace AmazoomTrial
             this.buttonBuyItems.UseVisualStyleBackColor = true;
             this.buttonBuyItems.Click += new System.EventHandler(this.buttonBuyItems_Click);
             // 
+            // textBoxSearch
+            // 
+            this.textBoxSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.textBoxSearch.Location = new System.Drawing.Point(12, 132);
+            this.textBoxSearch.Name = "textBoxSearch";
+            this.textBoxSearch.Size = new System.Drawing.Size(298, 30);
+            this.textBoxSearch.TabIndex = 0;
+            this.textBoxSearch.KeyUp += new System.Windows.Forms.KeyEventHandler(this.textBoxSearch_KeyUp);
+            // 
             // Amazoom
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
             this.ClientSize = new System.Drawing.Size(869, 533);
+            this.Controls.Add(this.textBoxSearch);
             this.Controls.Add(this.buttonBuyItems);
             this.Controls.Add(this.buttonRemovefromCart);
             this.Controls.Add(this.labelUsername);
@@ -183,6 +196,7 @@ namespace AmazoomTrial
         private System.Windows.Forms.Label labelUsername;
         private System.Windows.Forms.Button buttonRemovefromCart;
         private System.Windows.Forms.Button buttonBuyItems;
+        private System.Windows.Forms.TextBox textBoxSearch;
     }
 }
 
