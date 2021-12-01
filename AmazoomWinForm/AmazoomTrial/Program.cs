@@ -11,8 +11,8 @@ namespace AmazoomTrial
 {
     static class Program
     {
-        public static Dictionary<int, int> RobotDictionaryXcoord;
-        public static Dictionary<int, int> RobotDictionaryYcoord;
+        public static Dictionary<int, int> RobotDictionaryXcoord = new Dictionary<int, int>();
+        public static Dictionary<int, int> RobotDictionaryYcoord = new Dictionary<int, int>();
         public static List<Warehouse> warehouseList = new List<Warehouse>();
         public static List<Thread> ThreadList = new List<Thread>();
 

@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using AmazoomTrial.Models;
 using AmazoomWeb;
+using System.Threading;
 
 namespace AmazoomTrial
 {
@@ -25,6 +26,7 @@ namespace AmazoomTrial
         {
             labelUsername.Text = "Hello " + Login.username + "!";
 
+            //List<UpdateStockList> obj = DatabaseInterface.AllItemsList();
             List<UpdateStockList> obj = DatabaseInterface.UpdateStockList();
 
             for (int i = 0; i < obj.Count; i++)
@@ -43,7 +45,16 @@ namespace AmazoomTrial
         {
             foreach (object itemChecked in checkedListBoxItems.CheckedItems)
             {
+                //int numberOfStock = DatabaseInterface.InventoryNumber(itemChecked.ToString());
+                //if (numberOfStock > 0)
+                //{
                 listBoxSelectedItems.Items.Add(itemChecked);
+                // DatabaseInterface.InventoryChange(itemChecked.ToString(), --numberOfStock);
+                //}
+                //else
+                //{
+                //    MessageBox.Show(itemChecked.ToString() + " is out of stock");
+                //}
             }
             foreach (int i in checkedListBoxItems.CheckedIndices)
             {
@@ -54,6 +65,8 @@ namespace AmazoomTrial
         private void buttonRemovefromCart_Click(object sender, EventArgs e)
         {
             listBoxSelectedItems.Items.Remove(listBoxSelectedItems.SelectedItem);
+            //int numberOfStock = DatabaseInterface.InventoryNumber(listBoxSelectedItems.SelectedItem.ToString());
+            //DatabaseInterface.InventoryChange(listBoxSelectedItems.SelectedItem.ToString(), ++numberOfStock);
         }
 
         private void listBoxSelectedItems_SelectedIndexChanged(object sender, EventArgs e)
@@ -78,7 +91,10 @@ namespace AmazoomTrial
             {
                 foreach(var item in listBoxSelectedItems.Items)
                 {
-                    //Program.BuyProduct(item.ToString());
+                    //Task buy = Task.Run(() =>
+                    //{
+                    //    Program.BuyProduct(item.ToString());
+                    //});
                 }
                 listBoxSelectedItems.Items.Clear();
                 MessageBox.Show("Order placed!");
@@ -88,21 +104,11 @@ namespace AmazoomTrial
         private void textBoxSearch_KeyUp(object sender, KeyEventArgs e)
         {
             checkedListBoxItems.Items.Clear();
-            if (textBoxSearch.Text == "")
+            foreach (string item in inStockItems)
             {
-                foreach (string item in inStockItems)
+                if (item.IndexOf(textBoxSearch.Text, StringComparison.OrdinalIgnoreCase) >= 0)
                 {
                     checkedListBoxItems.Items.Add(item);
-                }
-            }
-            else
-            {
-                foreach (string item in inStockItems)
-                {
-                    if (item.IndexOf(textBoxSearch.Text, StringComparison.OrdinalIgnoreCase) >= 0)
-                    {
-                        checkedListBoxItems.Items.Add(item);
-                    }
                 }
             }
         }
