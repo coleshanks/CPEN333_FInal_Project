@@ -99,7 +99,7 @@ namespace AmazoomTrial
             {
                 foreach (string item in inStockItems)
                 {
-                    if (item.Contains(textBoxSearch.Text) == true)
+                    if (item.IndexOf(textBoxSearch.Text, StringComparison.OrdinalIgnoreCase) >= 0)
                     {
                         checkedListBoxItems.Items.Add(item);
                     }

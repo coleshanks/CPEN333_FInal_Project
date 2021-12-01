@@ -71,6 +71,16 @@ namespace AmazoomTrial
             label1.TabIndex = 6;
             label1.Text = "Amazoom";
             // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            label2.Location = new System.Drawing.Point(690, 135);
+            label2.Name = "label2";
+            label2.Size = new System.Drawing.Size(81, 25);
+            label2.TabIndex = 13;
+            label2.Text = "My Cart";
+            // 
             // labelLogOut
             // 
             this.labelLogOut.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
@@ -166,16 +176,6 @@ namespace AmazoomTrial
             this.textBoxSearch.Size = new System.Drawing.Size(263, 30);
             this.textBoxSearch.TabIndex = 0;
             this.textBoxSearch.KeyUp += new System.Windows.Forms.KeyEventHandler(this.textBoxSearch_KeyUp);
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            label2.Location = new System.Drawing.Point(690, 135);
-            label2.Name = "label2";
-            label2.Size = new System.Drawing.Size(81, 25);
-            label2.TabIndex = 13;
-            label2.Text = "My Cart";
             // 
             // pictureBox1
             // 
