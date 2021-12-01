@@ -66,7 +66,6 @@
     <Compile Include="Item.cs" />
     <Compile Include="Models\ItemInventory.cs" />
     <Compile Include="Robot.cs" />
-    <Compile Include="Testing\Battery_Test.cs" />
     <Compile Include="Testing\Program_Test.cs" />
     <Compile Include="Truck.cs" />
     <Compile Include="TruckQueue.cs" />

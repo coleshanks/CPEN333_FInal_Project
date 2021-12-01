@@ -8,8 +8,8 @@ namespace AmazoomWeb
 {
     public class DatabaseInterface
     {
-        //public static string connectionString = "Data Source = localhost;Initial Catalog=AmazoomDB; Integrated Security=true";
-        public static string connectionString = "Data Source = localhost;Initial Catalog = AmazoomDB; Integrated Security = false; User Id = sa; Password=Password.1";
+        public static string connectionString = "Data Source = localhost;Initial Catalog=AmazoomDB; Integrated Security=true";
+        //public static string connectionString = "Data Source = localhost;Initial Catalog = AmazoomDB; Integrated Security = false; User Id = sa; Password=Password.1";
 
         public DatabaseInterface()
         {
@@ -374,7 +374,7 @@ namespace AmazoomWeb
         public static string NameFromID(int ItemID)
         {
             string query = @"
-            select ItemID from dbo.ItemInventory where ItemID = " + ItemID.ToString() + @"";
+            select ItemName from dbo.ItemInventory where ItemID = " + ItemID.ToString() + @"";
 
             DataTable table = new DataTable();
             string sqlDataSource = connectionString;
