@@ -4,16 +4,15 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 using System.Data.SqlClient;
 using System.Data;
-using AmazoomWeb.Models;
-using Microsoft.AspNetCore.Hosting;
+using AmazoomTrial.Models;
+using System.Collections.Generic;
+using Newtonsoft.Json;
 
 namespace AmazoomWeb
 {
     public class DatabaseInterface
     {
-        public static string connectionString = "Data Source = localhost;Initial Catalog=AmazoomDB; Integrated Security=false; User Id=sa; Password=Password.1";
-
-      
+        public static string connectionString = "Data Source = localhost;Initial Catalog=AmazoomDB; Integrated Security=true";
 
         public DatabaseInterface()
         {
@@ -514,7 +513,36 @@ namespace AmazoomWeb
             return ItemY;
         }
 
-        
+        public static List<UpdateStockList> UpdateStockList()
+        {
+            string query = @"
+            select ItemName from dbo.ItemInventory where ItemCount > 0 ";
+
+            DataTable table = new DataTable();
+            string sqlDataSource = connectionString;
+            SqlDataReader myReader;
+            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+            {
+                myCon.Open();
+                using (SqlCommand myCommand = new SqlCommand(query, myCon))
+                {
+                    myReader = myCommand.ExecuteReader();
+                    table.Load(myReader); ;
+
+                    myReader.Close();
+                    myCon.Close();
+                }
+            }
+
+            string json = JsonConvert.SerializeObject(table);
+            List<UpdateStockList> ItemList = JsonConvert.DeserializeObject<List<UpdateStockList>>(json);
+
+            return ItemList;
+        }
+
+
+
+
 
 
     }
