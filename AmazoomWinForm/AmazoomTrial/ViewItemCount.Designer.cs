@@ -100,7 +100,6 @@ namespace AmazoomTrial
             this.Controls.Add(this.label1);
             this.Controls.Add(this.comboBoxItems);
             this.Name = "ViewItemCount";
-            this.Text = "Amazoom";
             this.Load += new System.EventHandler(this.ViewItemCount_Load);
             this.ResumeLayout(false);
             this.PerformLayout();

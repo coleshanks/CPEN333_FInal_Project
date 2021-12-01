@@ -40,10 +40,12 @@ namespace AmazoomTrial
             this.buttonRemovefromCart = new System.Windows.Forms.Button();
             this.buttonBuyItems = new System.Windows.Forms.Button();
             this.textBoxSearch = new System.Windows.Forms.TextBox();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             pictureBoxBanner = new System.Windows.Forms.PictureBox();
             label1 = new System.Windows.Forms.Label();
             label2 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(pictureBoxBanner)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // pictureBoxBanner
@@ -161,7 +163,7 @@ namespace AmazoomTrial
             this.textBoxSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.textBoxSearch.Location = new System.Drawing.Point(12, 132);
             this.textBoxSearch.Name = "textBoxSearch";
-            this.textBoxSearch.Size = new System.Drawing.Size(298, 30);
+            this.textBoxSearch.Size = new System.Drawing.Size(263, 30);
             this.textBoxSearch.TabIndex = 0;
             this.textBoxSearch.KeyUp += new System.Windows.Forms.KeyEventHandler(this.textBoxSearch_KeyUp);
             // 
@@ -175,12 +177,22 @@ namespace AmazoomTrial
             label2.TabIndex = 13;
             label2.Text = "My Cart";
             // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::AmazoomTrial.Properties.Resources.searchIcon;
+            this.pictureBox1.Location = new System.Drawing.Point(275, 132);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(35, 30);
+            this.pictureBox1.TabIndex = 14;
+            this.pictureBox1.TabStop = false;
+            // 
             // Amazoom
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
             this.ClientSize = new System.Drawing.Size(869, 533);
+            this.Controls.Add(this.pictureBox1);
             this.Controls.Add(label2);
             this.Controls.Add(this.textBoxSearch);
             this.Controls.Add(this.buttonBuyItems);
@@ -196,6 +208,7 @@ namespace AmazoomTrial
             this.Text = "Amazoom";
             this.Load += new System.EventHandler(this.Amazoom_Load);
             ((System.ComponentModel.ISupportInitialize)(pictureBoxBanner)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -210,6 +223,7 @@ namespace AmazoomTrial
         private System.Windows.Forms.Button buttonRemovefromCart;
         private System.Windows.Forms.Button buttonBuyItems;
         private System.Windows.Forms.TextBox textBoxSearch;
+        private System.Windows.Forms.PictureBox pictureBox1;
     }
 }
 

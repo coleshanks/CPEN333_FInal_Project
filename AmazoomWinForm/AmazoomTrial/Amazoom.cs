@@ -76,7 +76,12 @@ namespace AmazoomTrial
             }
             else
             {
-                // buy items in list box
+                foreach(var item in listBoxSelectedItems.Items)
+                {
+                    //Program.BuyProduct(item.ToString());
+                }
+                listBoxSelectedItems.Items.Clear();
+                MessageBox.Show("Order placed!");
             }
         }
 
