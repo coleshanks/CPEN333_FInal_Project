@@ -11,20 +11,25 @@ namespace AmazoomWeb
 {
     public class DatabaseInterface
     {
+        public static string connectionString = "Data Source = localhost;Initial Catalog=AmazoomDB; Integrated Security=false; User Id=sa; Password=Password.1";
+
+      
+
         public DatabaseInterface()
         {
+
         }
 
-    public static int InventoryNumber(string ItemName)
+        public static int InventoryNumber(string Item)
         {
             string query = @"
                 select
-                    ItemCount,
-                from dbo.ItemInventory",
-                where ItemName = " + ItemName + @";
+                    ItemCount
+                from dbo.ItemInventory
+                where ItemName  = '" + Item + @"'";
 
             DataTable table = new DataTable();
-            string sqlDataSource = _configuration.GetConnectionString("AmazoomWebAppCon");
+            string sqlDataSource = connectionString;
             SqlDataReader myReader;
             using (SqlConnection myCon = new SqlConnection(sqlDataSource))
             {
@@ -38,31 +43,478 @@ namespace AmazoomWeb
                     myCon.Close();
                 }
             }
-            return table.Itemcount;
+            int inventoryNumber = table.Rows[0].Field<int>(0);
+            return inventoryNumber;
         }
 
-    public void InventoryChange(string ItemName,int ItemCount){
-        string query = @"
+        public static void InventoryChange(string ItemName, int ItemCount)
+        {
+           string query = @"
                         update dbo.ItemInventory set 
-                            ItemCount = '"+ ItemCount + @"', 
-                        where ItemName = " + ItemName + @" 
+                            ItemCount = '" + ItemCount + @"'
+                        From dbo.ItemInventory
+                        where ItemName = '" + ItemName + @"' 
                         ";
-                DataTable table = new DataTable();
-                string sqlDataSource = _configuration.GetConnectionString("AmazoomWebAppCon");
-                SqlDataReader myReader;
-                using (SqlConnection myCon = new SqlConnection(sqlDataSource))
-                {
-                    myCon.Open();
-                    using (SqlCommand myCommand = new SqlCommand(query, myCon))
-                    {
-                        myReader = myCommand.ExecuteReader();
-                        table.Load(myReader); ;
+           DataTable table = new DataTable();
+           string sqlDataSource = connectionString;
+           SqlDataReader myReader;
+           using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+           {
+               myCon.Open();
+               using (SqlCommand myCommand = new SqlCommand(query, myCon))
+               {
+                   myReader = myCommand.ExecuteReader();
+                   table.Load(myReader); ;
 
-                        myReader.Close();
-                        myCon.Close();
-                    }
+                   myReader.Close();
+                   myCon.Close();
+               }
+           }
+        }
+        public static void LocationChange(string ItemName, int Xlocation, int Ylocation)
+        {
+           string query = @"
+                        update dbo.ItemInventory set 
+                            ItemLocation_x = '" + Xlocation + @"'
+                            ItemLocation_y = '" + Ylocation + @"'
+                        From dbo.ItemInventory
+                        where ItemName = '" + ItemName + @"' 
+                        ";
+           DataTable table = new DataTable();
+           string sqlDataSource = connectionString;
+           SqlDataReader myReader;
+           using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+           {
+               myCon.Open();
+               using (SqlCommand myCommand = new SqlCommand(query, myCon))
+               {
+                   myReader = myCommand.ExecuteReader();
+                   table.Load(myReader); ;
+
+                   myReader.Close();
+                   myCon.Close();
+               }
+           }
+        }
+
+        public static int ItemXLocation(string Item)
+        {
+           string query = @"
+                select
+                    ItemLocation_x
+                from dbo.ItemInventory
+                where ItemName  = '" + Item + @"'";;
+           DataTable table = new DataTable();
+           string sqlDataSource = connectionString;
+           SqlDataReader myReader;
+           using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+           {
+               myCon.Open();
+               using (SqlCommand myCommand = new SqlCommand(query, myCon))
+               {
+                   myReader = myCommand.ExecuteReader();
+                   table.Load(myReader); ;
+
+                   myReader.Close();
+                   myCon.Close();
+               }
+           }
+           int ItemLocationX = table.Rows[0].Field<int>(0);
+            return ItemLocationX;
+        }
+
+        public static int ItemWeight(string Item)
+        {
+           string query = @"
+                select
+                    ItemWeight
+                from dbo.ItemInventory
+                where ItemName  = '" + Item + @"'";;
+           DataTable table = new DataTable();
+           string sqlDataSource = connectionString;
+           SqlDataReader myReader;
+           using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+           {
+               myCon.Open();
+               using (SqlCommand myCommand = new SqlCommand(query, myCon))
+               {
+                   myReader = myCommand.ExecuteReader();
+                   table.Load(myReader); ;
+
+                   myReader.Close();
+                   myCon.Close();
+               }
+           }
+           int ItemWeight = table.Rows[0].Field<int>(0);
+            return ItemWeight;
+        }
+    public static int ItemVolume(string Item)
+        {
+           string query = @"
+                select
+                    ItemVolume
+                from dbo.ItemInventory
+                where ItemName  = '" + Item + @"'";;
+           DataTable table = new DataTable();
+           string sqlDataSource = connectionString;
+           SqlDataReader myReader;
+           using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+           {
+               myCon.Open();
+               using (SqlCommand myCommand = new SqlCommand(query, myCon))
+               {
+                   myReader = myCommand.ExecuteReader();
+                   table.Load(myReader); ;
+
+                   myReader.Close();
+                   myCon.Close();
+               }
+           }
+           int ItemVolume = table.Rows[0].Field<int>(0);
+            return ItemVolume;
+        }
+
+        public static int ItemYLocation(string Item)
+        {
+           string query = @"
+                select
+                    ItemLocation_y
+                from dbo.ItemInventory
+                where ItemName  = '" + Item + @"'";;
+           DataTable table = new DataTable();
+           string sqlDataSource = connectionString;
+           SqlDataReader myReader;
+           using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+           {
+               myCon.Open();
+               using (SqlCommand myCommand = new SqlCommand(query, myCon))
+               {
+                   myReader = myCommand.ExecuteReader();
+                   table.Load(myReader); ;
+
+                   myReader.Close();
+                   myCon.Close();
+               }
+           }
+           int ItemLocationX = table.Rows[0].Field<int>(0);
+            return ItemLocationX;
+        }
+
+        public static int ShelfLocation(string Item)
+        {
+           string query = @"
+                select
+                    ShelfNum
+                from dbo.ItemInventory
+                where ItemName  = '" + Item + @"'";;
+           DataTable table = new DataTable();
+           string sqlDataSource = connectionString;
+           SqlDataReader myReader;
+           using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+           {
+               myCon.Open();
+               using (SqlCommand myCommand = new SqlCommand(query, myCon))
+               {
+                   myReader = myCommand.ExecuteReader();
+                   table.Load(myReader); ;
+
+                   myReader.Close();
+                   myCon.Close();   
+               }
+           }
+           int ShelfLocation = table.Rows[0].Field<int>(0);
+            return ShelfLocation;
+        }
+
+        public static int FindWarehouseID(string Item)
+        {
+           string query = @"
+                select
+                    WarehouseID
+                from dbo.ItemInventory
+                where ItemName  = '" + Item + @"'";;
+           DataTable table = new DataTable();
+           string sqlDataSource = connectionString;
+           SqlDataReader myReader;
+           using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+           {
+               myCon.Open();
+               using (SqlCommand myCommand = new SqlCommand(query, myCon))
+               {
+                   myReader = myCommand.ExecuteReader();
+                   table.Load(myReader); ;
+
+                   myReader.Close();
+                   myCon.Close();   
+               }
+           }
+           int WarehouseID = table.Rows[0].Field<int>(0);
+            return WarehouseID;
+        }
+
+
+        public static int WarehouseLoad()
+        {
+           string query = @"SELECT MAX(WarehouseID) AS max_WarehouseID
+                        FROM dbo.ItemInventory
+                        ";
+           DataTable table = new DataTable();
+           string sqlDataSource = connectionString;
+           SqlDataReader myReader;
+           using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+           {
+               myCon.Open();
+               using (SqlCommand myCommand = new SqlCommand(query, myCon))
+               {
+                   myReader = myCommand.ExecuteReader();
+                   table.Load(myReader); ;
+
+                   myReader.Close();
+                   myCon.Close();
+               }
+           }
+           int warehouseNum = table.Rows[0].Field<int>(0);
+           return warehouseNum;
+        }
+
+         public static int warehouseXsize(int WarehouseId)
+        {
+            string query = @"
+                select
+                    Xsize
+                from dbo.WarehouseData
+                where WarehouseID  = '" + WarehouseId + @"'";
+
+            DataTable table = new DataTable();
+            string sqlDataSource = connectionString;
+            SqlDataReader myReader;
+            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+            {
+                myCon.Open();
+                using (SqlCommand myCommand = new SqlCommand(query, myCon))
+                {
+                    myReader = myCommand.ExecuteReader();
+                    table.Load(myReader); ;
+
+                    myReader.Close();
+                    myCon.Close();
                 }
             }
+            int Xsize = table.Rows[0].Field<int>(0);
+            return Xsize;
+        }
+         public static int warehouseYsize(int WarehouseId)
+        {
+            string query = @"
+                select
+                    Ysize
+                from dbo.WarehouseData
+                where WarehouseID  = '" + WarehouseId + @"'";
+
+            DataTable table = new DataTable();
+            string sqlDataSource = connectionString;
+            SqlDataReader myReader;
+            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+            {
+                myCon.Open();
+                using (SqlCommand myCommand = new SqlCommand(query, myCon))
+                {
+                    myReader = myCommand.ExecuteReader();
+                    table.Load(myReader); ;
+
+                    myReader.Close();
+                    myCon.Close();
+                }
+            }
+            int Ysize = table.Rows[0].Field<int>(0);
+            return Ysize;
+        }
+
+        public static void addWarehouse(string Xnum, string Ynum, string IDnum)
+        {
+            string query = @"
+            INSERT INTO dbo.WarehouseData(Xsize,Ysize,ID)
+            VALUES ("+ Xnum +","+ Ynum +","+ IDnum + ") where WarehouseID  = ";
+
+            DataTable table = new DataTable();
+            string sqlDataSource = connectionString;
+            SqlDataReader myReader;
+            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+            {
+                myCon.Open();
+                using (SqlCommand myCommand = new SqlCommand(query, myCon))
+                {
+                    myReader = myCommand.ExecuteReader();
+                    table.Load(myReader); ;
+
+                    myReader.Close();
+                    myCon.Close();
+                }
+            }
+        }
+        public static int WarehouseStock()
+        {
+            string query = @"
+            select ItemID from dbo.ItemInventory where ItemCount = 0 ";
+
+            DataTable table = new DataTable();
+            string sqlDataSource = connectionString;
+            SqlDataReader myReader;
+            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+            {
+                myCon.Open();
+                using (SqlCommand myCommand = new SqlCommand(query, myCon))
+                {
+                    myReader = myCommand.ExecuteReader();
+                    table.Load(myReader); ;
+
+                    myReader.Close();
+                    myCon.Close();
+                }
+            }
+            int ItemRestocked = table.Rows[0].Field<int>(0);
+            return ItemRestocked;
+        }
+        public static string NameFromID(int ItemID)
+        {
+            string query = @"
+            select ItemID from dbo.ItemInventory where ItemID = " + ItemID.ToString() + @"";
+
+            DataTable table = new DataTable();
+            string sqlDataSource = connectionString;
+            SqlDataReader myReader;
+            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+            {
+                myCon.Open();
+                using (SqlCommand myCommand = new SqlCommand(query, myCon))
+                {
+                    myReader = myCommand.ExecuteReader();
+                    table.Load(myReader); ;
+
+                    myReader.Close();
+                    myCon.Close();
+                }
+            }
+            string ItemRestocked = table.Rows[0].Field<string>(0);
+            return ItemRestocked;
+        }
+        public static int WeightFromID(int ItemID)
+        {
+            string query = @"
+            select ItemWeight from dbo.ItemInventory where ItemID = " + ItemID.ToString() + @"";
+
+            DataTable table = new DataTable();
+            string sqlDataSource = connectionString;
+            SqlDataReader myReader;
+            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+            {
+                myCon.Open();
+                using (SqlCommand myCommand = new SqlCommand(query, myCon))
+                {
+                    myReader = myCommand.ExecuteReader();
+                    table.Load(myReader); ;
+
+                    myReader.Close();
+                    myCon.Close();
+                }
+            }
+            int ItemWeight = table.Rows[0].Field<int>(0);
+            return ItemWeight;
+        }
+        public static int VolumeFromID(int ItemID)
+        {
+            string query = @"
+            select ItemVolume from dbo.ItemInventory where ItemID = " + ItemID.ToString() + @"";
+
+            DataTable table = new DataTable();
+            string sqlDataSource = connectionString;
+            SqlDataReader myReader;
+            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+            {
+                myCon.Open();
+                using (SqlCommand myCommand = new SqlCommand(query, myCon))
+                {
+                    myReader = myCommand.ExecuteReader();
+                    table.Load(myReader); ;
+
+                    myReader.Close();
+                    myCon.Close();
+                }
+            }
+            int ItemVolume = table.Rows[0].Field<int>(0);
+            return ItemVolume;
+        }
+        public static int WarehouseFromID(int ItemID)
+        {
+            string query = @"
+            select WarehouseID from dbo.ItemInventory where ItemID = " + ItemID.ToString() + @"";
+
+            DataTable table = new DataTable();
+            string sqlDataSource = connectionString;
+            SqlDataReader myReader;
+            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+            {
+                myCon.Open();
+                using (SqlCommand myCommand = new SqlCommand(query, myCon))
+                {
+                    myReader = myCommand.ExecuteReader();
+                    table.Load(myReader); ;
+
+                    myReader.Close();
+                    myCon.Close();
+                }
+            }
+            int WarehouseID = table.Rows[0].Field<int>(0);
+            return WarehouseID;
+        }
+        public static int XFromID(int ItemID)
+        {
+            string query = @"
+            select ItemLocation_x from dbo.ItemInventory where ItemID = " + ItemID.ToString() + @"";
+
+            DataTable table = new DataTable();
+            string sqlDataSource = connectionString;
+            SqlDataReader myReader;
+            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+            {
+                myCon.Open();
+                using (SqlCommand myCommand = new SqlCommand(query, myCon))
+                {
+                    myReader = myCommand.ExecuteReader();
+                    table.Load(myReader); ;
+
+                    myReader.Close();
+                    myCon.Close();
+                }
+            }
+            int ItemX = table.Rows[0].Field<int>(0);
+            return ItemX;
+        }
+        public static int YFromID(int ItemID)
+        {
+            string query = @"
+            select ItemLocation_y from dbo.ItemInventory where ItemID = " + ItemID.ToString() + @"";
+
+            DataTable table = new DataTable();
+            string sqlDataSource = connectionString;
+            SqlDataReader myReader;
+            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+            {
+                myCon.Open();
+                using (SqlCommand myCommand = new SqlCommand(query, myCon))
+                {
+                    myReader = myCommand.ExecuteReader();
+                    table.Load(myReader); ;
+
+                    myReader.Close();
+                    myCon.Close();
+                }
+            }
+            int ItemY = table.Rows[0].Field<int>(0);
+            return ItemY;
+        }
+
+        
 
 
     }

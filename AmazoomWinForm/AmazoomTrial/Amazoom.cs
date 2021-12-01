@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using AmazoomWeb;
 
 namespace AmazoomTrial
 {
@@ -15,6 +16,57 @@ namespace AmazoomTrial
         public Amazoom()
         {
             InitializeComponent();
+        }
+
+        private void Amazoom_Load(object sender, EventArgs e)
+        {
+            labelUsername.Text = "Hello " + Login.username + "!"; 
+        }
+
+        private void labelLogOut_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void buttonAddtoCart_Click(object sender, EventArgs e)
+        {
+            foreach (object itemChecked in checkedListBoxItems.CheckedItems)
+            {
+                listBoxSelectedItems.Items.Add(itemChecked);
+            }
+            foreach (int i in checkedListBoxItems.CheckedIndices)
+            {
+                checkedListBoxItems.SetItemCheckState(i, CheckState.Unchecked);
+            }
+        }
+
+        private void buttonRemovefromCart_Click(object sender, EventArgs e)
+        {
+            listBoxSelectedItems.Items.Remove(listBoxSelectedItems.SelectedItem);
+        }
+
+        private void listBoxSelectedItems_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if(listBoxSelectedItems.Items.Count == 0)
+            {
+                buttonRemovefromCart.Enabled = false;
+            }
+            else
+            {
+                buttonRemovefromCart.Enabled = true;
+            }
+        }
+
+        private void buttonBuyItems_Click(object sender, EventArgs e)
+        {
+            if (listBoxSelectedItems.Items.Count == 0)
+            {
+                MessageBox.Show("No items in Cart");
+            }
+            else
+            {
+                // buy items in list box
+            }
         }
     }
 }
