@@ -1,4 +1,5 @@
-﻿using System.Data.SqlClient;
+﻿using System;
+using System.Data.SqlClient;
 using System.Data;
 using AmazoomTrial.Models;
 using System.Collections.Generic;
@@ -368,7 +369,17 @@ namespace AmazoomWeb
                     myCon.Close();
                 }
             }
-            int ItemRestocked = table.Rows[0].Field<int>(0);
+            int ItemRestocked;
+            try
+            {
+                ItemRestocked = table.Rows[0].Field<int>(0);
+            }
+            catch
+            {
+                Console.WriteLine("There are no items that need to be restocked");
+                ItemRestocked = 0;
+            }
+            
             return ItemRestocked;
         }
         public static string NameFromID(int ItemID)

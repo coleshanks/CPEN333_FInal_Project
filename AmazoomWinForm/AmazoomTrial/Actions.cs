@@ -63,16 +63,16 @@ namespace AmazoomWeb
                Robot holderRobot;
                if(warehouseList[WarehousNum].robotInWarehouse.TryPop(out holderRobot) == true){
                   Task task = new Task(() => holderRobot.stockItem(holderTruck,ItemX,ItemY,warehouseList[WarehousNum].RobotDictionaryXcoord,warehouseList[WarehousNum].RobotDictionaryYcoord));
-                            task.Start();
-                        }
+                  task.Start();
+                  }
                }
                //go restock
                ListOfTrucks.TruckList.TryDequeue(out holderTruck);
             }
             restockProduct = DatabaseInterface.WarehouseStock();
          }
-         
 
+         Console.WriteLine("All items now stocked");
       }
         public static void ShowError(){
 
