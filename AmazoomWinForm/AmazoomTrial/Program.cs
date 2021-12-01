@@ -29,10 +29,10 @@ namespace AmazoomTrial
                 Console.WriteLine("{0}", obj[i].ItemName);
             }
 
-            
+
             //Initialization
 
-            //Console.Write("Insert number of robots = ");
+            Console.Write("Insert number of robots = ");
             //int robotNum = Convert.ToInt32(Console.ReadLine());
 
             //Console.Write("Insert number of trucks = ");

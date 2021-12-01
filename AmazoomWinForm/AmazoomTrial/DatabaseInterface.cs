@@ -1,8 +1,4 @@
-﻿
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Configuration;
-using System.Data.SqlClient;
+﻿using System.Data.SqlClient;
 using System.Data;
 using AmazoomTrial.Models;
 using System.Collections.Generic;
@@ -12,7 +8,8 @@ namespace AmazoomWeb
 {
     public class DatabaseInterface
     {
-        public static string connectionString = "Data Source = localhost;Initial Catalog=AmazoomDB; Integrated Security=true";
+        //public static string connectionString = "Data Source = localhost;Initial Catalog=AmazoomDB; Integrated Security=true";
+        public static string connectionString = "Data Source = localhost;Initial Catalog = AmazoomDB; Integrated Security = false; User Id = sa; Password=Password.1";
 
         public DatabaseInterface()
         {
