@@ -1,7 +1,8 @@
 ﻿using System.Data.SqlClient;
 using System.Data;
-using AmazoomTrial;
+using AmazoomTrial.Models;
 using System.Collections.Generic;
+using Newtonsoft.Json;
 
 namespace AmazoomWeb
 {
@@ -510,7 +511,7 @@ namespace AmazoomWeb
             return ItemY;
         }
 
-        public static List<string> UpdateStockList()
+        public static List<UpdateStockList> UpdateStockList()
         {
             string query = @"
             select ItemName from dbo.ItemInventory where ItemCount > 0 ";
@@ -530,38 +531,11 @@ namespace AmazoomWeb
                     myCon.Close();
                 }
             }
-            List<string> ItemList = new List<string>();
-            int maxNum = NumOfInstockItems();
-            for (int i = 0; i < maxNum; i++)
-            {
-                string ItemRestocked = table.Rows[i].Field<string>(0);
-                ItemList.Add(ItemRestocked);
-            }
+
+            string json = JsonConvert.SerializeObject(table);
+            List<UpdateStockList> ItemList = JsonConvert.DeserializeObject<List<UpdateStockList>>(json);
+
             return ItemList;
-        }
-
-        public static int NumOfInstockItems()
-        {
-            string query = @"
-            select COUNT(*) from dbo.ItemInventory where ItemCount > 0";
-
-            DataTable table = new DataTable();
-            string sqlDataSource = connectionString;
-            SqlDataReader myReader;
-            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
-            {
-                myCon.Open();
-                using (SqlCommand myCommand = new SqlCommand(query, myCon))
-                {
-                    myReader = myCommand.ExecuteReader();
-                    table.Load(myReader); ;
-
-                    myReader.Close();
-                    myCon.Close();
-                }
-            }
-            int InStockItems = table.Rows[0].Field<int>(0);
-            return InStockItems;
         }
     }
 }
