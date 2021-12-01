@@ -31,6 +31,7 @@ namespace AmazoomTrial
         {
             System.Windows.Forms.PictureBox pictureBoxBanner;
             System.Windows.Forms.Label label1;
+            System.Windows.Forms.Label label2;
             this.labelLogOut = new System.Windows.Forms.Label();
             this.buttonAddtoCart = new System.Windows.Forms.Button();
             this.checkedListBoxItems = new System.Windows.Forms.CheckedListBox();
@@ -41,6 +42,7 @@ namespace AmazoomTrial
             this.textBoxSearch = new System.Windows.Forms.TextBox();
             pictureBoxBanner = new System.Windows.Forms.PictureBox();
             label1 = new System.Windows.Forms.Label();
+            label2 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(pictureBoxBanner)).BeginInit();
             this.SuspendLayout();
             // 
@@ -86,7 +88,7 @@ namespace AmazoomTrial
             this.buttonAddtoCart.Cursor = System.Windows.Forms.Cursors.Hand;
             this.buttonAddtoCart.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.buttonAddtoCart.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonAddtoCart.Location = new System.Drawing.Point(330, 143);
+            this.buttonAddtoCart.Location = new System.Drawing.Point(330, 132);
             this.buttonAddtoCart.Name = "buttonAddtoCart";
             this.buttonAddtoCart.Size = new System.Drawing.Size(240, 53);
             this.buttonAddtoCart.TabIndex = 7;
@@ -111,9 +113,9 @@ namespace AmazoomTrial
             this.listBoxSelectedItems.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.listBoxSelectedItems.FormattingEnabled = true;
             this.listBoxSelectedItems.ItemHeight = 25;
-            this.listBoxSelectedItems.Location = new System.Drawing.Point(588, 143);
+            this.listBoxSelectedItems.Location = new System.Drawing.Point(588, 168);
             this.listBoxSelectedItems.Name = "listBoxSelectedItems";
-            this.listBoxSelectedItems.Size = new System.Drawing.Size(269, 379);
+            this.listBoxSelectedItems.Size = new System.Drawing.Size(269, 354);
             this.listBoxSelectedItems.TabIndex = 9;
             this.listBoxSelectedItems.SelectedIndexChanged += new System.EventHandler(this.listBoxSelectedItems_SelectedIndexChanged);
             // 
@@ -133,7 +135,7 @@ namespace AmazoomTrial
             this.buttonRemovefromCart.Enabled = false;
             this.buttonRemovefromCart.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.buttonRemovefromCart.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonRemovefromCart.Location = new System.Drawing.Point(330, 204);
+            this.buttonRemovefromCart.Location = new System.Drawing.Point(330, 198);
             this.buttonRemovefromCart.Name = "buttonRemovefromCart";
             this.buttonRemovefromCart.Size = new System.Drawing.Size(240, 53);
             this.buttonRemovefromCart.TabIndex = 11;
@@ -163,12 +165,23 @@ namespace AmazoomTrial
             this.textBoxSearch.TabIndex = 0;
             this.textBoxSearch.KeyUp += new System.Windows.Forms.KeyEventHandler(this.textBoxSearch_KeyUp);
             // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            label2.Location = new System.Drawing.Point(690, 135);
+            label2.Name = "label2";
+            label2.Size = new System.Drawing.Size(81, 25);
+            label2.TabIndex = 13;
+            label2.Text = "My Cart";
+            // 
             // Amazoom
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
             this.ClientSize = new System.Drawing.Size(869, 533);
+            this.Controls.Add(label2);
             this.Controls.Add(this.textBoxSearch);
             this.Controls.Add(this.buttonBuyItems);
             this.Controls.Add(this.buttonRemovefromCart);

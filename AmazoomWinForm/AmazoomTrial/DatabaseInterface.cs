@@ -537,5 +537,32 @@ namespace AmazoomWeb
 
             return ItemList;
         }
+
+        public static List<UpdateStockList> AllItemsList()
+        {
+            string query = @"
+            select ItemName from dbo.ItemInventory";
+
+            DataTable table = new DataTable();
+            string sqlDataSource = connectionString;
+            SqlDataReader myReader;
+            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+            {
+                myCon.Open();
+                using (SqlCommand myCommand = new SqlCommand(query, myCon))
+                {
+                    myReader = myCommand.ExecuteReader();
+                    table.Load(myReader); ;
+
+                    myReader.Close();
+                    myCon.Close();
+                }
+            }
+
+            string json = JsonConvert.SerializeObject(table);
+            List<UpdateStockList> ItemList = JsonConvert.DeserializeObject<List<UpdateStockList>>(json);
+
+            return ItemList;
+        }
     }
 }

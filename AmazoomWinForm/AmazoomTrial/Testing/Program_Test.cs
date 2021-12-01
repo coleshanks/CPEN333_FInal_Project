@@ -10,13 +10,13 @@ namespace AmazoomTrial
 {
     static class Program_Test
     {
-        static void Main()
-        {
-            Console.WriteLine("hi");
-            RobotTest TestCase = new RobotTest();
-            TestCase.TestBuy();
-            int obj = DatabaseInterface.InventoryNumber("Halo");
-            Console.WriteLine("{0}", obj);
-        }
+        //static void Main()
+        //{
+        //    Console.WriteLine("hi");
+        //    RobotTest TestCase = new RobotTest();
+        //    TestCase.TestBuy();
+        //    int obj = DatabaseInterface.InventoryNumber("Halo");
+        //    Console.WriteLine("{0}", obj);
+        //}
     }
 }

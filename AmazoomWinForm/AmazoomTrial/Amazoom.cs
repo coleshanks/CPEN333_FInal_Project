@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using AmazoomTrial.Models;
 using AmazoomWeb;
 
 namespace AmazoomTrial
@@ -18,15 +19,18 @@ namespace AmazoomTrial
             InitializeComponent();
         }
 
+        List<string> inStockItems = new List<string>();
+
         private void Amazoom_Load(object sender, EventArgs e)
         {
             labelUsername.Text = "Hello " + Login.username + "!";
 
-            List<string> InStockItems = DatabaseInterface.UpdateStockList();
+            List<UpdateStockList> obj = DatabaseInterface.UpdateStockList();
 
-            foreach (string item in InStockItems)
+            for (int i = 0; i < obj.Count; i++)
             {
-                checkedListBoxItems.Items.Add(item);
+                checkedListBoxItems.Items.Add(obj[i].ItemName);
+                inStockItems.Add(obj[i].ItemName);
             }
         }
 
@@ -78,7 +82,24 @@ namespace AmazoomTrial
 
         private void textBoxSearch_KeyUp(object sender, KeyEventArgs e)
         {
-
+            checkedListBoxItems.Items.Clear();
+            if (textBoxSearch.Text == "")
+            {
+                foreach (string item in inStockItems)
+                {
+                    checkedListBoxItems.Items.Add(item);
+                }
+            }
+            else
+            {
+                foreach (string item in inStockItems)
+                {
+                    if (item.Contains(textBoxSearch.Text) == true)
+                    {
+                        checkedListBoxItems.Items.Add(item);
+                    }
+                }
+            }
         }
     }
 }

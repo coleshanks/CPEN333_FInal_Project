@@ -63,6 +63,12 @@
     </Compile>
     <Compile Include="Battery.cs" />
     <Compile Include="DatabaseInterface.cs" />
+    <Compile Include="ViewItemCount.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ViewItemCount.Designer.cs">
+      <DependentUpon>ViewItemCount.cs</DependentUpon>
+    </Compile>
     <Compile Include="Item.cs" />
     <Compile Include="Models\ItemInventory.cs" />
     <Compile Include="Robot.cs" />
@@ -109,6 +115,9 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="ViewItemCount.resx">
+      <DependentUpon>ViewItemCount.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="WarehouseCreation.resx">
       <DependentUpon>WarehouseCreation.cs</DependentUpon>
     </EmbeddedResource>
