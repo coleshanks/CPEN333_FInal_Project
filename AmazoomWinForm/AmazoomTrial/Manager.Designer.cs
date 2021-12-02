@@ -34,7 +34,7 @@ namespace AmazoomTrial
             this.buttonCreateWarehouse = new System.Windows.Forms.Button();
             this.buttonStockItems = new System.Windows.Forms.Button();
             this.labelLogOut = new System.Windows.Forms.Label();
-            this.buttonAddItem = new System.Windows.Forms.Button();
+            this.buttonViewItemCount = new System.Windows.Forms.Button();
             this.buttonViewInventory = new System.Windows.Forms.Button();
             pictureBoxBanner = new System.Windows.Forms.PictureBox();
             label1 = new System.Windows.Forms.Label();
@@ -86,7 +86,7 @@ namespace AmazoomTrial
             this.buttonStockItems.Name = "buttonStockItems";
             this.buttonStockItems.Size = new System.Drawing.Size(240, 53);
             this.buttonStockItems.TabIndex = 3;
-            this.buttonStockItems.Text = "Stock Items";
+            this.buttonStockItems.Text = "Restock Items";
             this.buttonStockItems.UseVisualStyleBackColor = true;
             this.buttonStockItems.Click += new System.EventHandler(this.buttonStockItems_Click);
             // 
@@ -104,18 +104,18 @@ namespace AmazoomTrial
             this.labelLogOut.Text = "Log out";
             this.labelLogOut.Click += new System.EventHandler(this.labelLogOut_Click);
             // 
-            // buttonAddItem
+            // buttonViewItemCount
             // 
-            this.buttonAddItem.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonAddItem.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.buttonAddItem.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.buttonAddItem.Location = new System.Drawing.Point(194, 216);
-            this.buttonAddItem.Name = "buttonAddItem";
-            this.buttonAddItem.Size = new System.Drawing.Size(240, 53);
-            this.buttonAddItem.TabIndex = 5;
-            this.buttonAddItem.Text = "Add New Item";
-            this.buttonAddItem.UseVisualStyleBackColor = true;
-            this.buttonAddItem.Click += new System.EventHandler(this.buttonAddItem_Click);
+            this.buttonViewItemCount.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.buttonViewItemCount.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.buttonViewItemCount.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.buttonViewItemCount.Location = new System.Drawing.Point(194, 216);
+            this.buttonViewItemCount.Name = "buttonViewItemCount";
+            this.buttonViewItemCount.Size = new System.Drawing.Size(240, 53);
+            this.buttonViewItemCount.TabIndex = 5;
+            this.buttonViewItemCount.Text = "View Item Count";
+            this.buttonViewItemCount.UseVisualStyleBackColor = true;
+            this.buttonViewItemCount.Click += new System.EventHandler(this.buttonViewItemCount_Click);
             // 
             // buttonViewInventory
             // 
@@ -126,7 +126,7 @@ namespace AmazoomTrial
             this.buttonViewInventory.Name = "buttonViewInventory";
             this.buttonViewInventory.Size = new System.Drawing.Size(240, 53);
             this.buttonViewInventory.TabIndex = 6;
-            this.buttonViewInventory.Text = "View Inventory";
+            this.buttonViewInventory.Text = "View All Inventory";
             this.buttonViewInventory.UseVisualStyleBackColor = true;
             this.buttonViewInventory.Click += new System.EventHandler(this.buttonViewInventory_Click);
             // 
@@ -136,7 +136,7 @@ namespace AmazoomTrial
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(640, 380);
             this.Controls.Add(this.buttonViewInventory);
-            this.Controls.Add(this.buttonAddItem);
+            this.Controls.Add(this.buttonViewItemCount);
             this.Controls.Add(this.labelLogOut);
             this.Controls.Add(this.buttonStockItems);
             this.Controls.Add(this.buttonCreateWarehouse);
@@ -155,7 +155,7 @@ namespace AmazoomTrial
         private System.Windows.Forms.Button buttonCreateWarehouse;
         private System.Windows.Forms.Button buttonStockItems;
         private System.Windows.Forms.Label labelLogOut;
-        private System.Windows.Forms.Button buttonAddItem;
+        private System.Windows.Forms.Button buttonViewItemCount;
         private System.Windows.Forms.Button buttonViewInventory;
     }
 }

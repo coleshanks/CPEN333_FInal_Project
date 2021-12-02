@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using AmazoomTrial.Models;
 using AmazoomWeb;
 
 namespace AmazoomTrial
@@ -18,9 +19,19 @@ namespace AmazoomTrial
             InitializeComponent();
         }
 
+        List<string> inStockItems = new List<string>();
+
         private void Amazoom_Load(object sender, EventArgs e)
         {
-            labelUsername.Text = "Hello " + Login.username + "!"; 
+            labelUsername.Text = "Hello " + Login.username + "!";
+
+            List<UpdateStockList> obj = DatabaseInterface.UpdateStockList();
+
+            for (int i = 0; i < obj.Count; i++)
+            {
+                checkedListBoxItems.Items.Add(obj[i].ItemName);
+                inStockItems.Add(obj[i].ItemName);
+            }
         }
 
         private void labelLogOut_Click(object sender, EventArgs e)
@@ -65,7 +76,34 @@ namespace AmazoomTrial
             }
             else
             {
-                // buy items in list box
+                foreach(var item in listBoxSelectedItems.Items)
+                {
+                    //Program.BuyProduct(item.ToString());
+                }
+                listBoxSelectedItems.Items.Clear();
+                MessageBox.Show("Order placed!");
+            }
+        }
+
+        private void textBoxSearch_KeyUp(object sender, KeyEventArgs e)
+        {
+            checkedListBoxItems.Items.Clear();
+            if (textBoxSearch.Text == "")
+            {
+                foreach (string item in inStockItems)
+                {
+                    checkedListBoxItems.Items.Add(item);
+                }
+            }
+            else
+            {
+                foreach (string item in inStockItems)
+                {
+                    if (item.IndexOf(textBoxSearch.Text, StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        checkedListBoxItems.Items.Add(item);
+                    }
+                }
             }
         }
     }

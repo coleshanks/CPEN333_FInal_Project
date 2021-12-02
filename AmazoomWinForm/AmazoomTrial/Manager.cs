@@ -33,14 +33,15 @@ namespace AmazoomTrial
             this.Close();
         }
 
-        private void buttonAddItem_Click(object sender, EventArgs e)
+        private void buttonViewInventory_Click(object sender, EventArgs e)
         {
 
         }
 
-        private void buttonViewInventory_Click(object sender, EventArgs e)
+        private void buttonViewItemCount_Click(object sender, EventArgs e)
         {
-
+            ViewItemCount form3 = new ViewItemCount();
+            form3.ShowDialog();
         }
     }
 }
