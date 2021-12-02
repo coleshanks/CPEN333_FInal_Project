@@ -79,32 +79,32 @@ namespace AmazoomWeb
 		{
 			while (targetColumn != currentColumn || targetRow != currentRow)
 			{
-					if (currentColumn == targetColumn) // robot already in same column as item
-					{
-						if (currentRow < targetRow)
-							currentRow++;
-						else
-							currentRow--;
-					}
-					else if (currentRow == maxRow || currentRow == 0) // robot reached end of shelves, need to reach correct column
-					{
-						if (currentColumn < targetColumn)
-							currentColumn++;
-						else
-							currentColumn--;
-					}
-					else // need to reach end of shelves
-					{
-						if (currentRow > maxRow / 2)
-							currentRow++;
-						else
-							currentRow--;
-					}
+				if (currentColumn == targetColumn) // robot already in same column as item
+				{
+					if (currentRow < targetRow)
+						currentRow++;
+					else
+						currentRow--;
+				}
+				else if (currentRow == maxRow || currentRow == 0) // robot reached end of shelves, need to reach correct column
+				{
+					if (currentColumn < targetColumn)
+						currentColumn++;
+					else
+						currentColumn--;
+				}
+				else // need to reach end of shelves
+				{
+					if (currentRow > maxRow / 2)
+						currentRow++;
+					else
+						currentRow--;
+				}
 
-					RobotDictionaryXCoord[robotID] = currentColumn;
-					RobotDictionaryYcoord[robotID] = currentRow;
+				RobotDictionaryXCoord[robotID] = currentColumn;
+				RobotDictionaryYcoord[robotID] = currentRow;
 					
-					robotBattery.BatteryUse();
+				robotBattery.BatteryUse();
 			}
 		}
 		/*
@@ -222,14 +222,5 @@ namespace AmazoomWeb
 			ItemsPicked.Remove(robotStockItem);//take item off robot
 			robotInMotion(0,0,RobotDictionaryXCoord, RobotDictionaryYcoord);//go back to docking location 0,0
 		}
-		public void grabOrStock(string holderStarter, int targetColumn, int targetRow, Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord, string ItemName){
-			if(holderStarter == "g")
-				grabItem(ItemName,RobotDictionaryXCoord,RobotDictionaryYcoord);
-			else if(holderStarter == "s")
-				stockItem(RobotTruck, targetColumn, targetRow, RobotDictionaryXCoord,RobotDictionaryYcoord);
-		}
-
-
 	}
-
 }

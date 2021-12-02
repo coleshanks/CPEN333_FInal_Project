@@ -45,6 +45,7 @@ namespace AmazoomWeb
       
         public void StockProduct(){
             int restockProduct = DatabaseInterface.WarehouseStock();
+
             while(restockProduct > 0){
                 Truck holderTruck;
                 ListOfTrucks.TruckList.TryPeek(out holderTruck);
@@ -64,10 +65,10 @@ namespace AmazoomWeb
 
                 for (int i = 0; i<3; i++){
                     Robot holderRobot;
+
                     if(warehouseList[WarehousNum].robotInWarehouse.TryPop(out holderRobot) == true){
-                        //Task task = new Task(() => holderRobot.stockItem(holderTruck,ItemX,ItemY,warehouseList[WarehousNum].RobotDictionaryXcoord,warehouseList[WarehousNum].RobotDictionaryYcoord));
-                        //task.Start();
-                        holderRobot.stockItem(holderTruck, ItemX, ItemY, warehouseList[WarehousNum].RobotDictionaryXcoord, warehouseList[WarehousNum].RobotDictionaryYcoord);
+                        Task task = new Task(() => holderRobot.stockItem(holderTruck, ItemX, ItemY, warehouseList[WarehousNum].RobotDictionaryXcoord, warehouseList[WarehousNum].RobotDictionaryYcoord));
+                        task.Start();
                     }
                 }
                 restockProduct = DatabaseInterface.WarehouseStock();
