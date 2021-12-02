@@ -6,6 +6,8 @@ using System.Windows.Forms;
 using AmazoomWeb;
 using AmazoomTrial.Models;
 using System.Threading;
+using System.IO;
+using AmazoomTrial.Properties;
 
 namespace AmazoomTrial
 {
@@ -22,12 +24,12 @@ namespace AmazoomTrial
         [STAThread]
         static void Main()
         {
-            List<UpdateStockList> obj = DatabaseInterface.UpdateStockList();
+            //List<UpdateStockList> obj = DatabaseInterface.UpdateStockList();
 
-            for (int i = 0; i < obj.Count; i++)
-            {
-                Console.WriteLine("{0}", obj[i].ItemName);
-            }
+            //for (int i = 0; i < obj.Count; i++)
+            //{
+            //    Console.WriteLine("{0}", obj[i].ItemName);
+            //}
 
             //DatabaseInterface.InventoryChange("Dimetrodon skull", 2);
             //        //Initialization

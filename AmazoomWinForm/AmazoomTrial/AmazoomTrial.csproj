@@ -63,6 +63,12 @@
     </Compile>
     <Compile Include="Battery.cs" />
     <Compile Include="DatabaseInterface.cs" />
+    <Compile Include="SignUp.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SignUp.Designer.cs">
+      <DependentUpon>SignUp.cs</DependentUpon>
+    </Compile>
     <Compile Include="Inventory.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -125,12 +131,16 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="SignUp.resx">
+      <DependentUpon>SignUp.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ViewItemCount.resx">
       <DependentUpon>ViewItemCount.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="WarehouseCreation.resx">
       <DependentUpon>WarehouseCreation.cs</DependentUpon>
     </EmbeddedResource>
+    <None Include="Files\Usernames.csv" />
     <None Include="packages.config" />
     <None Include="Properties\app.manifest" />
     <None Include="Properties\Settings.settings">

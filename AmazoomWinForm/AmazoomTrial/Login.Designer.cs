@@ -38,6 +38,7 @@ namespace AmazoomTrial
             this.label1 = new System.Windows.Forms.Label();
             this.labelInvalid = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
+            this.labelSignUp = new System.Windows.Forms.Label();
             labelUsername = new System.Windows.Forms.Label();
             labelPassword = new System.Windows.Forms.Label();
             labelWelcome = new System.Windows.Forms.Label();
@@ -135,11 +136,24 @@ namespace AmazoomTrial
             this.label2.TabIndex = 8;
             this.label2.Text = "Manager login: username - Manager, password - qwerty";
             // 
+            // labelSignUp
+            // 
+            this.labelSignUp.AutoSize = true;
+            this.labelSignUp.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.labelSignUp.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelSignUp.Location = new System.Drawing.Point(91, 309);
+            this.labelSignUp.Name = "labelSignUp";
+            this.labelSignUp.Size = new System.Drawing.Size(210, 17);
+            this.labelSignUp.TabIndex = 9;
+            this.labelSignUp.Text = "Don\'t have an account? Sign up";
+            this.labelSignUp.Click += new System.EventHandler(this.labelSignUp_Click);
+            // 
             // Login
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(392, 321);
+            this.ClientSize = new System.Drawing.Size(392, 344);
+            this.Controls.Add(this.labelSignUp);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.labelInvalid);
             this.Controls.Add(this.label1);
@@ -152,6 +166,8 @@ namespace AmazoomTrial
             this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "Login";
             this.Text = "Login";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Login_FormClosing);
+            this.Load += new System.EventHandler(this.Login_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -165,6 +181,7 @@ namespace AmazoomTrial
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label labelInvalid;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label labelSignUp;
     }
 }
 
