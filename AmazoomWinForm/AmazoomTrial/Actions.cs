@@ -1,10 +1,13 @@
 ﻿using System;
 using System.Threading.Tasks;
 using System.Collections.Generic;
+using System.Windows.Forms;
+using System.Threading;
 namespace AmazoomWeb
 {
     public class Actions
     {
+        Mutex mutex = new Mutex();
         public static List<Warehouse> warehouseList;
         public static TruckQueue ListOfTrucks;
         public Actions(List<Warehouse> warehouses,TruckQueue truckList)
@@ -14,31 +17,34 @@ namespace AmazoomWeb
 
         }
         public void BuyProduct (string ItemName){
-            int InventoryNumber = DatabaseInterface.InventoryNumber(ItemName);
-            int warehouseNumber = DatabaseInterface.FindWarehouseID(ItemName);
-            if (InventoryNumber > 0 )
-            {
-                Console.WriteLine("there is stock");
-                Console.WriteLine("it is in warehouse {0} ",warehouseNumber);
-                Console.WriteLine("There are {0}", InventoryNumber);
+          int InventoryNumber = DatabaseInterface.InventoryNumber(ItemName);
+          int warehouseNumber = DatabaseInterface.FindWarehouseID(ItemName);
+          if (InventoryNumber > 0 )
+          {
+              Console.WriteLine("there is stock");
+              Console.WriteLine("it is in warehouse {0} ",warehouseNumber);
+              Console.WriteLine("There are {0}", InventoryNumber);
+                
                 Robot holderRobot;
-                if(warehouseList[warehouseNumber].robotInWarehouse.TryPop(out holderRobot)==true){
+                bool check = false;
+                check = warehouseList[warehouseNumber].robotInWarehouse.TryPop(out holderRobot);
+                
+
+                if (check == true){
+                    //mutex.WaitOne();
                     Console.WriteLine("sending a robot");
-                    Action<object> action = (object obj) => { holderRobot.grabItem(ItemName, warehouseList[warehouseNumber].RobotDictionaryXcoord, warehouseList[warehouseNumber].RobotDictionaryYcoord); };
-                    Task thread = new Task(action, "alpha");
-                    thread.Start();
-                    //thread.Wait();
-                    //holderRobot.grabItem(ItemName,warehouseList[warehouseNumber].RobotDictionaryXcoord,warehouseList[warehouseNumber].RobotDictionaryYcoord);
+                    Console.WriteLine("Robot number = {0}", warehouseList[warehouseNumber].robotInWarehouse.Count);
+                    holderRobot.grabItem(ItemName,warehouseList[warehouseNumber].RobotDictionaryXcoord,warehouseList[warehouseNumber].RobotDictionaryYcoord);
+                    //mutex.ReleaseMutex();
                 }
-
-                else{
-                    Console.WriteLine("no stock");
-                    ShowError();
-                }
+            else{
+                Console.WriteLine("no stock");
+               ShowError();
             }
-
-            else
-            {
+                
+            }
+          else
+          {
             ShowError();
             }
         }

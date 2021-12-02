@@ -13,8 +13,21 @@ namespace AmazoomTrial
         static void Main()
         {
             RobotTest TestCase = new RobotTest();
-            TestCase.TestRestock();
-            int obj = DatabaseInterface.InventoryNumber("Halo");
+            List <Thread> taskList = new List<Thread>();
+
+            for (int i = 0; i <5; i++)
+            {
+                taskList.Add(new Thread(() => TestCase.TestBuy("Kotatsu")));
+            }
+            for (int i = 0; i<2; i++)
+            {
+
+                taskList[i].Start();
+            }
+
+            int obj = DatabaseInterface.InventoryNumber("Kotatsu");
+            //TestCase.TestRestock();
+            //int obj = DatabaseInterface.InventoryNumber("Halo");
             Console.WriteLine("{0}", obj);
         }
     }
