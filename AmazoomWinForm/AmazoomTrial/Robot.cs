@@ -12,7 +12,6 @@ namespace AmazoomWeb
 		public int robotID = 0;
 		static int currentRow = 0;//start at origin 0,0
 		static int currentColumn = 0; //start at origin 0,0
-		static int weightCapacity = 0;
 		static List<Item> ItemsPicked = new List<Item>();
 		static int maxRow = 0; // Warehouse max size
 		static int maxColumn = 0; // Warehouse max size
@@ -20,8 +19,6 @@ namespace AmazoomWeb
 		static int numberOfTrucks = 10;
 		public static TruckQueue QueueofDeliveryTrucks;
 		public static int truckIndex = 0;
-		static int lastIndex = 0;
-		int[] Coordinate = new int[2];
 		Truck RobotTruck;
 		public Robot(int IDValue, int warehouseColumns, int warehouseRows, ref TruckQueue truckQueue)
 		{
