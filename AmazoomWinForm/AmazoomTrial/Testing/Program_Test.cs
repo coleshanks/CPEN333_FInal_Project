@@ -13,22 +13,41 @@ namespace AmazoomTrial
         static void Main()
         {
             RobotTest TestCase = new RobotTest();
-            List <Thread> taskList = new List<Thread>();
+            List <Task> taskList = new List<Task>();
 
-            for (int i = 0; i <5; i++)
-            {
-                taskList.Add(new Thread(() => TestCase.TestBuy("Kotatsu")));
-            }
-            for (int i = 0; i<2; i++)
-            {
+                for (int i = 0; i < 5; i++)
+                {
+                    taskList.Add(new Task(() => TestCase.TestBuy("Kotatsu")));
+                }
+                for (int i = 0; i < 2; i++)
+                {
 
-                taskList[i].Start();
-            }
+                    taskList[i].Start();
+                    //taskList[i].Join();
+                }
 
-            int obj = DatabaseInterface.InventoryNumber("Kotatsu");
-            //TestCase.TestRestock();
-            //int obj = DatabaseInterface.InventoryNumber("Halo");
-            Console.WriteLine("{0}", obj);
+                int obj = DatabaseInterface.InventoryNumber("Kotatsu");
+                Console.WriteLine("{0}", obj);
+                for (int i = 0; i < 2; i++)
+                {
+                    taskList[i].Wait();
+                }
+
+                taskList.Clear();
+                for (int i = 0; i < 5; i++)
+                {
+                    taskList.Add(new Task(() => TestCase.TestBuy("Kotatsu")));
+                }
+                for (int i = 0; i < 2; i++)
+                    {
+
+                        taskList[i].Start();
+                        //taskList[i].Join();
+                    }
+                for (int i = 0; i < 2; i++)
+                {
+                    taskList[i].Wait();
+                }
         }
     }
 }

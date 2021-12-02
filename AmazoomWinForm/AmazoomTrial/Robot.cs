@@ -11,8 +11,8 @@ namespace AmazoomWeb
 	{
 		static Mutex mutex = new Mutex();
 		public int robotID = 0;
-		static int currentRow = 0;//start at origin 0,0
-		static int currentColumn = 0; //start at origin 0,0
+		private static int currentRow = 0;//start at origin 0,0
+		private static int currentColumn = 0; //start at origin 0,0
 		static List<Item> ItemsPicked = new List<Item>();
 		static int maxRow = 0; // Warehouse max size
 		static int maxColumn = 0; // Warehouse max size
@@ -56,9 +56,10 @@ namespace AmazoomWeb
 			while (currentColumn < targetColumn)
             {
 				mutex.WaitOne();
-				int[,] holderArray = new int[currentRow, currentColumn + 1];
+				int copyOfCurrentColumn = currentColumn;
+				int[,] holderArray1 = new int[currentRow, copyOfCurrentColumn];
 				mutex.ReleaseMutex();
-				if (RobotDictionary.ContainsValue(holderArray))
+				if (RobotDictionary.ContainsValue(holderArray1))
 				{
 					Thread.Sleep(100);
 				}
@@ -67,16 +68,16 @@ namespace AmazoomWeb
 					mutex.WaitOne();
 					Thread.Sleep(10);
 					RobotDictionary[robotID] = new int[currentRow, ++currentColumn];
-					mutex.ReleaseMutex();
 					Console.WriteLine("row = {0}, column = {1}, id = {2}", currentRow, currentColumn, robotID);
+					mutex.ReleaseMutex();
 				}
 			}
-			while (currentRow < targetColumn)
+			while (currentRow < targetRow)
             {
 				mutex.WaitOne();
-				int[,] holderArray = new int[currentRow+1, currentColumn];
+				int[,] holderArray2 = new int[currentRow+1, currentColumn];
 				mutex.ReleaseMutex();
-				if (RobotDictionary.ContainsValue(holderArray))
+				if (RobotDictionary.ContainsValue(holderArray2))
 				{
 					Thread.Sleep(100);
 				}
@@ -85,8 +86,9 @@ namespace AmazoomWeb
 					mutex.WaitOne();
 					Thread.Sleep(10);
 					RobotDictionary[robotID] = new int[++currentRow,currentColumn];
-					mutex.ReleaseMutex();
 					Console.WriteLine("row = {0}, column = {1}, id = {2}", currentRow, currentColumn, robotID);
+
+					mutex.ReleaseMutex();
 				}
 			}
 
@@ -99,9 +101,9 @@ namespace AmazoomWeb
 			while (currentRow < maxRow)
 			{
 				
-				int[,] holder = new int[currentRow + 1, currentColumn];
+				int[,] holderArray3 = new int[currentRow + 1, currentColumn];
 				
-				if (RobotDictionary.ContainsValue(holder))
+				if (RobotDictionary.ContainsValue(holderArray3))
 				{
 
 					Thread.Sleep(100);
@@ -111,8 +113,8 @@ namespace AmazoomWeb
 					mutex.WaitOne();
 					Thread.Sleep(10);
 					RobotDictionary[robotID] = new int[++currentRow, currentColumn];
-					mutex.ReleaseMutex();
 					Console.WriteLine("row = {0}, column = {1}, id = {2}", currentRow, currentColumn, robotID);
+					mutex.ReleaseMutex();
 				}
 			}
 			mutex.ReleaseMutex();
@@ -120,8 +122,8 @@ namespace AmazoomWeb
 			while (currentColumn > 0)
 			{
 				
-				int[,] holder = new int[currentRow, currentColumn - 1];
-				if (RobotDictionary.ContainsValue(holder))
+				int[,] holderArray4 = new int[currentRow, currentColumn - 1];
+				if (RobotDictionary.ContainsValue(holderArray4))
 				{
 					Thread.Sleep(100);
 				}
@@ -130,8 +132,8 @@ namespace AmazoomWeb
 					mutex.WaitOne();
 					Thread.Sleep(10);
 					RobotDictionary[robotID] = new int[currentRow, --currentColumn];
-					mutex.ReleaseMutex();
 					Console.WriteLine("row = {0}, column = {1}, id = {2}", currentRow, currentColumn, robotID);
+					mutex.ReleaseMutex();
 				}
 			}
 			mutex.ReleaseMutex();
@@ -178,9 +180,9 @@ namespace AmazoomWeb
 			while (0 < currentRow)
 			{
 				
-				int[,] holder = new int[currentRow - 1, currentColumn];
+				int[,] holderArray5 = new int[currentRow - 1, currentColumn];
 				
-				if (RobotDictionary.ContainsValue(holder))
+				if (RobotDictionary.ContainsValue(holderArray5))
 				{
 
 					Thread.Sleep(100);
@@ -190,8 +192,8 @@ namespace AmazoomWeb
 					mutex.WaitOne();
 					Thread.Sleep(10);
 					RobotDictionary[robotID] = new int[--currentRow, currentColumn];
-					mutex.ReleaseMutex();
 					Console.WriteLine("row = {0}, column = {1}, id = {2}", currentRow, currentColumn, robotID);
+					mutex.ReleaseMutex();
 				}
 			}
 			mutex.ReleaseMutex();

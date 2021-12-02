@@ -24,11 +24,12 @@ namespace AmazoomWeb
               Console.WriteLine("there is stock");
               Console.WriteLine("it is in warehouse {0} ",warehouseNumber);
               Console.WriteLine("There are {0}", InventoryNumber);
-                
+
+                mutex.WaitOne();
                 Robot holderRobot;
                 bool check = false;
                 check = warehouseList[warehouseNumber].robotInWarehouse.TryPop(out holderRobot);
-                
+                mutex.ReleaseMutex();
 
                 if (check == true){
                     //mutex.WaitOne();
