@@ -21,13 +21,14 @@ namespace AmazoomTrial
         }
 
         List<string> inStockItems = new List<string>();
+        string username;
 
         private void Amazoom_Load(object sender, EventArgs e)
         {
-            labelUsername.Text = "Hello " + Login.username + "!";
+            username = Login.username;
+            labelUsername.Text = "Hello " + username + "!";
 
             List<UpdateStockList> obj = DatabaseInterface.AllItemsList();
-            //List<UpdateStockList> obj = DatabaseInterface.UpdateStockList();
 
             for (int i = 0; i < obj.Count; i++)
             {
@@ -109,6 +110,29 @@ namespace AmazoomTrial
                 if (item.IndexOf(textBoxSearch.Text, StringComparison.OrdinalIgnoreCase) >= 0)
                 {
                     checkedListBoxItems.Items.Add(item);
+                }
+            }
+        }
+
+        private void Amazoom_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if (listBoxSelectedItems.Items.Count > 0)
+            {
+                var result = MessageBox.Show("Items in Cart will be discarded. Continue?", "",
+                                             MessageBoxButtons.YesNo,
+                                             MessageBoxIcon.Question);
+
+                if (result == DialogResult.No)
+                {
+                    e.Cancel = true;
+                }
+                else
+                {
+                    foreach(var item in listBoxSelectedItems.Items)
+                    {
+                        int numberOfStock = DatabaseInterface.InventoryNumber(item.ToString());
+                        DatabaseInterface.InventoryChange(item.ToString(), ++numberOfStock);
+                    }
                 }
             }
         }

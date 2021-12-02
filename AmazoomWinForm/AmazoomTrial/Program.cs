@@ -29,7 +29,7 @@ namespace AmazoomTrial
                 Console.WriteLine("{0}", obj[i].ItemName);
             }
 
-            //DatabaseInterface.InventoryChange("Caterpillar costume", 1);
+            //DatabaseInterface.InventoryChange("Dimetrodon skull", 2);
             //        //Initialization
 
             //        Console.Write("Insert number of robots = ");

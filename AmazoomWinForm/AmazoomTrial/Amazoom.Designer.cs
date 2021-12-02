@@ -206,6 +206,7 @@ namespace AmazoomTrial
             this.Controls.Add(pictureBoxBanner);
             this.Name = "Amazoom";
             this.Text = "Amazoom";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Amazoom_FormClosing);
             this.Load += new System.EventHandler(this.Amazoom_Load);
             ((System.ComponentModel.ISupportInitialize)(pictureBoxBanner)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
