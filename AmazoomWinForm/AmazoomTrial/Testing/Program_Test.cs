@@ -19,7 +19,7 @@ namespace AmazoomTrial
                 {
                     taskList.Add(new Task(() => TestCase.TestBuy("Kotatsu")));
                 }
-                for (int i = 0; i < 2; i++)
+                for (int i = 0; i < 5; i++)
                 {
 
                     taskList[i].Start();
@@ -28,7 +28,7 @@ namespace AmazoomTrial
 
                 int obj = DatabaseInterface.InventoryNumber("Kotatsu");
                 Console.WriteLine("{0}", obj);
-                for (int i = 0; i < 2; i++)
+                for (int i = 0; i < 5; i++)
                 {
                     taskList[i].Wait();
                 }
@@ -38,13 +38,13 @@ namespace AmazoomTrial
                 {
                     taskList.Add(new Task(() => TestCase.TestBuy("Kotatsu")));
                 }
-                for (int i = 0; i < 2; i++)
+                for (int i = 0; i < 5; i++)
                     {
 
                         taskList[i].Start();
                         //taskList[i].Join();
                     }
-                for (int i = 0; i < 2; i++)
+                for (int i = 0; i < 5; i++)
                 {
                     taskList[i].Wait();
                 }

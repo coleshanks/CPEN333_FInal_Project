@@ -11,8 +11,8 @@ namespace AmazoomWeb
 	{
 		static Mutex mutex = new Mutex();
 		public int robotID = 0;
-		private static int currentRow = 0;//start at origin 0,0
-		private static int currentColumn = 0; //start at origin 0,0
+		private int currentRow = 0;//start at origin 0,0
+		private int currentColumn = 0; //start at origin 0,0
 		static List<Item> ItemsPicked = new List<Item>();
 		static int maxRow = 0; // Warehouse max size
 		static int maxColumn = 0; // Warehouse max size
@@ -123,7 +123,7 @@ namespace AmazoomWeb
 			{
 				
 				int[,] holderArray4 = new int[currentRow, currentColumn - 1];
-				if (RobotDictionary.ContainsValue(holderArray4))
+				if (RobotDictionary.ContainsValue(holderArray4) && holderArray4 != new int[0, 0])
 				{
 					Thread.Sleep(100);
 				}
@@ -182,7 +182,7 @@ namespace AmazoomWeb
 				
 				int[,] holderArray5 = new int[currentRow - 1, currentColumn];
 				
-				if (RobotDictionary.ContainsValue(holderArray5))
+				if (RobotDictionary.ContainsValue(holderArray5) && holderArray5 != new int[0, 0])
 				{
 
 					Thread.Sleep(100);
