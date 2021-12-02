@@ -36,292 +36,167 @@ namespace AmazoomWeb
 		 * @param targetRow row to be reached
 		 * @param targetColumn column to be reached
 		 */
-		public bool movement(int targetRow, int targetColumn, Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord)
-        {
+		public bool movement(int targetRow, int targetColumn, Dictionary<int, int[,]> RobotDictionary) { 
 			if (2*targetColumn + 2*targetRow > robotBattery.BatteryCapacity) // not enough battery
 			{
-				dockRobot(RobotDictionaryXCoord, RobotDictionaryYcoord);
+				returnAfterLoading(RobotDictionary);
 				return false;
 			}
 			else
 			{
-				robotInMotion(targetRow, targetColumn, RobotDictionaryXCoord, RobotDictionaryYcoord);
+				goToItem(targetRow, targetColumn, RobotDictionary);
+				//robotInMotion(targetRow, targetColumn, RobotDictionaryXCoord, RobotDictionaryYcoord);
 				return true;
 			}
 
         }
-		/*
-		 * @param targetRow is the row to send robot
-		 * @param targetColumn is the column to send robot
-		 * @param dictionary that holds x coords of all the robots
-		 * @param dictionary that holds y coords of all the robots
-		 */
-		public void robotInMotion(int targetRow, int targetColumn, Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord)
-		{
-			while (targetColumn != currentColumn || targetRow != currentRow)
-			{
 
-				if (currentColumn == targetColumn) // robot already in same column as item
+		public void goToItem(int targetRow, int targetColumn, Dictionary<int, int[,]> RobotDictionary)
+        {
+			while (currentColumn < targetColumn)
+            {
+				mutex.WaitOne();
+				int[,] holderArray = new int[currentRow, currentColumn + 1];
+				mutex.ReleaseMutex();
+				if (RobotDictionary.ContainsValue(holderArray))
 				{
-
-					if (currentRow < targetRow)
-					{
-						mutex.WaitOne();
-						//var matches = RobotDictionaryXCoord.Where(pair => pair.Value == currentColumn).Select(pair => pair.Key);
-						//bool cantMove = false;
-						//foreach ( int i in matches)
-		//                  {
-						//	if (currentRow < RobotDictionaryYcoord[i])
-						//		cantMove = true;
-						//}
-						//if (cantMove)
-						//{
-						//	Thread.Sleep(100);
-						//}
-						//else
-						//	int keyHolderMovement = RobotDictionaryXCoord.FirstOrDefault(x => x.Value == targetColumn).Key;
-						//	if (currentRow > RobotDictionaryYcoord[keyHolderMovement])//if there is another robot in the way
-						//	{
-						//		Thread.Sleep(100);
-						//	}
-						//	else
-						bool cantMove = false;
-
-						do
-						{
-							var robot_in_same_column = RobotDictionaryXCoord.Where(pair => pair.Value == currentColumn).Select(pair => pair.Key);
-							if (robot_in_same_column.Count() > 1)
-                            {
-								foreach (int idNum in robot_in_same_column)
-								{
-									if ((currentRow+1) == RobotDictionaryYcoord[idNum] && idNum != robotID)
-									{
-										cantMove = true;
-									}
-								}
-							}
-
-                            else
-                            {
-								cantMove = false;
-                            }
-						}
-						while (cantMove);
-
-						currentRow++;
-						mutex.ReleaseMutex();
-					}
-
-					else
-					{
-						mutex.WaitOne();
-						//var matches = RobotDictionaryXCoord.Where(pair => pair.Value == currentColumn).Select(pair => pair.Key);
-						//bool cantMove = false;
-						//foreach (int i in matches)
-						//{
-						//	if (currentRow > RobotDictionaryYcoord[i])
-						//		cantMove = true;
-						//}
-						//if (cantMove)
-						//{
-						//	Thread.Sleep(100);
-						//}
-						//	int keyHolderMovement = RobotDictionaryXCoord.FirstOrDefault(x => x.Value == targetColumn).Key;
-						//	if (currentRow < RobotDictionaryYcoord[keyHolderMovement])//if there is another robot in the way
-						//	{
-						//		Thread.Sleep(100);
-						//	}
-						//else
-						bool cantMove = false;
-
-						do
-						{
-							var robot_in_same_column = RobotDictionaryXCoord.Where(pair => pair.Value == currentColumn).Select(pair => pair.Key);
-							if (robot_in_same_column.Count() > 1)
-							{
-								foreach (int idNum in robot_in_same_column)
-								{
-									if ((currentRow+1) == RobotDictionaryYcoord[idNum] && idNum != robotID)
-									{
-										cantMove = true;
-									}
-								}
-							}
-
-							else
-							{
-								cantMove = false;
-							}
-						}
-						while (cantMove);
-
-						currentRow--;
-						mutex.ReleaseMutex();
-					}
+					Thread.Sleep(100);
 				}
-
-				else if (currentRow == maxRow || currentRow == 0) // robot reached end of shelves, need to reach correct column
+                else
+                {
+					mutex.WaitOne();
+					Thread.Sleep(10);
+					RobotDictionary[robotID] = new int[currentRow, ++currentColumn];
+					mutex.ReleaseMutex();
+					Console.WriteLine("row = {0}, column = {1}, id = {2}", currentRow, currentColumn, robotID);
+				}
+			}
+			while (currentRow < targetColumn)
+            {
+				mutex.WaitOne();
+				int[,] holderArray = new int[currentRow+1, currentColumn];
+				mutex.ReleaseMutex();
+				if (RobotDictionary.ContainsValue(holderArray))
 				{
-					
-					if (currentColumn < targetColumn)
-					{
-						mutex.WaitOne();
-						bool cantMove = false;
-
-						do
-						{
-							var robot_in_same_row = RobotDictionaryYcoord.Where(pair => pair.Value == currentRow).Select(pair => pair.Key);
-							if (robot_in_same_row.Count() > 1)
-							{
-								foreach (int idNum in robot_in_same_row)
-								{
-									if ((currentColumn+1) == RobotDictionaryYcoord[idNum] && idNum != robotID)
-									{
-										cantMove = true;
-									}
-								}
-							}
-
-							else
-							{
-								cantMove = false;
-							}
-						}
-						while (cantMove);
-
-						currentColumn++;
-						mutex.ReleaseMutex();
-					}
-					else
-					{
-						mutex.WaitOne();
-						bool cantMove = false;
-
-						do
-						{
-							var robot_in_same_row = RobotDictionaryYcoord.Where(pair => pair.Value == currentRow).Select(pair => pair.Key);
-							if (robot_in_same_row.Count() > 1)
-							{
-								foreach (int idNum in robot_in_same_row)
-								{
-									if ((currentColumn-1) == RobotDictionaryYcoord[idNum] && idNum != robotID)
-									{
-										cantMove = true;
-									}
-								}
-							}
-
-							else
-							{
-								cantMove = false;
-							}
-						}
-						while (cantMove);
-						currentColumn--;
-
-						mutex.ReleaseMutex();
-					}
-					
+					Thread.Sleep(100);
 				}
-				else // need to reach end of shelves
+				else
 				{
 					mutex.WaitOne();
-					//var matches = RobotDictionaryXCoord.Where(pair => pair.Value == currentColumn).Select(pair => pair.Key);
-					//bool cantMove = false;
-					//foreach (int i in matches)
-					//{
-					//	if (currentRow < RobotDictionaryYcoord[i])
-					//		cantMove = true;
-					//}
-					//if (cantMove)
-					//{
-					//	Thread.Sleep(100);
-					//}
-					//	int keyHolderMovement = RobotDictionaryXCoord.FirstOrDefault(x => x.Value == currentColumn).Key;
-					//	if (currentRow > RobotDictionaryYcoord[keyHolderMovement])//if there is another robot in the way
-					//	{
-					//	Thread.Sleep(100);
-					//	}
-					//else
-					bool cantMove = false;
-
-					do
-					{
-						var robot_in_same_column = RobotDictionaryXCoord.Where(pair => pair.Value == currentColumn).Select(pair => pair.Key);
-						if (robot_in_same_column.Count() > 0)
-						{
-							foreach (int idNum in robot_in_same_column)
-							{
-								if ((currentRow+1) == RobotDictionaryYcoord[idNum] && idNum != robotID)
-								{
-									cantMove = true;
-								}
-							}
-						}
-
-						else
-						{
-							cantMove = false;
-						}
-					}
-					while (cantMove);
-
-					currentRow++;
+					Thread.Sleep(10);
+					RobotDictionary[robotID] = new int[++currentRow,currentColumn];
 					mutex.ReleaseMutex();
+					Console.WriteLine("row = {0}, column = {1}, id = {2}", currentRow, currentColumn, robotID);
+				}
+			}
 
-                }
+		}
 
-				mutex.WaitOne();
-				RobotDictionaryXCoord[robotID] = currentColumn;
-				RobotDictionaryYcoord[robotID] = currentRow;
-				Console.WriteLine("Robot X position = {0}, Robot Y position = {1}, Robot ID = {2}", RobotDictionaryXCoord[robotID], RobotDictionaryYcoord[robotID],robotID);
+		public void loadItemInTruck(Dictionary<int, int[,]> RobotDictionary)
+		{
+			Console.WriteLine("About to load into truck");
+			mutex.WaitOne();
+			while (currentRow < maxRow)
+			{
+				
+				int[,] holder = new int[currentRow + 1, currentColumn];
+				
+				if (RobotDictionary.ContainsValue(holder))
+				{
 
-				mutex.ReleaseMutex();
+					Thread.Sleep(100);
+				}
+				else
+				{
+					mutex.WaitOne();
+					Thread.Sleep(10);
+					RobotDictionary[robotID] = new int[++currentRow, currentColumn];
+					mutex.ReleaseMutex();
+					Console.WriteLine("row = {0}, column = {1}, id = {2}", currentRow, currentColumn, robotID);
+				}
+			}
+			mutex.ReleaseMutex();
+			mutex.WaitOne();
+			while (currentColumn > 0)
+			{
+				
+				int[,] holder = new int[currentRow, currentColumn - 1];
+				if (RobotDictionary.ContainsValue(holder))
+				{
+					Thread.Sleep(100);
+				}
+				else
+				{
+					mutex.WaitOne();
+					Thread.Sleep(10);
+					RobotDictionary[robotID] = new int[currentRow, --currentColumn];
+					mutex.ReleaseMutex();
+					Console.WriteLine("row = {0}, column = {1}, id = {2}", currentRow, currentColumn, robotID);
+				}
+			}
+			mutex.ReleaseMutex();
+			putIntoTruck();
 
-              //  Console.WriteLine("Robot ID = {0} XLoc = {1} YLoc ={2}",robotID, currentColumn, currentRow);
-				robotBattery.BatteryUse();
+		}
+
+		public void putIntoTruck()
+		{
+			Console.WriteLine("Putting into truck");
+			for (truckIndex = 0; truckIndex < numberOfTrucks; truckIndex++)
+			{//waits for truck
+				Truck holderTruck;
+				QueueofDeliveryTrucks.TruckList.TryPeek(out holderTruck);
+				
+				if (loadItem(holderTruck) == false) //if you can't add items to truck anymore
+				{
+					mutex.WaitOne();
+					Thread.Sleep(10);
+					QueueofDeliveryTrucks.TruckList.TryDequeue(out holderTruck); //get the item of top of queue and pops it
+					holderTruck.SendForDelivery(holderTruck, QueueofDeliveryTrucks.TruckList); //sends the truck out for delivery
+					mutex.ReleaseMutex();
+				}
+				else
+				{
+					mutex.WaitOne();
+					QueueofDeliveryTrucks.TruckList.TryPeek(out holderTruck);
+					holderTruck.truckWeightCapacity += ItemsPicked[0].weight; //looks at top of queue and adds the weight
+					QueueofDeliveryTrucks.TruckList.TryPeek(out holderTruck);
+					holderTruck.truckVolumeCapacity += ItemsPicked[0].volume;//looks at top of queue and adds the volume
+					ItemsPicked.RemoveAt(0);
+					Console.WriteLine("Item put into truck");
+					mutex.ReleaseMutex();
+					break;
+				}
+				
 			}
 		}
 
-
-		/*
-		 * Method to move robot to eitehr charge or to an original location
-		 * @param Dictioanry that hold x coordinates of all the robots
-		 * @param Dictionary that holds y coordinates of all the robots
-		 * 
-		 */
-		public void dockRobot(Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord)
-        {
-			if(currentColumn > 0 && currentRow > 0)//move to dock station
+		public void returnAfterLoading(Dictionary<int, int[,]> RobotDictionary)
+		{
+			Console.WriteLine("loading");
+			mutex.WaitOne();
+			while (0 < currentRow)
 			{
-				robotInMotion(maxRow, currentColumn, RobotDictionaryXCoord, RobotDictionaryYcoord);
-				robotInMotion(maxRow,0, RobotDictionaryXCoord, RobotDictionaryYcoord); //go left
-				for (truckIndex = 0; truckIndex < numberOfTrucks; truckIndex++) {//waits for truck
-					Truck holderTruck;
-					QueueofDeliveryTrucks.TruckList.TryPeek(out holderTruck);
-					if (loadItem(holderTruck) == false) //if you can't add items to truck anymore
-					{
-                        QueueofDeliveryTrucks.TruckList.TryDequeue(out holderTruck); //get the item of top of queue and pops it
-						holderTruck.SendForDelivery(holderTruck, QueueofDeliveryTrucks.TruckList); //sends the truck out for delivery
-					}
-					else
-					{
-						mutex.WaitOne();
-						QueueofDeliveryTrucks.TruckList.TryPeek(out holderTruck);
-						holderTruck.truckWeightCapacity += ItemsPicked[0].weight; //looks at top of queue and adds the weight
-						QueueofDeliveryTrucks.TruckList.TryPeek(out holderTruck);
-						holderTruck.truckVolumeCapacity += ItemsPicked[0].volume;//looks at top of queue and adds the volume
-						mutex.ReleaseMutex();
-						ItemsPicked.RemoveAt(0);
-						Console.WriteLine("Item put into truck");
-						robotInMotion(0,0,RobotDictionaryXCoord, RobotDictionaryYcoord);//move it back to origin
-						break;
-					}
+				
+				int[,] holder = new int[currentRow - 1, currentColumn];
+				
+				if (RobotDictionary.ContainsValue(holder))
+				{
+
+					Thread.Sleep(100);
 				}
-            }
-			
+				else
+				{
+					mutex.WaitOne();
+					Thread.Sleep(10);
+					RobotDictionary[robotID] = new int[--currentRow, currentColumn];
+					mutex.ReleaseMutex();
+					Console.WriteLine("row = {0}, column = {1}, id = {2}", currentRow, currentColumn, robotID);
+				}
+			}
+			mutex.ReleaseMutex();
 			robotBattery.BatteryCharge();
-        }
+		}
 
 		/*
 		 * Method that moves the robot to grab an item
@@ -330,7 +205,7 @@ namespace AmazoomWeb
 		 * @param Dictionary that holds y coordinates of all the robots
 		 * @returns false if the item would exceed weight limit of robot, true if the item was grabbed
 		 */
-		public void grabItem(string ItemName, Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord)
+		public void grabItem(string ItemName, Dictionary<int, int[,]> RobotDictionary)
 		{
 
 			int targetcolumn = DatabaseInterface.ItemXLocation(ItemName);
@@ -338,20 +213,23 @@ namespace AmazoomWeb
 			int ItemVolume = DatabaseInterface.ItemVolume(ItemName);
 			int ItemWeight = DatabaseInterface.ItemWeight(ItemName);
 
-			mutex.WaitOne();
-			if (movement(targetrow, targetcolumn, RobotDictionaryXCoord, RobotDictionaryYcoord)) //if you can move to that location
+			//mutex.WaitOne();
+			if (movement(targetrow, targetcolumn, RobotDictionary)) //if you can move to that location
 			{
 				Console.WriteLine("got item");
-				//int numberOfItemsInstock = DatabaseInterface.InventoryNumber(ItemName);
-				//DatabaseInterface.InventoryChange(ItemName, --numberOfItemsInstock);
 				Item ItemTaken = new Item(ItemName,1,ItemWeight,ItemVolume);
 				ItemsPicked.Add(ItemTaken); // Load item into robot item list
 
 			}
-			mutex.ReleaseMutex();
-			Console.WriteLine("{0}", ItemsPicked[0].name);
-			dockRobot(RobotDictionaryXCoord,RobotDictionaryYcoord);
+
+			//mutex.ReleaseMutex();
+			Console.WriteLine("Robot Inventory = {0}", ItemsPicked[0].name);
+
+			loadItemInTruck(RobotDictionary);
+			//dockRobot(RobotDictionaryXCoord,RobotDictionaryYcoord);
 			Console.WriteLine("Delivered item");
+			returnAfterLoading(RobotDictionary);
+			Console.WriteLine("Robot Charged");
 
 		}
 		/*
@@ -383,19 +261,19 @@ namespace AmazoomWeb
 		 * @param dictionary that holds x coordinates of all the robots
 		 * @param dictioanry that holds y cooridnates of all the robots
 		 */
-		public void stockItem(Truck StockingTruck, int targetColumn, int targetRow, Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord)
-        {
-			robotInMotion(0, maxColumn, RobotDictionaryXCoord, RobotDictionaryYcoord); // go to far right corner of ware house
-			robotInMotion(maxRow, maxColumn, RobotDictionaryXCoord, RobotDictionaryYcoord); //go to top right corner
-			robotInMotion(maxRow, 0, RobotDictionaryXCoord, RobotDictionaryYcoord); //go to top left corner (loading bay)
-			Item robotStockItem = StockingTruck.TruckItems.Dequeue(); //pop item out of truck
-			ItemsPicked.Add(robotStockItem); // add item to robot 
-			dockRobot(RobotDictionaryXCoord, RobotDictionaryYcoord); // move robot to 0,0 location original stocking
-			robotInMotion(targetRow, targetColumn, RobotDictionaryXCoord, RobotDictionaryYcoord); //send robot to item location
-            int numberOfItemsInStock = DatabaseInterface.InventoryNumber(robotStockItem.name);//get item count
-			DatabaseInterface.InventoryChange(robotStockItem.name,++numberOfItemsInStock);//increase item count
-			ItemsPicked.Remove(robotStockItem);//take item off robot
-			robotInMotion(0,0,RobotDictionaryXCoord, RobotDictionaryYcoord);//go back to docking location 0,0
-		}
+		//public void stockItem(Truck StockingTruck, int targetColumn, int targetRow, Dictionary<int, int> RobotDictionaryXCoord, Dictionary<int, int> RobotDictionaryYcoord)
+  //      {
+		//	robotInMotion(0, maxColumn, RobotDictionaryXCoord, RobotDictionaryYcoord); // go to far right corner of ware house
+		//	robotInMotion(maxRow, maxColumn, RobotDictionaryXCoord, RobotDictionaryYcoord); //go to top right corner
+		//	robotInMotion(maxRow, 0, RobotDictionaryXCoord, RobotDictionaryYcoord); //go to top left corner (loading bay)
+		//	Item robotStockItem = StockingTruck.TruckItems.Dequeue(); //pop item out of truck
+		//	ItemsPicked.Add(robotStockItem); // add item to robot 
+		//	dockRobot(RobotDictionaryXCoord, RobotDictionaryYcoord); // move robot to 0,0 location original stocking
+		//	robotInMotion(targetRow, targetColumn, RobotDictionaryXCoord, RobotDictionaryYcoord); //send robot to item location
+  //          int numberOfItemsInStock = DatabaseInterface.InventoryNumber(robotStockItem.name);//get item count
+		//	DatabaseInterface.InventoryChange(robotStockItem.name,++numberOfItemsInStock);//increase item count
+		//	ItemsPicked.Remove(robotStockItem);//take item off robot
+		//	robotInMotion(0,0,RobotDictionaryXCoord, RobotDictionaryYcoord);//go back to docking location 0,0
+		//}
 	}
 }

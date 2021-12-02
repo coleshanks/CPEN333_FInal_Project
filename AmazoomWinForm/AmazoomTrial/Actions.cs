@@ -34,7 +34,7 @@ namespace AmazoomWeb
                     //mutex.WaitOne();
                     Console.WriteLine("sending a robot");
                     Console.WriteLine("Robot number = {0}", warehouseList[warehouseNumber].robotInWarehouse.Count);
-                    holderRobot.grabItem(ItemName,warehouseList[warehouseNumber].RobotDictionaryXcoord,warehouseList[warehouseNumber].RobotDictionaryYcoord);
+                    holderRobot.grabItem(ItemName,warehouseList[warehouseNumber].RobotDictionary);
                     //mutex.ReleaseMutex();
                 }
             else{
@@ -73,8 +73,8 @@ namespace AmazoomWeb
                     Robot holderRobot;
 
                     if(warehouseList[WarehousNum].robotInWarehouse.TryPop(out holderRobot) == true){
-                        Task task = new Task(() => holderRobot.stockItem(holderTruck, ItemX, ItemY, warehouseList[WarehousNum].RobotDictionaryXcoord, warehouseList[WarehousNum].RobotDictionaryYcoord));
-                        task.Start();
+                        //Task task = new Task(() => holderRobot.stockItem(holderTruck, ItemX, ItemY, warehouseList[WarehousNum].RobotDictionaryXcoord, warehouseList[WarehousNum].RobotDictionaryYcoord));
+                        //task.Start();
                     }
                 }
                 restockProduct = DatabaseInterface.WarehouseStock();

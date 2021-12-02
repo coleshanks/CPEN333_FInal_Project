@@ -135,6 +135,7 @@
     <Compile Include="Testing\RobotTest.cs" />
     <Compile Include="Testing\WarehouseTest.cs" />
     <Compile Include="Actions.cs" />
+    <Compile Include="Coordinates.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
