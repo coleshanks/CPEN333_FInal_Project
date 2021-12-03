@@ -62,7 +62,13 @@
       <DependentUpon>Amazoom.cs</DependentUpon>
     </Compile>
     <Compile Include="Battery.cs" />
+    <Compile Include="Components\AmazoomPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Components\AmazoomButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Components\AmazoomCheckedListBox.cs">
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="DatabaseInterface.cs" />
@@ -168,6 +174,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Pictures\searchIcon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\search-interface-symbol %281%291.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

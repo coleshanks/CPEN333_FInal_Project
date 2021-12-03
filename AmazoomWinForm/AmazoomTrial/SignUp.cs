@@ -48,11 +48,11 @@ namespace AmazoomTrial
         {
             if (textBoxUsername.Text == "" || textBoxPassword.Text == "" || textBoxRePassword.Text == "")
             {
-                buttonCreate.Enabled = false;
+                amazoomButtonCreate.Enabled = false;
             }
             else
             {
-                buttonCreate.Enabled = true;
+                amazoomButtonCreate.Enabled = true;
             }
         }
 
@@ -60,5 +60,6 @@ namespace AmazoomTrial
         {
             this.Close();
         }
+
     }
 }
