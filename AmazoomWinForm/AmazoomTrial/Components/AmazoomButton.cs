@@ -8,9 +8,9 @@ namespace AmazoomTrial.Components
     public class AmazoomButton: Button
     {
         //Fields
-        private int borderSize = 0;
-        private int borderRadius = 20;
-        private Color borderColor = Color.PaleVioletRed;
+        public int borderSize = 0;
+        public int borderRadius = 10;
+        public Color borderColor = Color.Gray;
 
         public AmazoomButton()
         {
@@ -28,10 +28,10 @@ namespace AmazoomTrial.Components
             float curveSize = radius * 2F;
 
             path.StartFigure();
-            path.AddArc(rect.X, rect.Y, curveSize, curveSize, 180, 70);
-            path.AddArc(rect.Right - curveSize, rect.Y, curveSize, curveSize, 270, 70);
-            path.AddArc(rect.Right - curveSize, rect.Bottom - curveSize, curveSize, curveSize, 0, 70);
-            path.AddArc(rect.X, rect.Bottom - curveSize, curveSize, curveSize, 90, 70);
+            path.AddArc(rect.X, rect.Y, curveSize, curveSize, 180, 90);
+            path.AddArc(rect.Right - curveSize, rect.Y, curveSize, curveSize, 270, 90);
+            path.AddArc(rect.Right - curveSize, rect.Bottom - curveSize, curveSize, curveSize, 0, 90);
+            path.AddArc(rect.X, rect.Bottom - curveSize, curveSize, curveSize, 90, 90);
             path.CloseFigure();
             return path;
         }

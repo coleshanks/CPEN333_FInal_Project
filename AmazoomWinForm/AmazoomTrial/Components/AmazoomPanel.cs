@@ -8,9 +8,9 @@ namespace AmazoomTrial.Components
     public class AmazoomPanel : Panel
     {
         //Fields
-        private int borderSize = 0;
+        private int borderSize = 2;
         private int borderRadius = 20;
-        private Color borderColor = Color.Gray;
+        private Color borderColor = Color.LightGray;
 
         public AmazoomPanel()
         {
