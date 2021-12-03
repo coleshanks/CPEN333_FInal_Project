@@ -14,7 +14,7 @@ namespace AmazoomWeb
 
             for(int i = 0; i <= DatabaseInterface.WarehouseLoad(); i++)
             {
-                warehouses.Add(new Warehouse(DatabaseInterface.warehouseXsize(i), DatabaseInterface.warehouseYsize(i), i, robotNum, ref listOfTrucks));
+                warehouses.Add(new Warehouse(DatabaseInterface.warehouseXsize(i), DatabaseInterface.warehouseYsize(i), 10, i, ref listOfTrucks));
             }
         }
     }

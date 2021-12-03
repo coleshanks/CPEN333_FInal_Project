@@ -12,12 +12,12 @@ namespace AmazoomTrial
     {
         public static RobotTest TestCase = new RobotTest();
         public static List<Task> taskList = new List<Task>();
-        static void Main()
-        {
-            stockTest();
-            //buyTest();
+        //static void Main()
+        //{
+        //    stockTest();
+        //    buyTest();
 
-        }
+        //}
         public static void stockTest()
         {
             for (int i = 0; i < 1; i++)
@@ -49,7 +49,7 @@ namespace AmazoomTrial
 
                 int obj = DatabaseInterface.InventoryNumber("Kotatsu");
                 Console.WriteLine("{0}", obj);
-                for (int i = 0; i < 10; i++)
+                for (int j = 0; j < 10; j++)
                 {
                     taskList[i].Wait();
                 }
