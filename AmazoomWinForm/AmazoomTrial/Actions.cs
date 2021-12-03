@@ -36,10 +36,14 @@ namespace AmazoomWeb
                     Console.WriteLine("Robot number = {0}", warehouseList[warehouseNumber].robotInWarehouse.Count);
                     holderRobot.grabItem(ItemName,warehouseList[warehouseNumber].RobotDictionary);
                 }
-            else{
+                else{
                 Console.WriteLine("no stock");
                ShowError();
-            }
+                }
+                if (check == true)
+                {
+                    warehouseList[warehouseNumber].robotInWarehouse.Push(holderRobot);
+                }
                 
             }
           else
@@ -62,6 +66,7 @@ namespace AmazoomWeb
                 int WarehousNum = DatabaseInterface.WarehouseFromID(restockProduct);
                 Item StockItem = new Item(ItemName,0,ItemWeight,ItemVolume);
                 List <Task> taskList = new List<Task>();
+                List<Robot> poppedRobots = new List<Robot>();
 
                 Console.WriteLine("Item: {0} being restocked", ItemName);
 
@@ -69,8 +74,10 @@ namespace AmazoomWeb
                     holderTruck.TruckItems.Enqueue(StockItem);
                     Robot holderRobot;
 
-                    if (warehouseList[WarehousNum].robotInWarehouse.TryPop(out holderRobot) == true) {
+                    if (warehouseList[WarehousNum].robotInWarehouse.TryPop(out holderRobot) == true)
+                    {
                         taskList.Add(new Task(() => holderRobot.stockItem(holderTruck, ItemX, ItemY, warehouseList[WarehousNum].RobotDictionary)));
+                        poppedRobots.Add(holderRobot);
                     }
                 }
 
@@ -81,6 +88,11 @@ namespace AmazoomWeb
                 {
                     taskList[i].Wait();
                 }
+                for (int i = 0; i < poppedRobots.Count; i++)
+                {
+                    warehouseList[WarehousNum].robotInWarehouse.Push(poppedRobots[i]);
+                }
+                poppedRobots.Clear();
                 restockProduct = DatabaseInterface.WarehouseStock();
             }
             Console.WriteLine("All items now stocked");

@@ -215,7 +215,8 @@ namespace AmazoomWeb
 			{//waits for truck
 				Truck holderTruck;
 				QueueofDeliveryTrucks.TruckList.TryPeek(out holderTruck);
-				
+
+
 				if (loadItem(holderTruck) == false) //if you can't add items to truck anymore
 				{
 					mutex.WaitOne();
@@ -236,6 +237,8 @@ namespace AmazoomWeb
 					mutex.ReleaseMutex();
 					break;
 				}
+
+
 				
 			}
 		}
