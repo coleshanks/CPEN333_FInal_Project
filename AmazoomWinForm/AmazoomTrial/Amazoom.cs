@@ -15,8 +15,14 @@ namespace AmazoomTrial
 {
     public partial class Amazoom : Form
     {
-        public Amazoom()
+        public static TruckQueue listOfTrucksAmazoom;
+        public static WarehouseList warehouseListAmazoom;
+        public static Actions FunctionsAmazoom;
+        public Amazoom( ref TruckQueue listOfTrucks,  ref WarehouseList warehouseList, ref Actions Functions)
         {
+            listOfTrucksAmazoom = listOfTrucks;
+            warehouseListAmazoom = warehouseList;
+            FunctionsAmazoom = Functions;
             InitializeComponent();
         }
 
@@ -92,10 +98,10 @@ namespace AmazoomTrial
             {
                 foreach(var item in listBoxSelectedItems.Items)
                 {
-                    //Task buy = Task.Run(() =>
-                    //{
-                    //    Program.BuyProduct(item.ToString());
-                    //});
+                    Task buy = Task.Run(() =>
+                    {
+                        Program.BuyProduct(item.ToString());
+                    });
                 }
                 listBoxSelectedItems.Items.Clear();
                 MessageBox.Show("Order placed!");
