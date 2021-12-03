@@ -10,7 +10,7 @@ namespace AmazoomWeb
         Mutex mutex = new Mutex();
         public static List<Warehouse> warehouseList;
         public static TruckQueue ListOfTrucks;
-        public Actions(List<Warehouse> warehouses,TruckQueue truckList)
+        public Actions(ref List<Warehouse> warehouses, ref TruckQueue truckList)
         {
             warehouseList = warehouses;
             ListOfTrucks = truckList;
@@ -24,18 +24,17 @@ namespace AmazoomWeb
               Console.WriteLine("there is stock");
               Console.WriteLine("it is in warehouse {0} ",warehouseNumber);
               Console.WriteLine("There are {0}", InventoryNumber);
-                
+
+                mutex.WaitOne();
                 Robot holderRobot;
                 bool check = false;
                 check = warehouseList[warehouseNumber].robotInWarehouse.TryPop(out holderRobot);
-                
+                mutex.ReleaseMutex();
 
                 if (check == true){
-                    //mutex.WaitOne();
                     Console.WriteLine("sending a robot");
                     Console.WriteLine("Robot number = {0}", warehouseList[warehouseNumber].robotInWarehouse.Count);
-                    holderRobot.grabItem(ItemName,warehouseList[warehouseNumber].RobotDictionaryXcoord,warehouseList[warehouseNumber].RobotDictionaryYcoord);
-                    //mutex.ReleaseMutex();
+                    holderRobot.grabItem(ItemName,warehouseList[warehouseNumber].RobotDictionary);
                 }
             else{
                 Console.WriteLine("no stock");
@@ -62,20 +61,25 @@ namespace AmazoomWeb
                 int ItemY = DatabaseInterface.YFromID(restockProduct);
                 int WarehousNum = DatabaseInterface.WarehouseFromID(restockProduct);
                 Item StockItem = new Item(ItemName,0,ItemWeight,ItemVolume);
+                List <Task> taskList = new List<Task>();
 
                 Console.WriteLine("Item: {0} being restocked", ItemName);
 
                 for ( int i = 0; i<3; i++){
                     holderTruck.TruckItems.Enqueue(StockItem);
+                    Robot holderRobot;
+
+                    if (warehouseList[WarehousNum].robotInWarehouse.TryPop(out holderRobot) == true) {
+                        taskList.Add(new Task(() => holderRobot.stockItem(holderTruck, ItemX, ItemY, warehouseList[WarehousNum].RobotDictionary)));
+                    }
                 }
 
                 for (int i = 0; i<3; i++){
-                    Robot holderRobot;
-
-                    if(warehouseList[WarehousNum].robotInWarehouse.TryPop(out holderRobot) == true){
-                        Task task = new Task(() => holderRobot.stockItem(holderTruck, ItemX, ItemY, warehouseList[WarehousNum].RobotDictionaryXcoord, warehouseList[WarehousNum].RobotDictionaryYcoord));
-                        task.Start();
-                    }
+                    taskList[i].Start();
+                }
+                for (int i = 0; i < 3; i++)
+                {
+                    taskList[i].Wait();
                 }
                 restockProduct = DatabaseInterface.WarehouseStock();
             }
@@ -84,7 +88,7 @@ namespace AmazoomWeb
 
         public static void ShowError()
         {
-
+            MessageBox.Show("Item out of stock");
         }
     }
 }

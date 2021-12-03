@@ -81,6 +81,7 @@ namespace AmazoomTrial
             label2.Size = new System.Drawing.Size(94, 29);
             label2.TabIndex = 13;
             label2.Text = "My Cart";
+            //label2.Click += new System.EventHandler(this.label2_Click);
             // 
             // labelLogOut
             // 

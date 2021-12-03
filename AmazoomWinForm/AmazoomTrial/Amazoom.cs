@@ -17,7 +17,7 @@ namespace AmazoomTrial
     {
         public Amazoom()
         {
-            InitializeComponent();
+            InitializeComponent(); 
         }
 
         List<string> inStockItems = new List<string>();
@@ -92,10 +92,10 @@ namespace AmazoomTrial
             {
                 foreach(var item in listBoxSelectedItems.Items)
                 {
-                    //Task buy = Task.Run(() =>
-                    //{
-                    //    Program.BuyProduct(item.ToString());
-                    //});
+                    Task buy = Task.Run(() =>
+                    {
+                        Program.BuyProduct(item.ToString());
+                    });
                 }
                 listBoxSelectedItems.Items.Clear();
                 MessageBox.Show("Order placed!");
