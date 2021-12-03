@@ -10,44 +10,49 @@ namespace AmazoomTrial
 {
     static class Program_Test
     {
+        public static RobotTest TestCase = new RobotTest();
+        public static List<Task> taskList = new List<Task>();
         static void Main()
         {
-            RobotTest TestCase = new RobotTest();
-            List <Task> taskList = new List<Task>();
+            stockTest();
+            //buyTest();
 
-                for (int i = 0; i < 10; i++)
-                {
-                    taskList.Add(new Task(() => TestCase.TestBuy("Kotatsu")));
-                }
-                for (int i = 0; i < 10; i++)
-                {
+        }
+        public static void stockTest()
+        {
+            for (int i = 0; i < 1; i++)
+            {
+                taskList.Add(new Task(() => TestCase.TestRestock()));
+            }
+            for (int i = 0; i < 1; i++)
+            {
 
-                    taskList[i].Start();
-                    //taskList[i].Join();
-                }
+                taskList[i].Start();
+            }
 
-                int obj = DatabaseInterface.InventoryNumber("Kotatsu");
-                Console.WriteLine("{0}", obj);
+            for (int i = 0; i < 1; i++)
+            {
+                taskList[i].Wait();
+            }
+        }
+        public static void buyTest()
+        {
+            for (int i = 0; i < 10; i++)
+            {
+                taskList.Add(new Task(() => TestCase.TestBuy("Kotatsu")));
+            }
+            for (int i = 0; i < 10; i++)
+            {
+
+                taskList[i].Start();
+            }
+
+            int obj = DatabaseInterface.InventoryNumber("Kotatsu");
+            Console.WriteLine("{0}", obj);
             for (int i = 0; i < 10; i++)
             {
                 taskList[i].Wait();
             }
-
-            //taskList.Clear();
-            //for (int i = 0; i < 5; i++)
-            //{
-            //    taskList.Add(new Task(() => TestCase.TestBuy("Kotatsu")));
-            //}
-            //for (int i = 0; i < 5; i++)
-            //    {
-
-            //        taskList[i].Start();
-            //        //taskList[i].Join();
-            //    }
-            //for (int i = 0; i < 5; i++)
-            //{
-            //    taskList[i].Wait();
-            //}
         }
     }
 }

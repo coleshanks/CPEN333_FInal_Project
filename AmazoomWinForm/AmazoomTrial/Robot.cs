@@ -341,7 +341,204 @@ namespace AmazoomWeb
             }
 
 		}
-		//public void goToStockingTruck
+
+		public void goToStockingTruck(Dictionary<int, List<int>> RobotDictionary)
+        {
+			while (currentColumn < maxColumn)
+			{
+
+				List<int> holderArray1 = new List<int>();
+				holderArray1.Add(currentRow);
+				holderArray1.Add(currentColumn + 1);
+				int count = 0;
+
+				mutex.WaitOne();
+				foreach (KeyValuePair<int, List<int>> k in RobotDictionary)
+				{
+
+					bool seeIfTrue = holderArray1.SequenceEqual(k.Value);
+					if (seeIfTrue)
+					{
+						count++;
+					}
+				}
+				mutex.ReleaseMutex();
+				if (count == 0)
+				{
+					mutex.WaitOne();
+					Thread.Sleep(10);
+					List<int> holderListInt = new List<int>();
+					holderListInt.Add(currentRow);
+					holderListInt.Add(++currentColumn);
+					RobotDictionary[robotID] = holderListInt;
+					Console.WriteLine("row = {0}, column = {1}, id = {2}", currentRow, currentColumn, robotID);
+					mutex.ReleaseMutex();
+				}
+				else
+				{
+					Thread.Sleep(100);
+				}
+
+
+			}
+			while (currentRow < maxRow)
+			{
+
+
+				//int[,] holderArray3 = new int[currentRow + 1, currentColumn];
+				List<int> holderArray2 = new List<int>();
+				holderArray2.Add(currentRow + 1);
+				holderArray2.Add(currentColumn);
+				int count = 0;
+				foreach (KeyValuePair<int, List<int>> k in RobotDictionary)
+				{
+					bool seeIfTrue = holderArray2.SequenceEqual(k.Value);
+					if (seeIfTrue)
+					{
+						count++;
+					}
+				}
+
+				if (count == 0)
+				{
+					mutex.WaitOne();
+					Thread.Sleep(10);
+					List<int> holderListInt = new List<int>();
+					holderListInt.Add(++currentRow);
+					holderListInt.Add(currentColumn);
+					RobotDictionary[robotID] = holderListInt;
+					Console.WriteLine("row = {0}, column = {1}, id = {2}", currentRow, currentColumn, robotID);
+					mutex.ReleaseMutex();
+
+				}
+				else
+				{
+					Console.WriteLine("sleeping at pickup");
+					Thread.Sleep(100);
+				}
+			}
+			while (currentColumn > 0)
+			{
+
+				//int[,] holderArray4 = new int[currentRow, currentColumn - 1];
+				List<int> holderArray3 = new List<int>();
+				holderArray3.Add(currentRow);
+				holderArray3.Add(currentColumn - 1);
+				int count = 0;
+				foreach (KeyValuePair<int, List<int>> k in RobotDictionary)
+				{
+
+					bool seeIfTrue = holderArray3.SequenceEqual(k.Value);
+					List<int> zeroArray = new List<int>();
+					zeroArray.Add(0);
+					zeroArray.Add(0);
+					bool seeIfZero = holderArray3.SequenceEqual(zeroArray);
+					if (seeIfTrue && seeIfZero == false)
+					{
+						count++;
+					}
+				}
+				if (count == 0)
+				{
+					mutex.WaitOne();
+					Thread.Sleep(10);
+					List<int> holderListInt = new List<int>();
+					holderListInt.Add(currentRow);
+					holderListInt.Add(--currentColumn);
+					RobotDictionary[robotID] = holderListInt;
+					Console.WriteLine("row = {0}, column = {1}, id = {2}", currentRow, currentColumn, robotID);
+					mutex.ReleaseMutex();
+
+				}
+				else
+				{
+					Console.WriteLine("sleeping at return");
+					Thread.Sleep(100);
+				}
+			}
+		}
+
+        public void goBackAfterStocking(Dictionary<int, List<int>> RobotDictionary)
+        {
+			Console.WriteLine("About to load into truck");
+			while (currentRow < maxRow)
+			{
+
+
+				//int[,] holderArray3 = new int[currentRow + 1, currentColumn];
+				List<int> holderArray3 = new List<int>();
+				holderArray3.Add(currentRow + 1);
+				holderArray3.Add(currentColumn);
+				int count = 0;
+				foreach (KeyValuePair<int, List<int>> k in RobotDictionary)
+				{
+					bool seeIfTrue = holderArray3.SequenceEqual(k.Value);
+					if (seeIfTrue)
+					{
+						count++;
+					}
+				}
+
+				if (count == 0)
+				{
+					mutex.WaitOne();
+					Thread.Sleep(10);
+					List<int> holderListInt = new List<int>();
+					holderListInt.Add(++currentRow);
+					holderListInt.Add(currentColumn);
+					RobotDictionary[robotID] = holderListInt;
+					Console.WriteLine("row = {0}, column = {1}, id = {2}", currentRow, currentColumn, robotID);
+					mutex.ReleaseMutex();
+
+				}
+				else
+				{
+					Console.WriteLine("sleeping at load");
+					Thread.Sleep(100);
+				}
+			}
+
+			while (currentColumn > 0)
+			{
+
+				//int[,] holderArray4 = new int[currentRow, currentColumn - 1];
+				List<int> holderArray4 = new List<int>();
+				holderArray4.Add(currentRow);
+				holderArray4.Add(currentColumn - 1);
+				int count = 0;
+				foreach (KeyValuePair<int, List<int>> k in RobotDictionary)
+				{
+
+					bool seeIfTrue = holderArray4.SequenceEqual(k.Value);
+					List<int> zeroArray = new List<int>();
+					zeroArray.Add(0);
+					zeroArray.Add(0);
+					bool seeIfZero = holderArray4.SequenceEqual(zeroArray);
+					if (seeIfTrue && seeIfZero == false)
+					{
+						count++;
+					}
+				}
+				if (count == 0)
+				{
+					mutex.WaitOne();
+					Thread.Sleep(10);
+					List<int> holderListInt = new List<int>();
+					holderListInt.Add(currentRow);
+					holderListInt.Add(--currentColumn);
+					RobotDictionary[robotID] = holderListInt;
+					Console.WriteLine("row = {0}, column = {1}, id = {2}", currentRow, currentColumn, robotID);
+					mutex.ReleaseMutex();
+
+				}
+				else
+				{
+					Console.WriteLine("sleeping at return");
+					Thread.Sleep(100);
+				}
+			}
+		}
+
         /*
 		 * Method that grabs item from stocking truck and loads onto robot
 		 * @param strockingtruck is the truck that robot grabs from
@@ -350,28 +547,21 @@ namespace AmazoomWeb
 		 * @param dictionary that holds x coordinates of all the robots
 		 * @param dictioanry that holds y cooridnates of all the robots
 		 */
-   //     public void stockItem(Truck StockingTruck, int targetColumn, int targetRow, Dictionary<int, int[,]> RobotDictionary)
-   //     {
-			//for(int i = 0; i < RobotDictionary.Count(); i++)
-   //         {
-			//	int[,] holderArray = new int[0,0];
-			//	int[,] holderArray6 = new int[0,0];
-			//	RobotDictionary.TryGetValue(i, out holderArray6);
-			//	if (holderArray.Equals(holderArray6))
-			//	{
-			//	}
-   //         }
-   //         robotInMotion(0, maxColumn, RobotDictionaryXCoord, RobotDictionaryYcoord); // go to far right corner of ware house
-   //         robotInMotion(maxRow, maxColumn, RobotDictionaryXCoord, RobotDictionaryYcoord); //go to top right corner
-   //         robotInMotion(maxRow, 0, RobotDictionaryXCoord, RobotDictionaryYcoord); //go to top left corner (loading bay)
-   //         Item robotStockItem = StockingTruck.TruckItems.Dequeue(); //pop item out of truck
-   //         ItemsPicked.Add(robotStockItem); // add item to robot 
-   //         dockRobot(RobotDictionaryXCoord, RobotDictionaryYcoord); // move robot to 0,0 location original stocking
-   //         robotInMotion(targetRow, targetColumn, RobotDictionaryXCoord, RobotDictionaryYcoord); //send robot to item location
-   //         int numberOfItemsInStock = DatabaseInterface.InventoryNumber(robotStockItem.name);//get item count
-   //         DatabaseInterface.InventoryChange(robotStockItem.name, ++numberOfItemsInStock);//increase item count
-   //         ItemsPicked.Remove(robotStockItem);//take item off robot
-   //         robotInMotion(0, 0, RobotDictionaryXCoord, RobotDictionaryYcoord);//go back to docking location 0,0
-   //     }
+        public void stockItem(Truck StockingTruck, int targetColumn, int targetRow, Dictionary<int, List<int>> RobotDictionary)
+        {
+
+			goToStockingTruck(RobotDictionary);
+			Item robotStockItem = StockingTruck.TruckItems.Dequeue(); //pop item out of truck
+            ItemsPicked.Add(robotStockItem); // add item to robot
+			returnAfterLoading(RobotDictionary);
+			goToItem(targetRow, targetColumn, RobotDictionary); //send robot to item location
+            int numberOfItemsInStock = DatabaseInterface.InventoryNumber(robotStockItem.name);//get item count
+            DatabaseInterface.InventoryChange(robotStockItem.name, ++numberOfItemsInStock);//increase item count
+            ItemsPicked.Remove(robotStockItem);//take item off robot
+			goBackAfterStocking(RobotDictionary);	
+			returnAfterLoading(RobotDictionary);
+			Console.WriteLine("Finished stocking");
+
+		}
     }
 }

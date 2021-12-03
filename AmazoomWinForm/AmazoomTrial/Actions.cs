@@ -61,20 +61,25 @@ namespace AmazoomWeb
                 int ItemY = DatabaseInterface.YFromID(restockProduct);
                 int WarehousNum = DatabaseInterface.WarehouseFromID(restockProduct);
                 Item StockItem = new Item(ItemName,0,ItemWeight,ItemVolume);
+                List <Task> taskList = new List<Task>();
 
                 Console.WriteLine("Item: {0} being restocked", ItemName);
 
                 for ( int i = 0; i<3; i++){
                     holderTruck.TruckItems.Enqueue(StockItem);
+                    Robot holderRobot;
+
+                    if (warehouseList[WarehousNum].robotInWarehouse.TryPop(out holderRobot) == true) {
+                        taskList.Add(new Task(() => holderRobot.stockItem(holderTruck, ItemX, ItemY, warehouseList[WarehousNum].RobotDictionary)));
+                    }
                 }
 
                 for (int i = 0; i<3; i++){
-                    Robot holderRobot;
-
-                    if(warehouseList[WarehousNum].robotInWarehouse.TryPop(out holderRobot) == true){
-                        //Task task = new Task(() => holderRobot.stockItem(holderTruck, ItemX, ItemY, warehouseList[WarehousNum].RobotDictionaryXcoord, warehouseList[WarehousNum].RobotDictionaryYcoord));
-                        //task.Start();
-                    }
+                    taskList[i].Start();
+                }
+                for (int i = 0; i < 3; i++)
+                {
+                    taskList[i].Wait();
                 }
                 restockProduct = DatabaseInterface.WarehouseStock();
             }
