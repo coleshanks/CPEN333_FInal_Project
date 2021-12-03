@@ -88,7 +88,7 @@ namespace AmazoomWeb
 
         public static void ShowError()
         {
-
+            MessageBox.Show("Item out of stock");
         }
     }
 }
