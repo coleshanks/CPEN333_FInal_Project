@@ -158,6 +158,7 @@
     <Compile Include="Testing\WarehouseTest.cs" />
     <Compile Include="Actions.cs" />
     <Compile Include="Coordinates.cs" />
+    <Compile Include="WarehouseList.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
