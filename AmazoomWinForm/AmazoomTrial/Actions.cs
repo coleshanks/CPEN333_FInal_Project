@@ -32,11 +32,9 @@ namespace AmazoomWeb
                 mutex.ReleaseMutex();
 
                 if (check == true){
-                    //mutex.WaitOne();
                     Console.WriteLine("sending a robot");
                     Console.WriteLine("Robot number = {0}", warehouseList[warehouseNumber].robotInWarehouse.Count);
                     holderRobot.grabItem(ItemName,warehouseList[warehouseNumber].RobotDictionary);
-                    //mutex.ReleaseMutex();
                 }
             else{
                 Console.WriteLine("no stock");

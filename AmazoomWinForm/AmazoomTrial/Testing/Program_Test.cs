@@ -15,11 +15,11 @@ namespace AmazoomTrial
             RobotTest TestCase = new RobotTest();
             List <Task> taskList = new List<Task>();
 
-                for (int i = 0; i < 5; i++)
+                for (int i = 0; i < 10; i++)
                 {
                     taskList.Add(new Task(() => TestCase.TestBuy("Kotatsu")));
                 }
-                for (int i = 0; i < 5; i++)
+                for (int i = 0; i < 10; i++)
                 {
 
                     taskList[i].Start();
@@ -28,26 +28,26 @@ namespace AmazoomTrial
 
                 int obj = DatabaseInterface.InventoryNumber("Kotatsu");
                 Console.WriteLine("{0}", obj);
-                for (int i = 0; i < 5; i++)
-                {
-                    taskList[i].Wait();
-                }
+            for (int i = 0; i < 10; i++)
+            {
+                taskList[i].Wait();
+            }
 
-                taskList.Clear();
-                for (int i = 0; i < 5; i++)
-                {
-                    taskList.Add(new Task(() => TestCase.TestBuy("Kotatsu")));
-                }
-                for (int i = 0; i < 5; i++)
-                    {
+            //taskList.Clear();
+            //for (int i = 0; i < 5; i++)
+            //{
+            //    taskList.Add(new Task(() => TestCase.TestBuy("Kotatsu")));
+            //}
+            //for (int i = 0; i < 5; i++)
+            //    {
 
-                        taskList[i].Start();
-                        //taskList[i].Join();
-                    }
-                for (int i = 0; i < 5; i++)
-                {
-                    taskList[i].Wait();
-                }
+            //        taskList[i].Start();
+            //        //taskList[i].Join();
+            //    }
+            //for (int i = 0; i < 5; i++)
+            //{
+            //    taskList[i].Wait();
+            //}
         }
     }
 }

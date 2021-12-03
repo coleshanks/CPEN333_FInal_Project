@@ -14,7 +14,7 @@ namespace AmazoomWeb
 		public int yDim = 0;
 		public int ID = 0;
 		Random rand = new Random();
-		public Dictionary<int,int[,]> RobotDictionary = new Dictionary<int, int[,]>();
+		public Dictionary<int,List<int>> RobotDictionary = new Dictionary<int, List<int>>();
 		public ConcurrentStack<Robot> robotInWarehouse = new ConcurrentStack<Robot>();
 
 		public Warehouse(int xsize, int ysize, int numOfRobots, int warehouseID, ref TruckQueue truckQueue)//Constructor
