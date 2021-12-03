@@ -32,7 +32,8 @@ namespace AmazoomTrial
             else
             {
                 // Code to create warehouse, might need to do it in a background thread
-                //Warehouse.createNewWarehouse(textBoxxDim.Text, textBoxyDim.Text);
+                int idVal = Warehouse.createNewWarehouse(textBoxxDim.Text, textBoxyDim.Text);
+                Program.warehouseList.addWarehouse(Convert.ToInt32(textBoxxDim.Text), Convert.ToInt32(textBoxyDim.Text), idVal, ref Program.listOfTrucks);
 
                 MessageBox.Show("Warehouse Created!");
                 this.Close();

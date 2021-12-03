@@ -30,13 +30,14 @@ namespace AmazoomWeb
             }
 
 		}
-		public static void createNewWarehouse(string Xvalue, string Yvalue)
+		public static int createNewWarehouse(string Xvalue, string Yvalue)
 		{
 			int IDholder = DatabaseInterface.WarehouseLoad();
 			IDholder++;
 			string IDValue = IDholder.ToString();
 
             DatabaseInterface.addWarehouse(Xvalue, Yvalue, IDValue);
+			return IDholder;
 
         }
 

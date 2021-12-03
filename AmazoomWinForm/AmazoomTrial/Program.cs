@@ -39,7 +39,12 @@ namespace AmazoomTrial
         {
             Console.WriteLine("going to buy");
             Functions.BuyProduct(stringName);
-            Console.WriteLine("bought product");
+            Console.WriteLine("bought {0}", stringName);
+        }
+        public static void StockItems()
+        {
+            Console.WriteLine("going to stock");
+            Functions.StockProduct();
         }
     }
     
