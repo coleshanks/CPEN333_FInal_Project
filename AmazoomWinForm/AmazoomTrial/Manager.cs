@@ -35,7 +35,8 @@ namespace AmazoomTrial
 
         private void buttonViewInventory_Click(object sender, EventArgs e)
         {
-
+            Inventory form4 = new Inventory();
+            form4.ShowDialog();
         }
 
         private void buttonViewItemCount_Click(object sender, EventArgs e)

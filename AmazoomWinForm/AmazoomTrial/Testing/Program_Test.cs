@@ -10,25 +10,25 @@ namespace AmazoomTrial
 {
     static class Program_Test
     {
-        static void Main()
-        {
-            RobotTest TestCase = new RobotTest();
-            List <Thread> taskList = new List<Thread>();
+        //static void Main()
+        //{
+        //    RobotTest TestCase = new RobotTest();
+        //    List <Thread> taskList = new List<Thread>();
 
-            for (int i = 0; i <5; i++)
-            {
-                taskList.Add(new Thread(() => TestCase.TestBuy("Kotatsu")));
-            }
-            for (int i = 0; i<2; i++)
-            {
+        //    for (int i = 0; i <5; i++)
+        //    {
+        //        taskList.Add(new Thread(() => TestCase.TestBuy("Kotatsu")));
+        //    }
+        //    for (int i = 0; i<2; i++)
+        //    {
 
-                taskList[i].Start();
-            }
+        //        taskList[i].Start();
+        //    }
 
-            int obj = DatabaseInterface.InventoryNumber("Kotatsu");
-            //TestCase.TestRestock();
-            //int obj = DatabaseInterface.InventoryNumber("Halo");
-            Console.WriteLine("{0}", obj);
-        }
+        //    int obj = DatabaseInterface.InventoryNumber("Kotatsu");
+        //    //TestCase.TestRestock();
+        //    //int obj = DatabaseInterface.InventoryNumber("Halo");
+        //    Console.WriteLine("{0}", obj);
+        //}
     }
 }

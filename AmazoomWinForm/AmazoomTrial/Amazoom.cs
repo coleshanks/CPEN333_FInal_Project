@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using AmazoomTrial.Models;
 using AmazoomWeb;
+using System.Threading;
 
 namespace AmazoomTrial
 {
@@ -20,12 +21,14 @@ namespace AmazoomTrial
         }
 
         List<string> inStockItems = new List<string>();
+        string username;
 
         private void Amazoom_Load(object sender, EventArgs e)
         {
-            labelUsername.Text = "Hello " + Login.username + "!";
+            username = Login.username;
+            labelUsername.Text = "Hello " + username + "!";
 
-            List<UpdateStockList> obj = DatabaseInterface.UpdateStockList();
+            List<UpdateStockList> obj = DatabaseInterface.AllItemsList();
 
             for (int i = 0; i < obj.Count; i++)
             {
@@ -43,7 +46,16 @@ namespace AmazoomTrial
         {
             foreach (object itemChecked in checkedListBoxItems.CheckedItems)
             {
-                listBoxSelectedItems.Items.Add(itemChecked);
+                int numberOfStock = DatabaseInterface.InventoryNumber(itemChecked.ToString());
+                if (numberOfStock > 0)
+                {
+                    listBoxSelectedItems.Items.Add(itemChecked);
+                    DatabaseInterface.InventoryChange(itemChecked.ToString(), --numberOfStock);
+                }
+                else
+                {
+                    MessageBox.Show(itemChecked.ToString() + " is out of stock");
+                }
             }
             foreach (int i in checkedListBoxItems.CheckedIndices)
             {
@@ -53,6 +65,8 @@ namespace AmazoomTrial
 
         private void buttonRemovefromCart_Click(object sender, EventArgs e)
         {
+            int numberOfStock = DatabaseInterface.InventoryNumber(listBoxSelectedItems.SelectedItem.ToString());
+            DatabaseInterface.InventoryChange(listBoxSelectedItems.SelectedItem.ToString(), ++numberOfStock);
             listBoxSelectedItems.Items.Remove(listBoxSelectedItems.SelectedItem);
         }
 
@@ -78,7 +92,10 @@ namespace AmazoomTrial
             {
                 foreach(var item in listBoxSelectedItems.Items)
                 {
-                    //Program.BuyProduct(item.ToString());
+                    //Task buy = Task.Run(() =>
+                    //{
+                    //    Program.BuyProduct(item.ToString());
+                    //});
                 }
                 listBoxSelectedItems.Items.Clear();
                 MessageBox.Show("Order placed!");
@@ -88,23 +105,41 @@ namespace AmazoomTrial
         private void textBoxSearch_KeyUp(object sender, KeyEventArgs e)
         {
             checkedListBoxItems.Items.Clear();
-            if (textBoxSearch.Text == "")
+            foreach (string item in inStockItems)
             {
-                foreach (string item in inStockItems)
+                if (item.IndexOf(textBoxSearch.Text, StringComparison.OrdinalIgnoreCase) >= 0)
                 {
                     checkedListBoxItems.Items.Add(item);
                 }
             }
-            else
+        }
+
+        private void Amazoom_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if (listBoxSelectedItems.Items.Count > 0)
             {
-                foreach (string item in inStockItems)
+                var result = MessageBox.Show("Items in Cart will be discarded. Continue?", "",
+                                             MessageBoxButtons.YesNo,
+                                             MessageBoxIcon.Question);
+
+                if (result == DialogResult.No)
                 {
-                    if (item.IndexOf(textBoxSearch.Text, StringComparison.OrdinalIgnoreCase) >= 0)
+                    e.Cancel = true;
+                }
+                else
+                {
+                    foreach(var item in listBoxSelectedItems.Items)
                     {
-                        checkedListBoxItems.Items.Add(item);
+                        int numberOfStock = DatabaseInterface.InventoryNumber(item.ToString());
+                        DatabaseInterface.InventoryChange(item.ToString(), ++numberOfStock);
                     }
                 }
             }
+        }
+
+        private void pictureBoxBanner_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
