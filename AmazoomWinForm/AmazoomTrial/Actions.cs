@@ -10,7 +10,7 @@ namespace AmazoomWeb
         Mutex mutex = new Mutex();
         public static List<Warehouse> warehouseList;
         public static TruckQueue ListOfTrucks;
-        public Actions(List<Warehouse> warehouses,TruckQueue truckList)
+        public Actions(ref List<Warehouse> warehouses, ref TruckQueue truckList)
         {
             warehouseList = warehouses;
             ListOfTrucks = truckList;

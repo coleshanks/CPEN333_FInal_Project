@@ -12,7 +12,7 @@ namespace AmazoomWeb
         {
             testWarehouse.Add(new Warehouse(10,10,10,0,ref listOfTrucks));
             testWarehouse.Add(new Warehouse(10,10,10,1,ref listOfTrucks));
-            Functions = new Actions(testWarehouse, listOfTrucks);
+            Functions = new Actions(ref testWarehouse, ref listOfTrucks);
         }
         public void TestBuy(string Item){
             Functions.BuyProduct(Item);

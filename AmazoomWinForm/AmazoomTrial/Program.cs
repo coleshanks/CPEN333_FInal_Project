@@ -15,7 +15,7 @@ namespace AmazoomTrial
     {
         public static TruckQueue listOfTrucks = new TruckQueue(10);
         public static WarehouseList warehouseList = new WarehouseList(listOfTrucks);
-        public static Actions Functions = new Actions(warehouseList.warehouses, listOfTrucks);
+        public static Actions Functions = new Actions(ref warehouseList.warehouses, ref listOfTrucks);
         /// <summary>
         /// The main entry point for the application.
         /// </summary>
@@ -24,10 +24,10 @@ namespace AmazoomTrial
         {
             List<UpdateStockList> obj = DatabaseInterface.UpdateStockList();
 
-            for (int i = 0; i < obj.Count; i++)
-            {
-                Console.WriteLine("{0}", obj[i].ItemName);
-            }
+            //for (int i = 0; i < obj.Count; i++)
+            //{
+            //    Console.WriteLine("{0}", obj[i].ItemName);
+            //}
 
             //Initialization
 
@@ -37,7 +37,9 @@ namespace AmazoomTrial
         }
         public static void BuyProduct(string stringName)
         {
+            Console.WriteLine("going to buy");
             Functions.BuyProduct(stringName);
+            Console.WriteLine("bought product");
         }
     }
     
