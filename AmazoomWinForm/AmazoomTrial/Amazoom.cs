@@ -15,15 +15,9 @@ namespace AmazoomTrial
 {
     public partial class Amazoom : Form
     {
-        public static TruckQueue listOfTrucksAmazoom;
-        public static WarehouseList warehouseListAmazoom;
-        public static Actions FunctionsAmazoom;
-        public Amazoom( ref TruckQueue listOfTrucks,  ref WarehouseList warehouseList, ref Actions Functions)
+        public Amazoom()
         {
-            listOfTrucksAmazoom = listOfTrucks;
-            warehouseListAmazoom = warehouseList;
-            FunctionsAmazoom = Functions;
-            InitializeComponent();
+            InitializeComponent(); 
         }
 
         List<string> inStockItems = new List<string>();
