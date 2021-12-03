@@ -1,4 +1,5 @@
-﻿using System.Data.SqlClient;
+﻿using System;
+using System.Data.SqlClient;
 using System.Data;
 using AmazoomTrial.Models;
 using System.Collections.Generic;
@@ -8,8 +9,10 @@ namespace AmazoomWeb
 {
     public class DatabaseInterface
     {
-        public static string connectionString = "Data Source = localhost;Initial Catalog=AmazoomDB; Integrated Security=true";
+        public static string connectionString = "Data Source = localhost;Initial Catalog=AmazoomDB; Integrated Security=false; User ID = sa; Password=Password.1";
         //public static string connectionString = "Data Source = localhost;Initial Catalog = AmazoomDB; Integrated Security = false; User Id = sa; Password=Password.1";
+
+      
 
         public DatabaseInterface()
         {
@@ -368,7 +371,17 @@ namespace AmazoomWeb
                     myCon.Close();
                 }
             }
-            int ItemRestocked = table.Rows[0].Field<int>(0);
+            int ItemRestocked;
+            try
+            {
+                ItemRestocked = table.Rows[0].Field<int>(0);
+            }
+            catch
+            {
+                Console.WriteLine("There are no items that need to be restocked");
+                ItemRestocked = 0;
+            }
+            
             return ItemRestocked;
         }
         public static string NameFromID(int ItemID)
@@ -537,10 +550,56 @@ namespace AmazoomWeb
             return ItemList;
         }
 
+        public static List<UpdateStockList> AllItemsList()
+        {
+            string query = @"
+            select ItemName from dbo.ItemInventory";
 
+            DataTable table = new DataTable();
+            string sqlDataSource = connectionString;
+            SqlDataReader myReader;
+            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+            {
+                myCon.Open();
+                using (SqlCommand myCommand = new SqlCommand(query, myCon))
+                {
+                    myReader = myCommand.ExecuteReader();
+                    table.Load(myReader); ;
 
+                    myReader.Close();
+                    myCon.Close();
+                }
+            }
 
+            string json = JsonConvert.SerializeObject(table);
+            List<UpdateStockList> ItemList = JsonConvert.DeserializeObject<List<UpdateStockList>>(json);
 
+            return ItemList;
+        }
 
+        public static DataTable wholeDatabase()
+        {
+            string query = @"
+                select *                    
+                from dbo.ItemInventory";
+
+            DataTable table = new DataTable();
+            string sqlDataSource = connectionString;
+            SqlDataReader myReader;
+            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+            {
+                myCon.Open();
+                using (SqlCommand myCommand = new SqlCommand(query, myCon))
+                {
+                    myReader = myCommand.ExecuteReader();
+                    table.Load(myReader); ;
+
+                    myReader.Close();
+                    myCon.Close();
+                }
+            }
+
+            return table;
+        }
     }
 }

@@ -62,7 +62,28 @@
       <DependentUpon>Amazoom.cs</DependentUpon>
     </Compile>
     <Compile Include="Battery.cs" />
+    <Compile Include="Components\AmazoomButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="DatabaseInterface.cs" />
+    <Compile Include="SignUp.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SignUp.Designer.cs">
+      <DependentUpon>SignUp.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Inventory.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Inventory.Designer.cs">
+      <DependentUpon>Inventory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ViewItemCount.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ViewItemCount.Designer.cs">
+      <DependentUpon>ViewItemCount.cs</DependentUpon>
+    </Compile>
     <Compile Include="Item.cs" />
     <Compile Include="Models\ItemInventory.cs" />
     <Compile Include="Robot.cs" />
@@ -93,6 +114,9 @@
     <EmbeddedResource Include="Amazoom.resx">
       <DependentUpon>Amazoom.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Inventory.resx">
+      <DependentUpon>Inventory.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Login.resx">
       <DependentUpon>Login.cs</DependentUpon>
     </EmbeddedResource>
@@ -107,10 +131,18 @@
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="SignUp.resx">
+      <DependentUpon>SignUp.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ViewItemCount.resx">
+      <DependentUpon>ViewItemCount.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="WarehouseCreation.resx">
       <DependentUpon>WarehouseCreation.cs</DependentUpon>
     </EmbeddedResource>
+    <None Include="Files\Usernames.csv" />
     <None Include="packages.config" />
     <None Include="Properties\app.manifest" />
     <None Include="Properties\Settings.settings">
@@ -125,10 +157,16 @@
     <Compile Include="Testing\RobotTest.cs" />
     <Compile Include="Testing\WarehouseTest.cs" />
     <Compile Include="Actions.cs" />
+    <Compile Include="Coordinates.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Pictures\searchIcon.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
