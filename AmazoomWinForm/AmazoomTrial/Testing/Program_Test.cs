@@ -44,14 +44,15 @@ namespace AmazoomTrial
             for (int i = 0; i < 10; i++)
             {
 
-                taskList[i].Start();
-            }
+        //        taskList[i].Start();
+        //    }
 
-            int obj = DatabaseInterface.InventoryNumber("Kotatsu");
-            Console.WriteLine("{0}", obj);
-            for (int i = 0; i < 10; i++)
-            {
-                taskList[i].Wait();
+                int obj = DatabaseInterface.InventoryNumber("Kotatsu");
+                Console.WriteLine("{0}", obj);
+                for (int i = 0; i < 10; i++)
+                {
+                    taskList[i].Wait();
+                }
             }
         }
     }

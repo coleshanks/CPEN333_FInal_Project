@@ -6,6 +6,8 @@ using System.Windows.Forms;
 using AmazoomWeb;
 using AmazoomTrial.Models;
 using System.Threading;
+using System.IO;
+using AmazoomTrial.Properties;
 
 namespace AmazoomTrial
 {
@@ -28,8 +30,8 @@ namespace AmazoomTrial
                 Console.WriteLine("{0}", obj[i].ItemName);
             }
 
-
-            //        //Initialization
+            DatabaseInterface.InventoryChange("Dimetrodon skull", 2);
+            //Initialization
 
             //        Console.Write("Insert number of robots = ");
             //        //int robotNum = Convert.ToInt32(Console.ReadLine());
@@ -53,5 +55,26 @@ namespace AmazoomTrial
             Application.Run(new Login());
         }
 
+        public static void BuyProduct(string ItemName)
+        {
+            //int InventoryNumber = DatabaseInterface.InventoryNumber(ItemName);
+            int warehouseNumber = DatabaseInterface.FindWarehouseID(ItemName);
+            //if (InventoryNumber > 0)
+            //{
+            Robot holderRobot;
+            if (warehouseList[warehouseNumber].robotInWarehouse.TryPop(out holderRobot) == true)
+            {
+                Task thread = new Task(() => holderRobot.grabItem(ItemName, RobotDictionaryXcoord, RobotDictionaryYcoord));
+            }
+            else
+            {
+                ShowError();
+            }
+        }
+
+        public static void ShowError()
+        {
+            MessageBox.Show("Item out of stock");
+        }
     }
 }
