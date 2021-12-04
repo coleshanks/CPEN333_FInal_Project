@@ -1,10 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using AmazoomTrial.Models;
@@ -35,6 +30,10 @@ namespace AmazoomTrial
                 checkedListBoxItems.Items.Add(obj[i].ItemName);
                 inStockItems.Add(obj[i].ItemName);
             }
+
+            // Tried to redirect console.writelines into a textboc but multi threading got in the way
+            //Console.SetOut(new AmazoomTrial.Components.AmazoomConsoleTextbox(txtConsole));
+            //Console.WriteLine("Now redirecting output to the text box");
         }
 
         private void labelLogOut_Click(object sender, EventArgs e)
@@ -151,6 +150,11 @@ namespace AmazoomTrial
         {
             ViewItemCount form1 = new ViewItemCount();
             form1.ShowDialog();
+        }
+
+        private void pictureBoxSearchIcon_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
