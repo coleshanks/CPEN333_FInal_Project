@@ -15,7 +15,7 @@ namespace AmazoomTrial
         //static void Main()
         //{
         //    stockTest();
-        //    buyTest();
+        //    //    buyTest();
 
         //}
         public static void stockTest()
