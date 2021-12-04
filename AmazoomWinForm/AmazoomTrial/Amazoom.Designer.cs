@@ -52,6 +52,7 @@ namespace AmazoomTrial
             this.buttonAddtoCart = new AmazoomTrial.Components.AmazoomButton();
             this.amazoomPanelCheckedListBox = new AmazoomTrial.Components.AmazoomPanel();
             this.checkedListBoxItems = new AmazoomTrial.Components.AmazoomCheckedListBox();
+            this.amazoomButtonAvailability = new AmazoomTrial.Components.AmazoomButton();
             labelAmazoom = new System.Windows.Forms.Label();
             labelCart = new System.Windows.Forms.Label();
             labeldotca = new System.Windows.Forms.Label();
@@ -252,7 +253,7 @@ namespace AmazoomTrial
             this.buttonBuyItems.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.buttonBuyItems.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F);
             this.buttonBuyItems.ForeColor = System.Drawing.Color.Black;
-            this.buttonBuyItems.Location = new System.Drawing.Point(337, 189);
+            this.buttonBuyItems.Location = new System.Drawing.Point(337, 187);
             this.buttonBuyItems.Name = "buttonBuyItems";
             this.buttonBuyItems.Size = new System.Drawing.Size(197, 53);
             this.buttonBuyItems.TabIndex = 12;
@@ -268,7 +269,7 @@ namespace AmazoomTrial
             this.buttonRemovefromCart.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.buttonRemovefromCart.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F);
             this.buttonRemovefromCart.ForeColor = System.Drawing.Color.Black;
-            this.buttonRemovefromCart.Location = new System.Drawing.Point(337, 263);
+            this.buttonRemovefromCart.Location = new System.Drawing.Point(337, 346);
             this.buttonRemovefromCart.Name = "buttonRemovefromCart";
             this.buttonRemovefromCart.Size = new System.Drawing.Size(197, 53);
             this.buttonRemovefromCart.TabIndex = 11;
@@ -339,6 +340,21 @@ namespace AmazoomTrial
             labelPrice.TabIndex = 24;
             labelPrice.Text = "Price";
             // 
+            // amazoomButtonAvailability
+            // 
+            this.amazoomButtonAvailability.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(153)))), ((int)(((byte)(0)))));
+            this.amazoomButtonAvailability.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.amazoomButtonAvailability.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.amazoomButtonAvailability.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F);
+            this.amazoomButtonAvailability.ForeColor = System.Drawing.Color.Black;
+            this.amazoomButtonAvailability.Location = new System.Drawing.Point(337, 265);
+            this.amazoomButtonAvailability.Name = "amazoomButtonAvailability";
+            this.amazoomButtonAvailability.Size = new System.Drawing.Size(197, 59);
+            this.amazoomButtonAvailability.TabIndex = 19;
+            this.amazoomButtonAvailability.Text = "Check Item Availability";
+            this.amazoomButtonAvailability.UseVisualStyleBackColor = false;
+            this.amazoomButtonAvailability.Click += new System.EventHandler(this.amazoomButtonAvailability_Click);
+            // 
             // Amazoom
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -346,6 +362,7 @@ namespace AmazoomTrial
             this.AutoScroll = true;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(240)))));
             this.ClientSize = new System.Drawing.Size(933, 564);
+            this.Controls.Add(this.amazoomButtonAvailability);
             this.Controls.Add(this.amazoomPanelListBox);
             this.Controls.Add(labeldotca);
             this.Controls.Add(this.pictureBoxSearchIcon);
@@ -391,6 +408,7 @@ namespace AmazoomTrial
         private Components.AmazoomPanel amazoomPanelListBox;
         private System.Windows.Forms.ListBox listBoxPrice;
         private System.Windows.Forms.Label labelAmount;
+        private Components.AmazoomButton amazoomButtonAvailability;
     }
 }
 
