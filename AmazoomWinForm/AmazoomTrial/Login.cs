@@ -21,10 +21,6 @@ namespace AmazoomTrial
         }
 
         public static string username;
-        static Amazoom[] amazooms = new Amazoom[100];
-        static Manager[] managers = new Manager[100];
-        static int i = 0;
-        static int j = 0;
         static string newPath;
         public static Dictionary<string, string> usernameCSV = new Dictionary<string, string>();
 
@@ -32,9 +28,12 @@ namespace AmazoomTrial
         {
             if (textBoxUsername.Text == "Manager" && textBoxPassword.Text == "qwerty")
             {
-                managers[j] = new Manager();
-                managers[j].Show();
-                j++;
+                Task manager = Task.Run(() =>
+                {
+                    Manager form1 = new Manager();
+                    form1.ShowDialog();
+                });
+
             }
             else if (usernameCSV.ContainsKey(textBoxUsername.Text))
             {
@@ -42,9 +41,11 @@ namespace AmazoomTrial
                 {
                     username = textBoxUsername.Text;
 
-                    amazooms[i] = new Amazoom();
-                    amazooms[i].Show();
-                    i++;
+                    Task user = Task.Run(() =>
+                    {
+                        Amazoom form1 = new Amazoom();
+                        form1.ShowDialog();
+                    });
                 }
                 else
                 {
