@@ -47,5 +47,10 @@ namespace AmazoomTrial
             ViewItemCount form3 = new ViewItemCount();
             form3.ShowDialog();
         }
+
+        private void buttonSendTruck_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
