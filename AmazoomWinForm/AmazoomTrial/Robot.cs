@@ -355,7 +355,7 @@ namespace AmazoomWeb
 			{
 				returnAfterLoading(RobotDictionary);
 			}
-			
+			Console.WriteLine("Going to stocking truck");
 				while (currentColumn < maxColumn)
 				{
 
@@ -429,12 +429,60 @@ namespace AmazoomWeb
 						Thread.Sleep(100);
 					}
 				}
+			Console.WriteLine("Arrived at stocking truck");
 			
 		}
 
-        public void goBackAfterStocking(Dictionary<int, List<int>> RobotDictionary)
+		public void returnAfterTaking(Dictionary<int, List <int>> RobotDictionary)
         {
-			Console.WriteLine("About to load into truck");
+			Console.WriteLine("Return to dock station");
+			while (currentColumn > 0)
+			{
+
+				//int[,] holderArray4 = new int[currentRow, currentColumn - 1];
+				List<int> holderArray4 = new List<int>();
+				holderArray4.Add(currentRow);
+				holderArray4.Add(currentColumn - 1);
+				int count = 0;
+				foreach (KeyValuePair<int, List<int>> k in RobotDictionary)
+				{
+
+					bool seeIfTrue = holderArray4.SequenceEqual(k.Value);
+					List<int> zeroArray = new List<int>();
+					zeroArray.Add(0);
+					zeroArray.Add(0);
+					bool seeIfZero = holderArray4.SequenceEqual(zeroArray);
+					if (seeIfTrue && seeIfZero == false)
+					{
+						count++;
+					}
+				}
+				if (count == 0)
+				{
+					mutex.WaitOne();
+					Thread.Sleep(10);
+					List<int> holderListInt = new List<int>();
+					holderListInt.Add(currentRow);
+					holderListInt.Add(--currentColumn);
+					RobotDictionary[robotID] = holderListInt;
+					Console.WriteLine("row = {0}, column = {1}, id = {2}", currentRow, currentColumn, robotID);
+					mutex.ReleaseMutex();
+
+				}
+				else
+				{
+					Console.WriteLine("sleeping at return");
+					Thread.Sleep(100);
+				}
+			}
+
+			returnAfterLoading(RobotDictionary);
+
+		}
+
+		public void goBackAfterStocking(Dictionary<int, List<int>> RobotDictionary)
+		{
+			Console.WriteLine("About to return after restocking Item");
 			while (currentRow < maxRow)
 			{
 
@@ -513,54 +561,7 @@ namespace AmazoomWeb
 			}
 		}
 
-		public void returnAfterTaking(Dictionary<int, List <int>> RobotDictionary)
-        {
-
-			while (currentColumn > 0)
-			{
-
-				//int[,] holderArray4 = new int[currentRow, currentColumn - 1];
-				List<int> holderArray4 = new List<int>();
-				holderArray4.Add(currentRow);
-				holderArray4.Add(currentColumn - 1);
-				int count = 0;
-				foreach (KeyValuePair<int, List<int>> k in RobotDictionary)
-				{
-
-					bool seeIfTrue = holderArray4.SequenceEqual(k.Value);
-					List<int> zeroArray = new List<int>();
-					zeroArray.Add(0);
-					zeroArray.Add(0);
-					bool seeIfZero = holderArray4.SequenceEqual(zeroArray);
-					if (seeIfTrue && seeIfZero == false)
-					{
-						count++;
-					}
-				}
-				if (count == 0)
-				{
-					mutex.WaitOne();
-					Thread.Sleep(10);
-					List<int> holderListInt = new List<int>();
-					holderListInt.Add(currentRow);
-					holderListInt.Add(--currentColumn);
-					RobotDictionary[robotID] = holderListInt;
-					Console.WriteLine("row = {0}, column = {1}, id = {2}", currentRow, currentColumn, robotID);
-					mutex.ReleaseMutex();
-
-				}
-				else
-				{
-					Console.WriteLine("sleeping at return");
-					Thread.Sleep(100);
-				}
-			}
-
-			returnAfterLoading(RobotDictionary);
-
-		}
-
-        /*
+		/*
 		 * Method that grabs item from stocking truck and loads onto robot
 		 * @param strockingtruck is the truck that robot grabs from
 		 * @param targetColumn is column item is located at
@@ -568,7 +569,7 @@ namespace AmazoomWeb
 		 * @param dictionary that holds x coordinates of all the robots
 		 * @param dictioanry that holds y cooridnates of all the robots
 		 */
-        public void stockItem(Truck StockingTruck, int targetColumn, int targetRow, Dictionary<int, List<int>> RobotDictionary)
+		public void stockItem(Truck StockingTruck, int targetColumn, int targetRow, Dictionary<int, List<int>> RobotDictionary)
         {
 
 			goToStockingTruck(RobotDictionary);

@@ -12,12 +12,12 @@ namespace AmazoomTrial
     {
         public static RobotTest TestCase = new RobotTest();
         public static List<Task> taskList = new List<Task>();
-        //static void Main()
-        //{
-        //    stockTest();
-        //    buyTest();
+        static void Main()
+        {
+            stockTest();
+            //    buyTest();
 
-        //}
+        }
         public static void stockTest()
         {
             for (int i = 0; i < 1; i++)
