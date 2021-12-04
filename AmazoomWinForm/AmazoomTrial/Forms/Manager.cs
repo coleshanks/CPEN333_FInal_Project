@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using AmazoomWeb;
 
 namespace AmazoomTrial
 {
@@ -50,6 +51,11 @@ namespace AmazoomTrial
 
         private void buttonSendTruck_Click(object sender, EventArgs e)
         {
+            Truck holderTruck;
+            if(Program.stockingTrucks.TruckList.TryDequeue(out holderTruck))
+            {
+                holderTruck.SendForDelivery(holderTruck, Program.stockingTrucks.TruckList);
+            }
 
         }
     }
