@@ -21,21 +21,21 @@ namespace AmazoomTrial
         /// The main entry point for the application.
         /// </summary>
         [STAThread]
-        //static void Main()
-        //{
-        //    List<UpdateStockList> obj = DatabaseInterface.UpdateStockList();
+        static void Main()
+        {
+            List<UpdateStockList> obj = DatabaseInterface.UpdateStockList();
 
-        //    //for (int i = 0; i < obj.Count; i++)
-        //    //{
-        //    //    Console.WriteLine("{0}", obj[i].ItemName);
-        //    //}
+            //for (int i = 0; i < obj.Count; i++)
+            //{
+            //    Console.WriteLine("{0}", obj[i].ItemName);
+            //}
 
-        //    //Initialization
+            //Initialization
 
-        //    Application.EnableVisualStyles();
-        //    Application.SetCompatibleTextRenderingDefault(false);
-        //    Application.Run(new Login());
-        //}
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
+            Application.Run(new Login());
+        }
         public static void BuyProduct(string stringName)
         {
             Console.WriteLine("going to buy");
