@@ -713,7 +713,7 @@ namespace AmazoomWeb
                 select
                     Price
                 from dbo.ItemInventory
-                where ItemName  = '" + Item + @"'"; ;
+                where ItemName  = '" + Item + @"'";
             DataTable table = new DataTable();
             string sqlDataSource = connectionString;
             SqlDataReader myReader;
@@ -732,6 +732,26 @@ namespace AmazoomWeb
             
             double Price = table.Rows[0].Field<double>(0);
             return Price;
+        }
+
+        public static int CustomGet(string query)
+        {
+            DataTable table = new DataTable();
+            string sqlDataSource = connectionString;
+            SqlDataReader myReader;
+            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+            {
+                myCon.Open();
+                using (SqlCommand myCommand = new SqlCommand(query, myCon))
+                {
+                    myReader = myCommand.ExecuteReader();
+                    table.Load(myReader); ;
+
+                    myReader.Close();
+                    myCon.Close();
+                }
+            }
+            return (table.Rows[0].Field<int>(0));
         }
     }
 }
