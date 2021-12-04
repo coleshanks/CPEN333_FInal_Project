@@ -15,6 +15,7 @@ namespace AmazoomTrial.Models
         public int ItemVolume { get; set; }
         public int ItemLocation_x { get; set; }
         public int ItemLocation_y { get; set; }
+        public double Price { get; set; }
         public int ItemID { get; set; }
     }
     

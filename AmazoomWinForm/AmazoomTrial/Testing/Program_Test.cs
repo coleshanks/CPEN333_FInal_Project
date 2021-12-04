@@ -14,8 +14,9 @@ namespace AmazoomTrial
         public static List<Task> taskList = new List<Task>();
         //static void Main()
         //{
-        //    stockTest();
+        //    //stockTest();
         //    //    buyTest();
+        //    //addItem();
 
         //}
         public static void stockTest()
@@ -54,6 +55,12 @@ namespace AmazoomTrial
                     taskList[i].Wait();
                 }
             }
+        }
+
+        public static void addItem()
+        {
+            string item = "Left eyebrow";
+            Warehouse.addProduct(2, item);
         }
     }
 }

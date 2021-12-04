@@ -23,7 +23,7 @@ namespace AmazoomTrial
         [STAThread]
         static void Main()
         {
-            List<UpdateStockList> obj = DatabaseInterface.UpdateStockList();
+            //List<UpdateStockList> obj = DatabaseInterface.AllItemsList();
 
             //for (int i = 0; i < obj.Count; i++)
             //{
@@ -31,12 +31,11 @@ namespace AmazoomTrial
             //}
 
             //Initialization
-
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             Application.Run(new Login());
         }
-        public static void BuyProduct(string stringName)
+    public static void BuyProduct(string stringName)
         {
             Console.WriteLine("going to buy");
             Functions.BuyProduct(stringName);

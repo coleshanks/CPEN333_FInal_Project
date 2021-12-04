@@ -44,12 +44,16 @@ namespace AmazoomTrial
 
         private void buttonAddtoCart_Click(object sender, EventArgs e)
         {
+            double tempPrice = 0;
             foreach (object itemChecked in checkedListBoxItems.CheckedItems)
             {
                 int numberOfStock = DatabaseInterface.InventoryNumber(itemChecked.ToString());
                 if (numberOfStock > 0)
                 {
                     listBoxSelectedItems.Items.Add(itemChecked);
+                    double price = DatabaseInterface.ItemPrice(itemChecked.ToString());
+                    listBoxPrice.Items.Add(price);
+                    tempPrice += price;
                     DatabaseInterface.InventoryChange(itemChecked.ToString(), --numberOfStock);
                 }
                 else
@@ -61,13 +65,18 @@ namespace AmazoomTrial
             {
                 checkedListBoxItems.SetItemCheckState(i, CheckState.Unchecked);
             }
+            labelAmount.Text = (Convert.ToDouble(labelAmount.Text) + tempPrice).ToString();
         }
 
         private void buttonRemovefromCart_Click(object sender, EventArgs e)
         {
             int numberOfStock = DatabaseInterface.InventoryNumber(listBoxSelectedItems.SelectedItem.ToString());
+            double price = DatabaseInterface.ItemPrice(listBoxSelectedItems.SelectedItem.ToString());
             DatabaseInterface.InventoryChange(listBoxSelectedItems.SelectedItem.ToString(), ++numberOfStock);
-            listBoxSelectedItems.Items.Remove(listBoxSelectedItems.SelectedItem);
+            int index = listBoxSelectedItems.SelectedIndex;
+            listBoxPrice.Items.RemoveAt(index);
+            listBoxSelectedItems.Items.RemoveAt(index);
+            labelAmount.Text = (Convert.ToDouble(labelAmount.Text) - price).ToString();
         }
 
         private void listBoxSelectedItems_SelectedIndexChanged(object sender, EventArgs e)
@@ -98,6 +107,7 @@ namespace AmazoomTrial
                     });
                 }
                 listBoxSelectedItems.Items.Clear();
+                listBoxPrice.Items.Clear();
                 MessageBox.Show("Order placed!");
             }
         }
@@ -135,6 +145,12 @@ namespace AmazoomTrial
                     }
                 }
             }
+        }
+
+        private void amazoomButtonAvailability_Click(object sender, EventArgs e)
+        {
+            ViewItemCount form1 = new ViewItemCount();
+            form1.ShowDialog();
         }
     }
 }
