@@ -611,7 +611,6 @@ namespace AmazoomWeb
             int ItemLocation_Y;
 
             bool LocationOccupied = true;
-            int holder;
             DataTable table = new DataTable();
             string sqlDataSource = connectionString;
             SqlDataReader myReader;
@@ -704,6 +703,32 @@ namespace AmazoomWeb
                 Console.WriteLine("Warehouse {0} full, please create another warehouse before adding new item", WarehouseID);
             }
 
+        }        
+        public static double ItemPrice(string Item)
+        {
+            string query = @"
+                select
+                    Price
+                from dbo.ItemInventory
+                where ItemName  = '" + Item + @"'"; ;
+            DataTable table = new DataTable();
+            string sqlDataSource = connectionString;
+            SqlDataReader myReader;
+            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+            {
+                myCon.Open();
+                using (SqlCommand myCommand = new SqlCommand(query, myCon))
+                {
+                    myReader = myCommand.ExecuteReader();
+                    table.Load(myReader); ;
+
+                    myReader.Close();
+                    myCon.Close();
+                }
+            }
+            
+            double Price = table.Rows[0].Field<double>(0);
+            return Price;
         }
     }
 }

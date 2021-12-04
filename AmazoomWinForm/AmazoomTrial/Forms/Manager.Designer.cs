@@ -36,6 +36,7 @@ namespace AmazoomTrial
             this.labelLogOut = new System.Windows.Forms.Label();
             this.buttonViewItemCount = new System.Windows.Forms.Button();
             this.buttonViewInventory = new System.Windows.Forms.Button();
+            this.buttonSendTruck = new System.Windows.Forms.Button();
             pictureBoxBanner = new System.Windows.Forms.PictureBox();
             label1 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(pictureBoxBanner)).BeginInit();
@@ -130,11 +131,25 @@ namespace AmazoomTrial
             this.buttonViewInventory.UseVisualStyleBackColor = true;
             this.buttonViewInventory.Click += new System.EventHandler(this.buttonViewInventory_Click);
             // 
+            // buttonSendTruck
+            // 
+            this.buttonSendTruck.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.buttonSendTruck.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.buttonSendTruck.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.buttonSendTruck.Location = new System.Drawing.Point(194, 352);
+            this.buttonSendTruck.Name = "buttonSendTruck";
+            this.buttonSendTruck.Size = new System.Drawing.Size(240, 53);
+            this.buttonSendTruck.TabIndex = 7;
+            this.buttonSendTruck.Text = "Send Delivery Truck";
+            this.buttonSendTruck.UseVisualStyleBackColor = true;
+            this.buttonSendTruck.Click += new System.EventHandler(this.buttonSendTruck_Click);
+            // 
             // Manager
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(640, 380);
+            this.ClientSize = new System.Drawing.Size(640, 431);
+            this.Controls.Add(this.buttonSendTruck);
             this.Controls.Add(this.buttonViewInventory);
             this.Controls.Add(this.buttonViewItemCount);
             this.Controls.Add(this.labelLogOut);
@@ -157,5 +172,6 @@ namespace AmazoomTrial
         private System.Windows.Forms.Label labelLogOut;
         private System.Windows.Forms.Button buttonViewItemCount;
         private System.Windows.Forms.Button buttonViewInventory;
+        private System.Windows.Forms.Button buttonSendTruck;
     }
 }

@@ -23,7 +23,7 @@ namespace AmazoomTrial
         [STAThread]
         static void Main()
         {
-            List<UpdateStockList> obj = DatabaseInterface.UpdateStockList();
+            //List<UpdateStockList> obj = DatabaseInterface.AllItemsList();
 
             //for (int i = 0; i < obj.Count; i++)
             //{
