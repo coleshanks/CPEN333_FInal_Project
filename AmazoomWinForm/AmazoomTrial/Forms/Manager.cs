@@ -7,10 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-<<<<<<< HEAD
-=======
 using AmazoomTrial.Models;
->>>>>>> fee290898fa91c12f427fd153d1508136769757c
 using AmazoomWeb;
 
 namespace AmazoomTrial
