@@ -29,67 +29,77 @@ namespace AmazoomTrial
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.Label label1;
-            System.Windows.Forms.Label label2;
-            System.Windows.Forms.Label label3;
+            System.Windows.Forms.Label labelAmazoom;
+            System.Windows.Forms.Label labelCart;
+            System.Windows.Forms.Label labeldotca;
             System.Windows.Forms.PictureBox pictureBoxBanner;
+            System.Windows.Forms.Label labelDollar;
+            System.Windows.Forms.Label labelTotal;
+            System.Windows.Forms.Label labelItem;
+            System.Windows.Forms.Label labelPrice;
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Amazoom));
             this.labelLogOut = new System.Windows.Forms.Label();
-            this.buttonAddtoCart = new AmazoomTrial.Components.AmazoomButton();
-            this.checkedListBoxItems = new AmazoomTrial.Components.AmazoomCheckedListBox();
-            this.listBoxSelectedItems = new System.Windows.Forms.ListBox();
             this.labelUsername = new System.Windows.Forms.Label();
-            this.buttonRemovefromCart = new AmazoomTrial.Components.AmazoomButton();
-            this.buttonBuyItems = new AmazoomTrial.Components.AmazoomButton();
             this.textBoxSearch = new System.Windows.Forms.TextBox();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.pictureBoxSearchIcon = new System.Windows.Forms.PictureBox();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
-            this.amazoomPanel1 = new AmazoomTrial.Components.AmazoomPanel();
-            this.amazoomPanel2 = new AmazoomTrial.Components.AmazoomPanel();
-            label1 = new System.Windows.Forms.Label();
-            label2 = new System.Windows.Forms.Label();
-            label3 = new System.Windows.Forms.Label();
+            this.amazoomPanelListBox = new AmazoomTrial.Components.AmazoomPanel();
+            this.listBoxPrice = new System.Windows.Forms.ListBox();
+            this.labelAmount = new System.Windows.Forms.Label();
+            this.listBoxSelectedItems = new System.Windows.Forms.ListBox();
+            this.buttonBuyItems = new AmazoomTrial.Components.AmazoomButton();
+            this.buttonRemovefromCart = new AmazoomTrial.Components.AmazoomButton();
+            this.buttonAddtoCart = new AmazoomTrial.Components.AmazoomButton();
+            this.amazoomPanelCheckedListBox = new AmazoomTrial.Components.AmazoomPanel();
+            this.checkedListBoxItems = new AmazoomTrial.Components.AmazoomCheckedListBox();
+            labelAmazoom = new System.Windows.Forms.Label();
+            labelCart = new System.Windows.Forms.Label();
+            labeldotca = new System.Windows.Forms.Label();
             pictureBoxBanner = new System.Windows.Forms.PictureBox();
+            labelDollar = new System.Windows.Forms.Label();
+            labelTotal = new System.Windows.Forms.Label();
+            labelItem = new System.Windows.Forms.Label();
+            labelPrice = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(pictureBoxBanner)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxSearchIcon)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
-            this.amazoomPanel1.SuspendLayout();
-            this.amazoomPanel2.SuspendLayout();
+            this.amazoomPanelListBox.SuspendLayout();
+            this.amazoomPanelCheckedListBox.SuspendLayout();
             this.SuspendLayout();
             // 
-            // label1
+            // labelAmazoom
             // 
-            label1.AutoSize = true;
-            label1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(19)))), ((int)(((byte)(26)))), ((int)(((byte)(34)))));
-            label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            label1.ForeColor = System.Drawing.Color.White;
-            label1.Location = new System.Drawing.Point(15, 14);
-            label1.Name = "label1";
-            label1.Size = new System.Drawing.Size(146, 32);
-            label1.TabIndex = 6;
-            label1.Text = "amazoom";
+            labelAmazoom.AutoSize = true;
+            labelAmazoom.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(19)))), ((int)(((byte)(26)))), ((int)(((byte)(34)))));
+            labelAmazoom.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            labelAmazoom.ForeColor = System.Drawing.Color.White;
+            labelAmazoom.Location = new System.Drawing.Point(13, 11);
+            labelAmazoom.Name = "labelAmazoom";
+            labelAmazoom.Size = new System.Drawing.Size(125, 29);
+            labelAmazoom.TabIndex = 6;
+            labelAmazoom.Text = "amazoom";
             // 
-            // label2
+            // labelCart
             // 
-            label2.AutoSize = true;
-            label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F);
-            label2.Location = new System.Drawing.Point(634, 92);
-            label2.Name = "label2";
-            label2.Size = new System.Drawing.Size(112, 32);
-            label2.TabIndex = 13;
-            label2.Text = "My Cart";
+            labelCart.AutoSize = true;
+            labelCart.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F);
+            labelCart.Location = new System.Drawing.Point(564, 74);
+            labelCart.Name = "labelCart";
+            labelCart.Size = new System.Drawing.Size(94, 29);
+            labelCart.TabIndex = 13;
+            labelCart.Text = "My Cart";
             // 
-            // label3
+            // labeldotca
             // 
-            label3.AutoSize = true;
-            label3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(19)))), ((int)(((byte)(26)))), ((int)(((byte)(34)))));
-            label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            label3.ForeColor = System.Drawing.Color.White;
-            label3.Location = new System.Drawing.Point(154, 17);
-            label3.Name = "label3";
-            label3.Size = new System.Drawing.Size(44, 29);
-            label3.TabIndex = 15;
-            label3.Text = ".ca";
+            labeldotca.AutoSize = true;
+            labeldotca.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(19)))), ((int)(((byte)(26)))), ((int)(((byte)(34)))));
+            labeldotca.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            labeldotca.ForeColor = System.Drawing.Color.White;
+            labeldotca.Location = new System.Drawing.Point(137, 14);
+            labeldotca.Name = "labeldotca";
+            labeldotca.Size = new System.Drawing.Size(38, 25);
+            labeldotca.TabIndex = 15;
+            labeldotca.Text = ".ca";
             // 
             // pictureBoxBanner
             // 
@@ -99,7 +109,7 @@ namespace AmazoomTrial
             pictureBoxBanner.Location = new System.Drawing.Point(0, 0);
             pictureBoxBanner.Margin = new System.Windows.Forms.Padding(0);
             pictureBoxBanner.Name = "pictureBoxBanner";
-            pictureBoxBanner.Size = new System.Drawing.Size(979, 61);
+            pictureBoxBanner.Size = new System.Drawing.Size(934, 49);
             pictureBoxBanner.TabIndex = 4;
             pictureBoxBanner.TabStop = false;
             // 
@@ -111,12 +121,160 @@ namespace AmazoomTrial
             this.labelLogOut.Cursor = System.Windows.Forms.Cursors.Hand;
             this.labelLogOut.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelLogOut.ForeColor = System.Drawing.Color.White;
-            this.labelLogOut.Location = new System.Drawing.Point(887, 21);
+            this.labelLogOut.Location = new System.Drawing.Point(852, 17);
             this.labelLogOut.Name = "labelLogOut";
-            this.labelLogOut.Size = new System.Drawing.Size(77, 25);
+            this.labelLogOut.Size = new System.Drawing.Size(65, 20);
             this.labelLogOut.TabIndex = 5;
             this.labelLogOut.Text = "Log out";
             this.labelLogOut.Click += new System.EventHandler(this.labelLogOut_Click);
+            // 
+            // labelUsername
+            // 
+            this.labelUsername.AutoSize = true;
+            this.labelUsername.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelUsername.Location = new System.Drawing.Point(12, 67);
+            this.labelUsername.Name = "labelUsername";
+            this.labelUsername.Size = new System.Drawing.Size(83, 36);
+            this.labelUsername.TabIndex = 10;
+            this.labelUsername.Text = "Hello";
+            // 
+            // textBoxSearch
+            // 
+            this.textBoxSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.textBoxSearch.Location = new System.Drawing.Point(12, 110);
+            this.textBoxSearch.Name = "textBoxSearch";
+            this.textBoxSearch.Size = new System.Drawing.Size(263, 30);
+            this.textBoxSearch.TabIndex = 0;
+            this.textBoxSearch.KeyUp += new System.Windows.Forms.KeyEventHandler(this.textBoxSearch_KeyUp);
+            // 
+            // pictureBoxSearchIcon
+            // 
+            this.pictureBoxSearchIcon.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(153)))), ((int)(((byte)(0)))));
+            this.pictureBoxSearchIcon.Image = global::AmazoomTrial.Properties.Resources.search_interface_symbol__1_;
+            this.pictureBoxSearchIcon.Location = new System.Drawing.Point(282, 114);
+            this.pictureBoxSearchIcon.Name = "pictureBoxSearchIcon";
+            this.pictureBoxSearchIcon.Size = new System.Drawing.Size(21, 23);
+            this.pictureBoxSearchIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBoxSearchIcon.TabIndex = 14;
+            this.pictureBoxSearchIcon.TabStop = false;
+            // 
+            // pictureBox2
+            // 
+            this.pictureBox2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(153)))), ((int)(((byte)(0)))));
+            this.pictureBox2.Location = new System.Drawing.Point(272, 110);
+            this.pictureBox2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.pictureBox2.Name = "pictureBox2";
+            this.pictureBox2.Size = new System.Drawing.Size(38, 30);
+            this.pictureBox2.TabIndex = 16;
+            this.pictureBox2.TabStop = false;
+            // 
+            // amazoomPanelListBox
+            // 
+            this.amazoomPanelListBox.BackColor = System.Drawing.Color.White;
+            this.amazoomPanelListBox.Controls.Add(labelPrice);
+            this.amazoomPanelListBox.Controls.Add(labelItem);
+            this.amazoomPanelListBox.Controls.Add(this.listBoxPrice);
+            this.amazoomPanelListBox.Controls.Add(this.labelAmount);
+            this.amazoomPanelListBox.Controls.Add(labelDollar);
+            this.amazoomPanelListBox.Controls.Add(labelTotal);
+            this.amazoomPanelListBox.Controls.Add(this.listBoxSelectedItems);
+            this.amazoomPanelListBox.ForeColor = System.Drawing.Color.White;
+            this.amazoomPanelListBox.Location = new System.Drawing.Point(559, 110);
+            this.amazoomPanelListBox.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.amazoomPanelListBox.Name = "amazoomPanelListBox";
+            this.amazoomPanelListBox.Size = new System.Drawing.Size(358, 447);
+            this.amazoomPanelListBox.TabIndex = 18;
+            // 
+            // listBoxPrice
+            // 
+            this.listBoxPrice.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.listBoxPrice.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.listBoxPrice.FormattingEnabled = true;
+            this.listBoxPrice.ItemHeight = 25;
+            this.listBoxPrice.Location = new System.Drawing.Point(271, 38);
+            this.listBoxPrice.Name = "listBoxPrice";
+            this.listBoxPrice.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.listBoxPrice.SelectionMode = System.Windows.Forms.SelectionMode.None;
+            this.listBoxPrice.Size = new System.Drawing.Size(79, 350);
+            this.listBoxPrice.TabIndex = 22;
+            this.listBoxPrice.TabStop = false;
+            // 
+            // labelAmount
+            // 
+            this.labelAmount.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.labelAmount.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F);
+            this.labelAmount.ForeColor = System.Drawing.Color.Black;
+            this.labelAmount.Location = new System.Drawing.Point(256, 404);
+            this.labelAmount.Name = "labelAmount";
+            this.labelAmount.Size = new System.Drawing.Size(99, 29);
+            this.labelAmount.TabIndex = 21;
+            this.labelAmount.Text = "0.00";
+            this.labelAmount.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // labelDollar
+            // 
+            labelDollar.AutoSize = true;
+            labelDollar.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F);
+            labelDollar.ForeColor = System.Drawing.Color.Black;
+            labelDollar.Location = new System.Drawing.Point(239, 404);
+            labelDollar.Name = "labelDollar";
+            labelDollar.Size = new System.Drawing.Size(26, 29);
+            labelDollar.TabIndex = 20;
+            labelDollar.Text = "$";
+            // 
+            // labelTotal
+            // 
+            labelTotal.AutoSize = true;
+            labelTotal.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F);
+            labelTotal.ForeColor = System.Drawing.Color.Black;
+            labelTotal.Location = new System.Drawing.Point(24, 404);
+            labelTotal.Name = "labelTotal";
+            labelTotal.Size = new System.Drawing.Size(74, 29);
+            labelTotal.TabIndex = 19;
+            labelTotal.Text = "Total:";
+            // 
+            // listBoxSelectedItems
+            // 
+            this.listBoxSelectedItems.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.listBoxSelectedItems.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.listBoxSelectedItems.FormattingEnabled = true;
+            this.listBoxSelectedItems.ItemHeight = 25;
+            this.listBoxSelectedItems.Location = new System.Drawing.Point(10, 38);
+            this.listBoxSelectedItems.Name = "listBoxSelectedItems";
+            this.listBoxSelectedItems.Size = new System.Drawing.Size(255, 350);
+            this.listBoxSelectedItems.TabIndex = 9;
+            this.listBoxSelectedItems.SelectedIndexChanged += new System.EventHandler(this.listBoxSelectedItems_SelectedIndexChanged);
+            // 
+            // buttonBuyItems
+            // 
+            this.buttonBuyItems.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(153)))), ((int)(((byte)(0)))));
+            this.buttonBuyItems.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.buttonBuyItems.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.buttonBuyItems.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F);
+            this.buttonBuyItems.ForeColor = System.Drawing.Color.Black;
+            this.buttonBuyItems.Location = new System.Drawing.Point(337, 189);
+            this.buttonBuyItems.Name = "buttonBuyItems";
+            this.buttonBuyItems.Size = new System.Drawing.Size(197, 53);
+            this.buttonBuyItems.TabIndex = 12;
+            this.buttonBuyItems.Text = "Buy Items";
+            this.buttonBuyItems.UseVisualStyleBackColor = false;
+            this.buttonBuyItems.Click += new System.EventHandler(this.buttonBuyItems_Click);
+            // 
+            // buttonRemovefromCart
+            // 
+            this.buttonRemovefromCart.BackColor = System.Drawing.SystemColors.ControlDark;
+            this.buttonRemovefromCart.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.buttonRemovefromCart.Enabled = false;
+            this.buttonRemovefromCart.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.buttonRemovefromCart.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F);
+            this.buttonRemovefromCart.ForeColor = System.Drawing.Color.Black;
+            this.buttonRemovefromCart.Location = new System.Drawing.Point(337, 263);
+            this.buttonRemovefromCart.Name = "buttonRemovefromCart";
+            this.buttonRemovefromCart.Size = new System.Drawing.Size(197, 53);
+            this.buttonRemovefromCart.TabIndex = 11;
+            this.buttonRemovefromCart.Text = "Remove from Cart";
+            this.buttonRemovefromCart.UseVisualStyleBackColor = false;
+            this.buttonRemovefromCart.Click += new System.EventHandler(this.buttonRemovefromCart_Click);
             // 
             // buttonAddtoCart
             // 
@@ -125,14 +283,24 @@ namespace AmazoomTrial
             this.buttonAddtoCart.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.buttonAddtoCart.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F);
             this.buttonAddtoCart.ForeColor = System.Drawing.Color.Black;
-            this.buttonAddtoCart.Location = new System.Drawing.Point(379, 138);
-            this.buttonAddtoCart.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.buttonAddtoCart.Location = new System.Drawing.Point(337, 110);
             this.buttonAddtoCart.Name = "buttonAddtoCart";
-            this.buttonAddtoCart.Size = new System.Drawing.Size(222, 66);
+            this.buttonAddtoCart.Size = new System.Drawing.Size(197, 53);
             this.buttonAddtoCart.TabIndex = 7;
             this.buttonAddtoCart.Text = "Add to Cart";
             this.buttonAddtoCart.UseVisualStyleBackColor = false;
             this.buttonAddtoCart.Click += new System.EventHandler(this.buttonAddtoCart_Click);
+            // 
+            // amazoomPanelCheckedListBox
+            // 
+            this.amazoomPanelCheckedListBox.BackColor = System.Drawing.Color.White;
+            this.amazoomPanelCheckedListBox.Controls.Add(this.checkedListBoxItems);
+            this.amazoomPanelCheckedListBox.ForeColor = System.Drawing.Color.White;
+            this.amazoomPanelCheckedListBox.Location = new System.Drawing.Point(12, 144);
+            this.amazoomPanelCheckedListBox.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.amazoomPanelCheckedListBox.Name = "amazoomPanelCheckedListBox";
+            this.amazoomPanelCheckedListBox.Size = new System.Drawing.Size(298, 413);
+            this.amazoomPanelCheckedListBox.TabIndex = 17;
             // 
             // checkedListBoxItems
             // 
@@ -144,151 +312,65 @@ namespace AmazoomTrial
             this.checkedListBoxItems.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.checkedListBoxItems.ForeColor = System.Drawing.Color.Black;
             this.checkedListBoxItems.FormattingEnabled = true;
-            this.checkedListBoxItems.Location = new System.Drawing.Point(7, 24);
-            this.checkedListBoxItems.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.checkedListBoxItems.Location = new System.Drawing.Point(6, 19);
             this.checkedListBoxItems.Name = "checkedListBoxItems";
-            this.checkedListBoxItems.Size = new System.Drawing.Size(318, 416);
+            this.checkedListBoxItems.Size = new System.Drawing.Size(283, 375);
             this.checkedListBoxItems.TabIndex = 8;
             // 
-            // listBoxSelectedItems
+            // labelItem
             // 
-            this.listBoxSelectedItems.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.listBoxSelectedItems.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.listBoxSelectedItems.FormattingEnabled = true;
-            this.listBoxSelectedItems.ItemHeight = 29;
-            this.listBoxSelectedItems.Location = new System.Drawing.Point(11, 16);
-            this.listBoxSelectedItems.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.listBoxSelectedItems.Name = "listBoxSelectedItems";
-            this.listBoxSelectedItems.Size = new System.Drawing.Size(315, 464);
-            this.listBoxSelectedItems.TabIndex = 9;
-            this.listBoxSelectedItems.SelectedIndexChanged += new System.EventHandler(this.listBoxSelectedItems_SelectedIndexChanged);
+            labelItem.AutoSize = true;
+            labelItem.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            labelItem.ForeColor = System.Drawing.Color.Black;
+            labelItem.Location = new System.Drawing.Point(5, 10);
+            labelItem.Name = "labelItem";
+            labelItem.Size = new System.Drawing.Size(64, 25);
+            labelItem.TabIndex = 23;
+            labelItem.Text = "Items";
             // 
-            // labelUsername
+            // labelPrice
             // 
-            this.labelUsername.AutoSize = true;
-            this.labelUsername.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelUsername.Location = new System.Drawing.Point(14, 84);
-            this.labelUsername.Name = "labelUsername";
-            this.labelUsername.Size = new System.Drawing.Size(99, 40);
-            this.labelUsername.TabIndex = 10;
-            this.labelUsername.Text = "Hello";
-            // 
-            // buttonRemovefromCart
-            // 
-            this.buttonRemovefromCart.BackColor = System.Drawing.SystemColors.ControlDark;
-            this.buttonRemovefromCart.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonRemovefromCart.Enabled = false;
-            this.buttonRemovefromCart.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.buttonRemovefromCart.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F);
-            this.buttonRemovefromCart.ForeColor = System.Drawing.Color.Black;
-            this.buttonRemovefromCart.Location = new System.Drawing.Point(379, 329);
-            this.buttonRemovefromCart.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.buttonRemovefromCart.Name = "buttonRemovefromCart";
-            this.buttonRemovefromCart.Size = new System.Drawing.Size(222, 66);
-            this.buttonRemovefromCart.TabIndex = 11;
-            this.buttonRemovefromCart.Text = "Remove from Cart";
-            this.buttonRemovefromCart.UseVisualStyleBackColor = false;
-            this.buttonRemovefromCart.Click += new System.EventHandler(this.buttonRemovefromCart_Click);
-            // 
-            // buttonBuyItems
-            // 
-            this.buttonBuyItems.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(153)))), ((int)(((byte)(0)))));
-            this.buttonBuyItems.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.buttonBuyItems.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.buttonBuyItems.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F);
-            this.buttonBuyItems.ForeColor = System.Drawing.Color.Black;
-            this.buttonBuyItems.Location = new System.Drawing.Point(379, 236);
-            this.buttonBuyItems.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.buttonBuyItems.Name = "buttonBuyItems";
-            this.buttonBuyItems.Size = new System.Drawing.Size(222, 66);
-            this.buttonBuyItems.TabIndex = 12;
-            this.buttonBuyItems.Text = "Buy Items";
-            this.buttonBuyItems.UseVisualStyleBackColor = false;
-            this.buttonBuyItems.Click += new System.EventHandler(this.buttonBuyItems_Click);
-            // 
-            // textBoxSearch
-            // 
-            this.textBoxSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBoxSearch.Location = new System.Drawing.Point(14, 138);
-            this.textBoxSearch.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.textBoxSearch.Name = "textBoxSearch";
-            this.textBoxSearch.Size = new System.Drawing.Size(295, 35);
-            this.textBoxSearch.TabIndex = 0;
-            this.textBoxSearch.KeyUp += new System.Windows.Forms.KeyEventHandler(this.textBoxSearch_KeyUp);
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(153)))), ((int)(((byte)(0)))));
-            this.pictureBox1.Image = global::AmazoomTrial.Properties.Resources.search_interface_symbol__1_;
-            this.pictureBox1.Location = new System.Drawing.Point(319, 145);
-            this.pictureBox1.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(20, 20);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox1.TabIndex = 14;
-            this.pictureBox1.TabStop = false;
-            // 
-            // pictureBox2
-            // 
-            this.pictureBox2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(153)))), ((int)(((byte)(0)))));
-            this.pictureBox2.Location = new System.Drawing.Point(306, 138);
-            this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(43, 35);
-            this.pictureBox2.TabIndex = 16;
-            this.pictureBox2.TabStop = false;
-            // 
-            // amazoomPanel1
-            // 
-            this.amazoomPanel1.BackColor = System.Drawing.Color.White;
-            this.amazoomPanel1.Controls.Add(this.checkedListBoxItems);
-            this.amazoomPanel1.ForeColor = System.Drawing.Color.White;
-            this.amazoomPanel1.Location = new System.Drawing.Point(14, 180);
-            this.amazoomPanel1.Name = "amazoomPanel1";
-            this.amazoomPanel1.Size = new System.Drawing.Size(335, 459);
-            this.amazoomPanel1.TabIndex = 17;
-            // 
-            // amazoomPanel2
-            // 
-            this.amazoomPanel2.BackColor = System.Drawing.Color.White;
-            this.amazoomPanel2.Controls.Add(this.listBoxSelectedItems);
-            this.amazoomPanel2.ForeColor = System.Drawing.Color.White;
-            this.amazoomPanel2.Location = new System.Drawing.Point(629, 138);
-            this.amazoomPanel2.Name = "amazoomPanel2";
-            this.amazoomPanel2.Size = new System.Drawing.Size(335, 501);
-            this.amazoomPanel2.TabIndex = 18;
+            labelPrice.AutoSize = true;
+            labelPrice.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            labelPrice.ForeColor = System.Drawing.Color.Black;
+            labelPrice.Location = new System.Drawing.Point(291, 10);
+            labelPrice.Name = "labelPrice";
+            labelPrice.Size = new System.Drawing.Size(61, 25);
+            labelPrice.TabIndex = 24;
+            labelPrice.Text = "Price";
             // 
             // Amazoom
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(240)))));
-            this.ClientSize = new System.Drawing.Size(978, 666);
-            this.Controls.Add(this.amazoomPanel2);
-            this.Controls.Add(label3);
-            this.Controls.Add(this.pictureBox1);
-            this.Controls.Add(label2);
+            this.ClientSize = new System.Drawing.Size(933, 564);
+            this.Controls.Add(this.amazoomPanelListBox);
+            this.Controls.Add(labeldotca);
+            this.Controls.Add(this.pictureBoxSearchIcon);
+            this.Controls.Add(labelCart);
             this.Controls.Add(this.textBoxSearch);
             this.Controls.Add(this.buttonBuyItems);
             this.Controls.Add(this.buttonRemovefromCart);
             this.Controls.Add(this.labelUsername);
             this.Controls.Add(this.buttonAddtoCart);
-            this.Controls.Add(label1);
+            this.Controls.Add(labelAmazoom);
             this.Controls.Add(this.labelLogOut);
             this.Controls.Add(pictureBoxBanner);
             this.Controls.Add(this.pictureBox2);
-            this.Controls.Add(this.amazoomPanel1);
+            this.Controls.Add(this.amazoomPanelCheckedListBox);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.Name = "Amazoom";
             this.Text = "Amazoom";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Amazoom_FormClosing);
             this.Load += new System.EventHandler(this.Amazoom_Load);
             ((System.ComponentModel.ISupportInitialize)(pictureBoxBanner)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxSearchIcon)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
-            this.amazoomPanel1.ResumeLayout(false);
-            this.amazoomPanel2.ResumeLayout(false);
+            this.amazoomPanelListBox.ResumeLayout(false);
+            this.amazoomPanelListBox.PerformLayout();
+            this.amazoomPanelCheckedListBox.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -299,14 +381,16 @@ namespace AmazoomTrial
         private System.Windows.Forms.ListBox listBoxSelectedItems;
         private System.Windows.Forms.Label labelUsername;
         private System.Windows.Forms.TextBox textBoxSearch;
-        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.PictureBox pictureBoxSearchIcon;
         private Components.AmazoomButton buttonAddtoCart;
         private Components.AmazoomCheckedListBox checkedListBoxItems;
         private Components.AmazoomButton buttonRemovefromCart;
         private Components.AmazoomButton buttonBuyItems;
         private System.Windows.Forms.PictureBox pictureBox2;
-        private Components.AmazoomPanel amazoomPanel1;
-        private Components.AmazoomPanel amazoomPanel2;
+        private Components.AmazoomPanel amazoomPanelCheckedListBox;
+        private Components.AmazoomPanel amazoomPanelListBox;
+        private System.Windows.Forms.ListBox listBoxPrice;
+        private System.Windows.Forms.Label labelAmount;
     }
 }
 

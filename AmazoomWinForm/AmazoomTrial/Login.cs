@@ -15,7 +15,6 @@ namespace AmazoomTrial
     public partial class Login : Form
     {
      
-
         public Login()
         {
             InitializeComponent();
@@ -29,23 +28,8 @@ namespace AmazoomTrial
         static string newPath;
         public static Dictionary<string, string> usernameCSV = new Dictionary<string, string>();
 
-        //private void buttonLogin_MouseClick(object sender, MouseEventArgs e)
-        private void AmazoomButton1_MouseClick(object sender, MouseEventArgs e)
+        private void amazoomButtonSignIn_Click(object sender, EventArgs e)
         {
-            //if (textBoxUsername.Text == "User" && textBoxPassword.Text == "12345")
-            //{
-            //    username = textBoxUsername.Text;
-
-            //    amazooms[i] = new Amazoom();
-            //    amazooms[i].Show();
-            //    i++;
-            //}
-            //else if (textBoxUsername.Text == "Manager" && textBoxPassword.Text == "qwerty")
-            //{
-            //    managers[j] = new Manager();
-            //    managers[j].Show();
-            //    j++;
-            //}
             if (textBoxUsername.Text == "Manager" && textBoxPassword.Text == "qwerty")
             {
                 managers[j] = new Manager();
@@ -111,36 +95,6 @@ namespace AmazoomTrial
                     sw.WriteLine(item.Key + "," + item.Value);
                 }
             }
-        }
-
-        private void labelWelcome_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void textBoxUsername_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label3_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void pictureBoxBanner_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void buttonLogin_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void amazoomButton1_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }

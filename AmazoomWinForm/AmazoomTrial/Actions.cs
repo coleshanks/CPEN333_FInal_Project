@@ -17,7 +17,7 @@ namespace AmazoomWeb
 
         }
         public void BuyProduct (string ItemName){
-          int InventoryNumber = DatabaseInterface.InventoryNumber(ItemName);
+          int InventoryNumber = DatabaseInterface.InventoryNumber(ItemName) + 1;
           int warehouseNumber = DatabaseInterface.FindWarehouseID(ItemName);
           if (InventoryNumber > 0 )
           {
