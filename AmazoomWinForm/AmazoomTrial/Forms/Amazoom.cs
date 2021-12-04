@@ -136,10 +136,5 @@ namespace AmazoomTrial
                 }
             }
         }
-
-        private void pictureBoxBanner_Click(object sender, EventArgs e)
-        {
-
-        }
     }
 }

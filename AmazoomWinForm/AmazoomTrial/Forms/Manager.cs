@@ -25,7 +25,10 @@ namespace AmazoomTrial
 
         private void buttonStockItems_Click(object sender, EventArgs e)
         {
-
+            Task stock = Task.Run(() =>
+            {
+                Program.StockItems();
+            });
         }
 
         private void labelLogOut_Click(object sender, EventArgs e)

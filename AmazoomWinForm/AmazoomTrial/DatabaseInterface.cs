@@ -12,8 +12,6 @@ namespace AmazoomWeb
         //public static string connectionString = "Data Source = localhost;Initial Catalog=AmazoomDB; Integrated Security=false; User ID = sa; Password=Password.1";
         public static string connectionString = "Data Source = localhost;Initial Catalog = AmazoomDB; Integrated Security = true";
 
-      
-
         public DatabaseInterface()
         {
 
@@ -600,6 +598,89 @@ namespace AmazoomWeb
             }
 
             return table;
+        }
+
+        public static void addItemToWarehouse(int WarehouseID, string ItemName, int WarehouseX, int WarehouseY)
+        {
+            Random r = new Random();
+            int ItemCount = 0;
+            int ItemWeight = r.Next(1,3);
+            int ItemVolume = r.Next(1, 3); 
+            int ShelfNum;
+            int ItemLocation_X;
+            int ItemLocation_Y;
+
+            bool LocationOccupied = true;
+            int holder;
+            DataTable table = new DataTable();
+            string sqlDataSource = connectionString;
+            SqlDataReader myReader;
+
+            // CHECK LOCATION IS AVAILABLE
+            do
+            {
+                ShelfNum = r.Next(1, 3);
+                ItemLocation_X = r.Next(1, WarehouseX-2);
+                ItemLocation_Y = r.Next(1, WarehouseY - 2);
+
+                string query0 = @"
+                Select * from dbo.ItemInventory 
+                    where (ItemLocation_x = '"+ ItemLocation_X + "' and ItemLocation_y = '"+ ItemLocation_Y + "' and ShelfNum = '"+ ShelfNum + "' and WarehouseID = '"+ WarehouseID + "')";
+
+                using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+                {
+                    myCon.Open();
+                    using (SqlCommand myCommand = new SqlCommand(query0, myCon))
+                    {
+                        myReader = myCommand.ExecuteReader();
+                        table.Load(myReader); ;
+
+                        myReader.Close();
+                        myCon.Close();
+                    }
+                } 
+
+                try { holder = table.Rows[0].Field<int>(0); }
+
+                catch { LocationOccupied = false; }
+
+            } while (LocationOccupied);
+
+            // UPDATE ITEMINVENTORY TABLE
+            string query1 = @"
+                insert into dbo.ItemInventory values 
+                (" + ItemName + ", " + ItemCount + ", " + ItemWeight + ", " + ItemVolume + ", " + ItemLocation_X + ", " + ItemLocation_Y + ", " + ShelfNum + ", " + WarehouseID + ")";
+
+            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+            {
+                myCon.Open();
+                using (SqlCommand myCommand = new SqlCommand(query1, myCon))
+                {
+                    myReader = myCommand.ExecuteReader();
+                    table.Load(myReader); ;
+
+                    myReader.Close();
+                    myCon.Close();
+                }
+            }
+            Console.WriteLine("{0} now added to Warehouse: {1} in Location: ({1},{2}) on shelf: {3}", ItemName, WarehouseID, ItemLocation_X, ItemLocation_Y, ShelfNum);
+
+            //// UPDATE WAREHOUSE CAPACITY IN WAREHOUSEDATA TABLE
+            //string query2 = @"
+            //update dbo.WarehouseData set WarehouseCapacity = WarehouseCapacity + 1 where WarehouseID = '" + WarehouseID + "'";
+
+            //using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+            //{
+            //    myCon.Open();
+            //    using (SqlCommand myCommand = new SqlCommand(query2, myCon))
+            //    {
+            //        myReader = myCommand.ExecuteReader();
+            //        table.Load(myReader); ;
+
+            //        myReader.Close();
+            //        myCon.Close();
+            //    }
+            //}
         }
     }
 }
