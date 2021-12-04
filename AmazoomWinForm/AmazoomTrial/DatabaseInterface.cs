@@ -601,7 +601,7 @@ namespace AmazoomWeb
             return table;
         }
 
-        public static void addItemToWarehouse(int WarehouseID, string ItemName, int WarehouseX, int WarehouseY)
+        public static bool addItemToWarehouse(int WarehouseID, string ItemName, int WarehouseX, int WarehouseY)
         {
             Random r = new Random();
             int ItemCount = 0;
@@ -610,6 +610,7 @@ namespace AmazoomWeb
             int ShelfNum;
             int ItemLocation_X;
             int ItemLocation_Y;
+            double ItemPrice = double.Parse(Math.Round(r.NextDouble() * 100.00, 2).ToString());
 
             bool LocationOccupied = true;
             DataTable table = new DataTable();
@@ -682,7 +683,7 @@ namespace AmazoomWeb
                 // UPDATE ITEMINVENTORY TABLE
                 string query1 = @"
                 insert into dbo.ItemInventory values 
-                ('" + ItemName + "', " + ItemCount + ", " + ItemWeight + ", " + ItemVolume + ", " + ItemLocation_X + ", " + ItemLocation_Y + ", " + ShelfNum + ", " + WarehouseID + ")";
+                ('" + ItemName + "', " + ItemCount + ", " + ItemWeight + ", " + ItemVolume + ", " + ItemLocation_X + ", " + ItemLocation_Y + ", " + ShelfNum + ", " + WarehouseID + ", " + ItemPrice + ")";
 
                 using (SqlConnection myCon = new SqlConnection(sqlDataSource))
                 {
@@ -697,11 +698,13 @@ namespace AmazoomWeb
                     }
                 }
                 Console.WriteLine("{0} now added to Warehouse: {1} in Location: ({1},{2}) on shelf: {3}", ItemName, WarehouseID, ItemLocation_X, ItemLocation_Y, ShelfNum);
+                return true;
             }
 
             else
             {
                 Console.WriteLine("Warehouse {0} full, please create another warehouse before adding new item", WarehouseID);
+                return false;
             }
 
         }        

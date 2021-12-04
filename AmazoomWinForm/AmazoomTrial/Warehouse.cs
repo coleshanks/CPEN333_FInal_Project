@@ -41,12 +41,14 @@ namespace AmazoomWeb
 
         }
 
-		public static void addProduct(int warehouseID, string itemName)
+		public static bool addProduct(int warehouseID, string itemName)
         {
 			int warehouseX = DatabaseInterface.warehouseXsize(warehouseID);
 			int warehouseY = DatabaseInterface.warehouseYsize(warehouseID);
 
-			DatabaseInterface.addItemToWarehouse(warehouseID, itemName, warehouseX, warehouseY);
+			bool successful = DatabaseInterface.addItemToWarehouse(warehouseID, itemName, warehouseX, warehouseY);
+
+			return successful;
 		}
 
     }
