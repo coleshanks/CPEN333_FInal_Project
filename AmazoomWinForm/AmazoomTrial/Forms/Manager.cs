@@ -93,6 +93,11 @@ namespace AmazoomTrial
 
         private void buttonSendTruck_Click(object sender, EventArgs e)
         {
+            Truck holderTruck;
+            if(Program.stockingTrucks.TruckList.TryDequeue(out holderTruck))
+            {
+                holderTruck.SendForDelivery(holderTruck, Program.stockingTrucks.TruckList);
+            }
 
         }
 
