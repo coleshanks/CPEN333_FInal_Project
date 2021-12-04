@@ -13,9 +13,10 @@ namespace AmazoomTrial
 {
     static class Program
     {
-        public static TruckQueue listOfTrucks = new TruckQueue(10);
-        public static WarehouseList warehouseList = new WarehouseList(listOfTrucks);
-        public static Actions Functions = new Actions(ref warehouseList.warehouses, ref listOfTrucks);
+        public static TruckQueue deliveryTrucks = new TruckQueue(10);
+        public static TruckQueue stockingTrucks = new TruckQueue(10);
+        public static WarehouseList warehouseList = new WarehouseList(deliveryTrucks, stockingTrucks);
+        public static Actions Functions = new Actions(ref warehouseList.warehouses, ref deliveryTrucks, ref stockingTrucks);
         /// <summary>
         /// The main entry point for the application.
         /// </summary>
