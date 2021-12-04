@@ -17,7 +17,7 @@ namespace AmazoomWeb
 		public Dictionary<int,List<int>> RobotDictionary = new Dictionary<int, List<int>>();
 		public ConcurrentStack<Robot> robotInWarehouse = new ConcurrentStack<Robot>();
 
-		public Warehouse(int xsize, int ysize, int numOfRobots, int warehouseID, ref TruckQueue truckQueue)//Constructor
+		public Warehouse(int xsize, int ysize, int numOfRobots, int warehouseID, ref TruckQueue deliveryTrucks, ref TruckQueue stockingTrucks)//Constructor
 		{
 			//Size of warehouse
 			xDim = xsize;
@@ -26,7 +26,7 @@ namespace AmazoomWeb
 
 			for (int i = 0; i < numOfRobots; i++)
             {
-				robotInWarehouse.Push(new Robot(i, xsize, ysize, ref truckQueue));
+				robotInWarehouse.Push(new Robot(i, xsize, ysize, ref deliveryTrucks, ref stockingTrucks));
             }
 
 		}
@@ -36,10 +36,18 @@ namespace AmazoomWeb
 			IDholder++;
 			string IDValue = IDholder.ToString();
 
-            DatabaseInterface.addWarehouse(Xvalue, Yvalue, IDValue);
+            DatabaseInterface.addWarehouse(Xvalue, Yvalue);
 			return IDholder;
 
         }
+
+		public static void addProduct(int warehouseID, string itemName)
+        {
+			int warehouseX = DatabaseInterface.warehouseXsize(warehouseID);
+			int warehouseY = DatabaseInterface.warehouseYsize(warehouseID);
+
+			DatabaseInterface.addItemToWarehouse(warehouseID, itemName, warehouseX, warehouseY);
+		}
 
     }
 }

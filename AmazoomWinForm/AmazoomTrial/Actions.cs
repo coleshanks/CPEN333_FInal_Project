@@ -9,11 +9,14 @@ namespace AmazoomWeb
     {
         Mutex mutex = new Mutex();
         public static List<Warehouse> warehouseList;
-        public static TruckQueue ListOfTrucks;
-        public Actions(ref List<Warehouse> warehouses, ref TruckQueue truckList)
+        public static TruckQueue QueueofDeliveryTrucks;
+        public static TruckQueue QueueofStockingTrucks;
+
+        public Actions(ref List<Warehouse> warehouses, ref TruckQueue deliveryTruck, ref TruckQueue stockingTruck)
         {
             warehouseList = warehouses;
-            ListOfTrucks = truckList;
+            QueueofDeliveryTrucks = deliveryTruck;
+            QueueofStockingTrucks = stockingTruck;
 
         }
         public void BuyProduct (string ItemName){
@@ -57,13 +60,15 @@ namespace AmazoomWeb
 
             while(restockProduct > 0){
                 Truck holderTruck;
-                ListOfTrucks.TruckList.TryPeek(out holderTruck);
+                QueueofStockingTrucks.TruckList.TryPeek(out holderTruck);
+
                 string ItemName = DatabaseInterface.NameFromID(restockProduct);
                 int ItemWeight = DatabaseInterface.WeightFromID(restockProduct);
                 int ItemVolume = DatabaseInterface.VolumeFromID(restockProduct);
                 int ItemX = DatabaseInterface.XFromID(restockProduct);
                 int ItemY = DatabaseInterface.YFromID(restockProduct);
                 int WarehousNum = DatabaseInterface.WarehouseFromID(restockProduct);
+
                 Item StockItem = new Item(ItemName,0,ItemWeight,ItemVolume);
                 List <Task> taskList = new List<Task>();
                 List<Robot> poppedRobots = new List<Robot>();
@@ -88,6 +93,12 @@ namespace AmazoomWeb
                 {
                     taskList[i].Wait();
                 }
+
+                if(QueueofStockingTrucks.TruckList.TryDequeue(out holderTruck))
+                {
+                    QueueofStockingTrucks.TruckList.Enqueue(holderTruck);
+                }
+
                 for (int i = 0; i < poppedRobots.Count; i++)
                 {
                     warehouseList[WarehousNum].robotInWarehouse.Push(poppedRobots[i]);

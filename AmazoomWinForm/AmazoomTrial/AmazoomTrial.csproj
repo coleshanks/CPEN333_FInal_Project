@@ -55,10 +55,10 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Amazoom.cs">
+    <Compile Include="Forms\Amazoom.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Amazoom.Designer.cs">
+    <Compile Include="Forms\Amazoom.Designer.cs">
       <DependentUpon>Amazoom.cs</DependentUpon>
     </Compile>
     <Compile Include="Battery.cs" />
@@ -72,22 +72,22 @@
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="DatabaseInterface.cs" />
-    <Compile Include="SignUp.cs">
+    <Compile Include="Forms\SignUp.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="SignUp.Designer.cs">
+    <Compile Include="Forms\SignUp.Designer.cs">
       <DependentUpon>SignUp.cs</DependentUpon>
     </Compile>
-    <Compile Include="Inventory.cs">
+    <Compile Include="Forms\Inventory.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Inventory.Designer.cs">
+    <Compile Include="Forms\Inventory.Designer.cs">
       <DependentUpon>Inventory.cs</DependentUpon>
     </Compile>
-    <Compile Include="ViewItemCount.cs">
+    <Compile Include="Forms\ViewItemCount.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ViewItemCount.Designer.cs">
+    <Compile Include="Forms\ViewItemCount.Designer.cs">
       <DependentUpon>ViewItemCount.cs</DependentUpon>
     </Compile>
     <Compile Include="Item.cs" />
@@ -97,36 +97,36 @@
     <Compile Include="Truck.cs" />
     <Compile Include="TruckQueue.cs" />
     <Compile Include="Warehouse.cs" />
-    <Compile Include="WarehouseCreation.cs">
+    <Compile Include="Forms\WarehouseCreation.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="WarehouseCreation.Designer.cs">
+    <Compile Include="Forms\WarehouseCreation.Designer.cs">
       <DependentUpon>WarehouseCreation.cs</DependentUpon>
     </Compile>
-    <Compile Include="Manager.cs">
+    <Compile Include="Forms\Manager.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Manager.Designer.cs">
+    <Compile Include="Forms\Manager.Designer.cs">
       <DependentUpon>Manager.cs</DependentUpon>
     </Compile>
-    <Compile Include="Login.cs">
+    <Compile Include="Forms\Login.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Login.Designer.cs">
+    <Compile Include="Forms\Login.Designer.cs">
       <DependentUpon>Login.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="Amazoom.resx">
+    <EmbeddedResource Include="Forms\Amazoom.resx">
       <DependentUpon>Amazoom.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Inventory.resx">
+    <EmbeddedResource Include="Forms\Inventory.resx">
       <DependentUpon>Inventory.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Login.resx">
+    <EmbeddedResource Include="Forms\Login.resx">
       <DependentUpon>Login.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Manager.resx">
+    <EmbeddedResource Include="Forms\Manager.resx">
       <DependentUpon>Manager.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
@@ -139,13 +139,13 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
-    <EmbeddedResource Include="SignUp.resx">
+    <EmbeddedResource Include="Forms\SignUp.resx">
       <DependentUpon>SignUp.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ViewItemCount.resx">
+    <EmbeddedResource Include="Forms\ViewItemCount.resx">
       <DependentUpon>ViewItemCount.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="WarehouseCreation.resx">
+    <EmbeddedResource Include="Forms\WarehouseCreation.resx">
       <DependentUpon>WarehouseCreation.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Files\Usernames.csv" />
@@ -173,10 +173,10 @@
     <WCFMetadata Include="Connected Services\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Pictures\searchIcon.png" />
+    <None Include="Resources\search-interface-symbol %281%291.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\search-interface-symbol %281%291.png" />
+    <Content Include="Resources\Uiconstock-Socialmedia-Amazon.ico" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
