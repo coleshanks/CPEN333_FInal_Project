@@ -210,6 +210,7 @@ namespace AmazoomTrial
             // amazoomButtonCancel
             // 
             this.amazoomButtonCancel.BackColor = System.Drawing.Color.LightGray;
+            this.amazoomButtonCancel.Cursor = System.Windows.Forms.Cursors.Hand;
             this.amazoomButtonCancel.FlatAppearance.BorderSize = 0;
             this.amazoomButtonCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.amazoomButtonCancel.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -226,6 +227,7 @@ namespace AmazoomTrial
             // amazoomButtonCreate
             // 
             this.amazoomButtonCreate.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(254)))), ((int)(((byte)(189)))), ((int)(((byte)(105)))));
+            this.amazoomButtonCreate.Cursor = System.Windows.Forms.Cursors.Hand;
             this.amazoomButtonCreate.FlatAppearance.BorderSize = 0;
             this.amazoomButtonCreate.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.amazoomButtonCreate.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));

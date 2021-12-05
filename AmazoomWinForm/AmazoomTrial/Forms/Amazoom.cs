@@ -32,9 +32,6 @@ namespace AmazoomTrial
                 inStockItems.Add(obj[i].ItemName);
             }
 
-            // Tried to redirect console.writelines into a textboc but multi threading got in the way
-            //Console.SetOut(new AmazoomTrial.Components.AmazoomConsoleTextbox(txtConsole));
-            //Console.WriteLine("Now redirecting output to the text box");
         }
 
         private void labelLogOut_Click(object sender, EventArgs e)

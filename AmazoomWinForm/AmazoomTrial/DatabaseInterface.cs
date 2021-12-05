@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data.SqlClient;
 using System.Data;
 using AmazoomTrial.Models;
@@ -145,7 +145,8 @@ namespace AmazoomWeb
            int ItemWeight = table.Rows[0].Field<int>(0);
             return ItemWeight;
         }
-    public static int ItemVolume(string Item)
+        
+        public static int ItemVolume(string Item)
         {
            string query = @"
                 select
