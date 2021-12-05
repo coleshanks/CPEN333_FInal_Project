@@ -107,12 +107,6 @@
     <Compile Include="Truck.cs" />
     <Compile Include="TruckQueue.cs" />
     <Compile Include="Warehouse.cs" />
-    <Compile Include="Forms\WarehouseCreation.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\WarehouseCreation.Designer.cs">
-      <DependentUpon>WarehouseCreation.cs</DependentUpon>
-    </Compile>
     <Compile Include="Forms\Manager.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -154,9 +148,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\ViewItemCount.resx">
       <DependentUpon>ViewItemCount.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\WarehouseCreation.resx">
-      <DependentUpon>WarehouseCreation.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Files\Usernames.csv" />
     <None Include="packages.config" />

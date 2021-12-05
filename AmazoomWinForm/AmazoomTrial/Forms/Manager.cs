@@ -32,31 +32,22 @@ namespace AmazoomTrial
             NumWarehousesLabel.Text = "Number of Warehouses: " + NumWarehouse.ToString();
             NumTotalItemsLabel.Text = "Number of Total Items: " + NumItem.ToString();
             NumUsersLabel.Text = "Number of Users: " + NumUsers.ToString();
-            TotalRevenueLabel.Text = "Total Revenue: " + totalRev.ToString();
-        }
+            TotalRevenueLabel.Text = "Total Revenue: $ " + totalRev.ToString("n");
 
-        //this is never run
-        private void Manager_Load(object sender, EventArgs e)
-        {
-            List<UpdateStockList> obj = DatabaseInterface.AllItemsList();
-
-            for (int i = 0; i < obj.Count; i++)
+            for (int i = 0; i < NumWarehouse; i++)
             {
-                comboBoxItems.Items.Add(obj[i].ItemName);
+                comboBoxWarehouseList.Items.Add(i);
             }
         }
 
         private void buttonCreateWarehouse_Click(object sender, EventArgs e)
         {
-            //WarehouseCreation form1 = new WarehouseCreation();
-            //form1.ShowDialog();
             if (Convert.ToInt32(textBoxxDim.Text) <= 3 || Convert.ToInt32(textBoxyDim.Text) <= 3)
             {
                 labelInvalidNumber.Show();
             }
             else
             {
-                // Code to create warehouse, might need to do it in a background thread
                 int idVal = Warehouse.createNewWarehouse(textBoxxDim.Text, textBoxyDim.Text);
                 Program.warehouseList.addWarehouse(Convert.ToInt32(textBoxxDim.Text), Convert.ToInt32(textBoxyDim.Text), idVal, ref Program.deliveryTrucks, ref Program.stockingTrucks);
 
@@ -64,9 +55,17 @@ namespace AmazoomTrial
             }
 
             int NumWarehouse = DatabaseInterface.CustomGet(@"SELECT MAX(WarehouseID) from dbo.WarehouseData") + 1;
-            NumWarehousesLabel.Text = "Number of Warehouses = " + NumWarehouse.ToString();
+            NumWarehousesLabel.Text = "Number of Warehouses: " + NumWarehouse.ToString();
             textBoxxDim.Clear();
             textBoxyDim.Clear();
+
+            for (int i = 0; i < NumWarehouse; i++)
+            {
+                if (comboBoxWarehouseList.Items.Contains(i) == false)
+                {
+                    comboBoxWarehouseList.Items.Add(i);
+                }              
+            }
         }
 
         private void buttonStockItems_Click(object sender, EventArgs e)
@@ -83,12 +82,6 @@ namespace AmazoomTrial
         {
             Inventory form4 = new Inventory();
             form4.ShowDialog();
-        }
-
-        private void buttonViewItemCount_Click(object sender, EventArgs e)
-        {
-            ViewItemCount form3 = new ViewItemCount();
-            form3.ShowDialog();
         }
 
         private void buttonSendTruck_Click(object sender, EventArgs e)
@@ -113,6 +106,7 @@ namespace AmazoomTrial
 
         private void comboBoxItems_SelectedIndexChanged(object sender, EventArgs e)
         {
+            buttonCheckStock.Enabled = true;
             labelNumberInStock.Hide();
         }
 
@@ -136,9 +130,9 @@ namespace AmazoomTrial
 
         private void AddItemButton_Click(object sender, EventArgs e)
         {
-            if (WarehouseNumberTextbox.Text != "" && ItemNameText.Text != "")
+            if (ItemNameText.Text != "")
             {
-                bool successful = Warehouse.addProduct(Convert.ToInt32(WarehouseNumberTextbox.Text), ItemNameText.Text);
+                bool successful = Warehouse.addProduct(Convert.ToInt32(comboBoxWarehouseList.SelectedItem), ItemNameText.Text);
 
                 if (successful)
                 {
@@ -153,8 +147,11 @@ namespace AmazoomTrial
                 int NumItem = DatabaseInterface.CustomGet(@"SELECT MAX(ItemID) from dbo.ItemInventory");
                 NumTotalItemsLabel.Text = "Number of Total Items: " + NumItem.ToString();
 
-                WarehouseNumberTextbox.Clear();
                 ItemNameText.Clear();
+            }
+            else
+            {
+                MessageBox.Show("Please enter an item");
             }
         }
 
@@ -168,7 +165,12 @@ namespace AmazoomTrial
             NumWarehousesLabel.Text = "Number of Warehouses: " + NumWarehouse.ToString();
             NumTotalItemsLabel.Text = "Number of Total Items: " + NumItem.ToString();
             NumUsersLabel.Text = "Number of Users: " + NumUsers.ToString();
-            TotalRevenueLabel.Text = "Total Revenue: " + totalRev.ToString();
+            TotalRevenueLabel.Text = "Total Revenue: $ " + totalRev.ToString("n");
+        }
+
+        private void comboBoxWarehouseList_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            AddItemButton.Enabled = true;
         }
     }
 }
