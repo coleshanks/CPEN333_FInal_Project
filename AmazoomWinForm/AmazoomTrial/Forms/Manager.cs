@@ -58,6 +58,7 @@ namespace AmazoomTrial
             NumWarehousesLabel.Text = "Number of Warehouses: " + NumWarehouse.ToString();
             textBoxxDim.Clear();
             textBoxyDim.Clear();
+            buttonCreateWarehouse.Enabled = false;
 
             for (int i = 0; i < NumWarehouse; i++)
             {

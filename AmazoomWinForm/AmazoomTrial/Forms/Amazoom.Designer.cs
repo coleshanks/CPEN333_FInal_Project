@@ -301,7 +301,7 @@ namespace AmazoomTrial
             this.listBoxPrice.Name = "listBoxPrice";
             this.listBoxPrice.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.listBoxPrice.SelectionMode = System.Windows.Forms.SelectionMode.None;
-            this.listBoxPrice.Size = new System.Drawing.Size(93, 375);
+            this.listBoxPrice.Size = new System.Drawing.Size(85, 375);
             this.listBoxPrice.TabIndex = 22;
             this.listBoxPrice.TabStop = false;
             // 

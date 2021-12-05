@@ -43,6 +43,7 @@ namespace AmazoomTrial
 
         private void comboBoxItems_SelectedIndexChanged(object sender, EventArgs e)
         {
+            amazoomButtonCheckStock.Enabled = true;
             labelNumberInStock.Hide();
         }
     }
