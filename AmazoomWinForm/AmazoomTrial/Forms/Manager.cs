@@ -96,7 +96,10 @@ namespace AmazoomTrial
             Truck holderTruck;
             if(Program.stockingTrucks.TruckList.TryDequeue(out holderTruck))
             {
+
                 holderTruck.SendForDelivery(holderTruck, Program.stockingTrucks.TruckList);
+                Console.WriteLine("Sent truck {0} for delivery", holderTruck.IDNum);
+                MessageBox.Show("Truck sent for delivery");
             }
 
         }
