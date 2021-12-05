@@ -23,6 +23,16 @@ namespace AmazoomTrial
             {
                 comboBoxItems.Items.Add(obj[i].ItemName);
             }
+
+            int NumWarehouse = DatabaseInterface.CustomGet(@"SELECT MAX(WarehouseID) from dbo.WarehouseData") + 1;
+            int NumItem = DatabaseInterface.CustomGet(@"SELECT MAX(ItemID) from dbo.ItemInventory");
+            int NumUsers = Login.usernameCSV.Count();
+            double totalRev = Amazoom.TotalRevenue;
+
+            NumWarehousesLabel.Text = "Number of Warehouses: " + NumWarehouse.ToString();
+            NumTotalItemsLabel.Text = "Number of Total Items: " + NumItem.ToString();
+            NumUsersLabel.Text = "Number of Users: " + NumUsers.ToString();
+            TotalRevenueLabel.Text = "Total Revenue: " + totalRev.ToString();
         }
 
         //this is never run
@@ -51,8 +61,12 @@ namespace AmazoomTrial
                 Program.warehouseList.addWarehouse(Convert.ToInt32(textBoxxDim.Text), Convert.ToInt32(textBoxyDim.Text), idVal, ref Program.deliveryTrucks, ref Program.stockingTrucks);
 
                 MessageBox.Show("Warehouse Created!");
-                this.Close();
             }
+
+            int NumWarehouse = DatabaseInterface.CustomGet(@"SELECT MAX(WarehouseID) from dbo.WarehouseData") + 1;
+            NumWarehousesLabel.Text = "Number of Warehouses = " + NumWarehouse.ToString();
+            textBoxxDim.Clear();
+            textBoxyDim.Clear();
         }
 
         private void buttonStockItems_Click(object sender, EventArgs e)
@@ -61,6 +75,8 @@ namespace AmazoomTrial
             {
                 Program.StockItems();
             });
+
+            MessageBox.Show("Items restocked!");
         }
 
         private void buttonViewInventory_Click(object sender, EventArgs e)
@@ -80,13 +96,11 @@ namespace AmazoomTrial
             Truck holderTruck;
             if(Program.stockingTrucks.TruckList.TryDequeue(out holderTruck))
             {
+
                 holderTruck.SendForDelivery(holderTruck, Program.stockingTrucks.TruckList);
+                Console.WriteLine("Sent truck {0} for delivery", holderTruck.IDNum);
+                MessageBox.Show("Truck sent for delivery");
             }
-
-        }
-
-        private void amazoomAddItemButton_Click(object sender, EventArgs e)
-        {
 
         }
 
@@ -105,31 +119,6 @@ namespace AmazoomTrial
         private void label2_Click(object sender, EventArgs e)
         {
             this.Close();
-        }
-
-        private void amazoomButton1_Click(object sender, EventArgs e)
-        {
-                    }
-
-        private void label11_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void buttonCreate_Click(object sender, EventArgs e)
-        {
-            if (Convert.ToInt32(textBoxxDim.Text) <= 3 || Convert.ToInt32(textBoxyDim.Text) <= 3)
-            {
-                labelInvalidNumber.Show();
-            }
-            else
-            {
-                // Code to create warehouse, might need to do it in a background thread
-                int idVal = Warehouse.createNewWarehouse(textBoxxDim.Text, textBoxyDim.Text);
-                Program.warehouseList.addWarehouse(Convert.ToInt32(textBoxxDim.Text), Convert.ToInt32(textBoxyDim.Text), idVal, ref Program.deliveryTrucks, ref Program.stockingTrucks);
-
-                MessageBox.Show("Warehouse Created!");
-            }
         }
 
         private void textBox_KeyUp(object sender, KeyEventArgs e)
@@ -160,7 +149,26 @@ namespace AmazoomTrial
                 {
                     MessageBox.Show("Unable to add new item: all warehouses are full, please add new warehouse first");
                 }
+
+                int NumItem = DatabaseInterface.CustomGet(@"SELECT MAX(ItemID) from dbo.ItemInventory");
+                NumTotalItemsLabel.Text = "Number of Total Items: " + NumItem.ToString();
+
+                WarehouseNumberTextbox.Clear();
+                ItemNameText.Clear();
             }
+        }
+
+        private void label12_Click(object sender, EventArgs e)
+        {
+            int NumWarehouse = DatabaseInterface.CustomGet(@"SELECT MAX(WarehouseID) from dbo.WarehouseData") + 1;
+            int NumItem = DatabaseInterface.CustomGet(@"SELECT MAX(ItemID) from dbo.ItemInventory");
+            int NumUsers = Login.usernameCSV.Count();
+            double totalRev = Amazoom.TotalRevenue;
+
+            NumWarehousesLabel.Text = "Number of Warehouses: " + NumWarehouse.ToString();
+            NumTotalItemsLabel.Text = "Number of Total Items: " + NumItem.ToString();
+            NumUsersLabel.Text = "Number of Users: " + NumUsers.ToString();
+            TotalRevenueLabel.Text = "Total Revenue: " + totalRev.ToString();
         }
     }
 }
