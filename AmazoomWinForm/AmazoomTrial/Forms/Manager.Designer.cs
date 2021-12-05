@@ -350,6 +350,7 @@ namespace AmazoomTrial
             // 
             this.buttonCreateWarehouse.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(254)))), ((int)(((byte)(227)))), ((int)(((byte)(60)))));
             this.buttonCreateWarehouse.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.buttonCreateWarehouse.Enabled = false;
             this.buttonCreateWarehouse.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.buttonCreateWarehouse.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.buttonCreateWarehouse.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(17)))), ((int)(((byte)(17)))));

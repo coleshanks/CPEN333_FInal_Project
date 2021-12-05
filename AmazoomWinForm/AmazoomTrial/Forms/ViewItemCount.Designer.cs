@@ -72,6 +72,7 @@ namespace AmazoomTrial
             // 
             this.amazoomButtonCheckStock.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(254)))), ((int)(((byte)(189)))), ((int)(((byte)(105)))));
             this.amazoomButtonCheckStock.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.amazoomButtonCheckStock.Enabled = false;
             this.amazoomButtonCheckStock.FlatAppearance.BorderSize = 0;
             this.amazoomButtonCheckStock.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.amazoomButtonCheckStock.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
