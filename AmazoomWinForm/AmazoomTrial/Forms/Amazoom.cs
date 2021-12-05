@@ -10,6 +10,7 @@ namespace AmazoomTrial
 {
     public partial class Amazoom : Form
     {
+        public static double TotalRevenue = 0.00;
         public Amazoom()
         {
             InitializeComponent(); 
@@ -51,7 +52,7 @@ namespace AmazoomTrial
                 {
                     listBoxSelectedItems.Items.Add(itemChecked);
                     double price = DatabaseInterface.ItemPrice(itemChecked.ToString());
-                    listBoxPrice.Items.Add(price);
+                    listBoxPrice.Items.Add(price.ToString("n"));
                     tempPrice += price;
                     DatabaseInterface.InventoryChange(itemChecked.ToString(), --numberOfStock);
                 }
@@ -64,7 +65,7 @@ namespace AmazoomTrial
             {
                 checkedListBoxItems.SetItemCheckState(i, CheckState.Unchecked);
             }
-            labelAmount.Text = (Convert.ToDouble(labelAmount.Text) + tempPrice).ToString();
+            labelAmount.Text = (Convert.ToDouble(labelAmount.Text) + tempPrice).ToString("n");
         }
 
         private void buttonRemovefromCart_Click(object sender, EventArgs e)
@@ -75,7 +76,7 @@ namespace AmazoomTrial
             int index = listBoxSelectedItems.SelectedIndex;
             listBoxPrice.Items.RemoveAt(index);
             listBoxSelectedItems.Items.RemoveAt(index);
-            labelAmount.Text = (Convert.ToDouble(labelAmount.Text) - price).ToString();
+            labelAmount.Text = (Convert.ToDouble(labelAmount.Text) - price).ToString("n");
         }
 
         private void listBoxSelectedItems_SelectedIndexChanged(object sender, EventArgs e)
@@ -105,9 +106,14 @@ namespace AmazoomTrial
                         Program.BuyProduct(item.ToString());
                     });
                 }
+
+                TotalRevenue += Convert.ToDouble(labelAmount.Text);
                 listBoxSelectedItems.Items.Clear();
                 listBoxPrice.Items.Clear();
                 MessageBox.Show("Order placed!");
+                labelAmount.Text = "0.00";
+
+                
             }
         }
 
@@ -150,11 +156,6 @@ namespace AmazoomTrial
         {
             ViewItemCount form1 = new ViewItemCount();
             form1.ShowDialog();
-        }
-
-        private void pictureBoxSearchIcon_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }

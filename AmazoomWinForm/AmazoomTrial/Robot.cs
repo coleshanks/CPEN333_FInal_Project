@@ -92,11 +92,12 @@ namespace AmazoomWeb
 			}
 			while (currentRow < targetRow)
             {
-				mutex.WaitOne();
+				
 				List<int> holderArray2 = new List<int>();
 				holderArray2.Add(currentRow + 1);
 				holderArray2.Add(currentColumn);
 				int count = 0;
+				mutex.WaitOne();
 				foreach (KeyValuePair<int, List<int>> k in RobotDictionary)
 				{
 					bool seeIfTrue = holderArray2.SequenceEqual(k.Value);
@@ -138,6 +139,7 @@ namespace AmazoomWeb
 				holderArray3.Add(currentRow + 1);
 				holderArray3.Add(currentColumn);
 				int count = 0;
+				mutex.WaitOne();
 				foreach (KeyValuePair<int, List<int>> k in RobotDictionary)
 				{
 					bool seeIfTrue = holderArray3.SequenceEqual(k.Value);
@@ -146,7 +148,7 @@ namespace AmazoomWeb
 						count++;
 					}
 				}
-
+				mutex.ReleaseMutex();
 				if (count == 0)
 				{
 					mutex.WaitOne();
@@ -174,6 +176,7 @@ namespace AmazoomWeb
 				holderArray4.Add(currentRow);
 				holderArray4.Add(currentColumn-1);
 				int count = 0;
+				mutex.WaitOne();
 				foreach (KeyValuePair<int, List<int>> k in RobotDictionary)
 				{
 
@@ -187,6 +190,7 @@ namespace AmazoomWeb
 						count++;
 					}
 				}
+				mutex.ReleaseMutex();
 				if (count == 0)
 				{
 					mutex.WaitOne();
@@ -238,19 +242,12 @@ namespace AmazoomWeb
 					mutex.ReleaseMutex();
 					break;
 				}
-
-
-				
 			}
 		}
 
 		public void returnAfterLoading(Dictionary<int, List<int>> RobotDictionary)
 		{
-
-			
-
 			Console.WriteLine("loading");
-			mutex.WaitOne();
 			while (0 < currentRow)
 			{
 
@@ -259,6 +256,7 @@ namespace AmazoomWeb
 				holderArray5.Add(currentRow -1 );
 				holderArray5.Add(currentColumn);
 				int count = 0;
+				mutex.WaitOne();
 				foreach (KeyValuePair<int, List<int>> k in RobotDictionary)
 				{
 					bool seeIfTrue = holderArray5.SequenceEqual(k.Value);
@@ -270,7 +268,7 @@ namespace AmazoomWeb
 						count++;
 					}
 				}
-
+				mutex.ReleaseMutex();
 				if (count == 0)
 				{
 					mutex.WaitOne();
@@ -281,15 +279,12 @@ namespace AmazoomWeb
 					RobotDictionary[robotID] = holderListInt;
 					Console.WriteLine("row = {0}, column = {1}, id = {2}", currentRow, currentColumn, robotID);
 					mutex.ReleaseMutex();
-
 				}
 				else
 				{
-					
 					Thread.Sleep(100);
 				}
 			}
-			mutex.ReleaseMutex();
 			robotBattery.BatteryCharge();
 		}
 
@@ -302,7 +297,6 @@ namespace AmazoomWeb
 		 */
 		public void grabItem(string ItemName, Dictionary<int, List<int>> RobotDictionary)
 		{
-
 			int targetcolumn = DatabaseInterface.ItemXLocation(ItemName);
 			int targetrow = DatabaseInterface.ItemYLocation(ItemName);
 			int ItemVolume = DatabaseInterface.ItemVolume(ItemName);
@@ -314,7 +308,6 @@ namespace AmazoomWeb
 				Console.WriteLine("got item");
 				Item ItemTaken = new Item(ItemName,1,ItemWeight,ItemVolume);
 				ItemsPicked.Add(ItemTaken); // Load item into robot item list
-
 			}
 
 			//mutex.ReleaseMutex();
@@ -334,8 +327,6 @@ namespace AmazoomWeb
 		*/
 		public static bool loadItem(Truck DeliveryTruck)
 		{
-
-
 			if (DeliveryTruck.truckWeightCapacity + ItemsPicked[0].weight <= DeliveryTruck.maxWeight &&
 				DeliveryTruck.truckVolumeCapacity + ItemsPicked[0].volume <= DeliveryTruck.maxVolume) //checks if not over truck weight and volume capacity
 			{
@@ -346,7 +337,6 @@ namespace AmazoomWeb
             {
 				return false;
             }
-
 		}
 
 		public void goToStockingTruck(Dictionary<int, List<int>> RobotDictionary)
@@ -356,81 +346,78 @@ namespace AmazoomWeb
 				returnAfterLoading(RobotDictionary);
 			}
 			Console.WriteLine("Going to stocking truck");
-				while (currentColumn < maxColumn)
+			while (currentColumn < maxColumn)
+			{
+
+				List<int> holderArray1 = new List<int>();
+				holderArray1.Add(currentRow);
+				holderArray1.Add(currentColumn + 1);
+				int count = 0;
+
+				mutex.WaitOne();
+				foreach (KeyValuePair<int, List<int>> k in RobotDictionary)
 				{
 
-					List<int> holderArray1 = new List<int>();
-					holderArray1.Add(currentRow);
-					holderArray1.Add(currentColumn + 1);
-					int count = 0;
-
+					bool seeIfTrue = holderArray1.SequenceEqual(k.Value);
+					if (seeIfTrue)
+					{
+						count++;
+					}
+				}
+				mutex.ReleaseMutex();
+				if (count == 0)
+				{
 					mutex.WaitOne();
-					foreach (KeyValuePair<int, List<int>> k in RobotDictionary)
-					{
-
-						bool seeIfTrue = holderArray1.SequenceEqual(k.Value);
-						if (seeIfTrue)
-						{
-							count++;
-						}
-					}
+					Thread.Sleep(10);
+					List<int> holderListInt = new List<int>();
+					holderListInt.Add(currentRow);
+					holderListInt.Add(++currentColumn);
+					RobotDictionary[robotID] = holderListInt;
+					Console.WriteLine("row = {0}, column = {1}, id = {2}", currentRow, currentColumn, robotID);
 					mutex.ReleaseMutex();
-					if (count == 0)
-					{
-						mutex.WaitOne();
-						Thread.Sleep(10);
-						List<int> holderListInt = new List<int>();
-						holderListInt.Add(currentRow);
-						holderListInt.Add(++currentColumn);
-						RobotDictionary[robotID] = holderListInt;
-						Console.WriteLine("row = {0}, column = {1}, id = {2}", currentRow, currentColumn, robotID);
-						mutex.ReleaseMutex();
-					}
-					else
-					{
-						Thread.Sleep(100);
-					}
-
-
 				}
-				while (currentRow < maxRow)
+				else
 				{
+					Thread.Sleep(100);
+				}
+			}
+			while (currentRow < maxRow)
+			{
 
 
-					//int[,] holderArray3 = new int[currentRow + 1, currentColumn];
-					List<int> holderArray2 = new List<int>();
-					holderArray2.Add(currentRow + 1);
-					holderArray2.Add(currentColumn);
-					int count = 0;
-					foreach (KeyValuePair<int, List<int>> k in RobotDictionary)
+				//int[,] holderArray3 = new int[currentRow + 1, currentColumn];
+				List<int> holderArray2 = new List<int>();
+				holderArray2.Add(currentRow + 1);
+				holderArray2.Add(currentColumn);
+				int count = 0;
+				mutex.WaitOne();
+				foreach (KeyValuePair<int, List<int>> k in RobotDictionary)
+				{
+					bool seeIfTrue = holderArray2.SequenceEqual(k.Value);
+					if (seeIfTrue)
 					{
-						bool seeIfTrue = holderArray2.SequenceEqual(k.Value);
-						if (seeIfTrue)
-						{
-							count++;
-						}
-					}
-
-					if (count == 0)
-					{
-						mutex.WaitOne();
-						Thread.Sleep(10);
-						List<int> holderListInt = new List<int>();
-						holderListInt.Add(++currentRow);
-						holderListInt.Add(currentColumn);
-						RobotDictionary[robotID] = holderListInt;
-						Console.WriteLine("row = {0}, column = {1}, id = {2}", currentRow, currentColumn, robotID);
-						mutex.ReleaseMutex();
-
-					}
-					else
-					{
-						Console.WriteLine("sleeping at pickup");
-						Thread.Sleep(100);
+						count++;
 					}
 				}
+				mutex.ReleaseMutex();
+				if (count == 0)
+				{
+					mutex.WaitOne();
+					Thread.Sleep(10);
+					List<int> holderListInt = new List<int>();
+					holderListInt.Add(++currentRow);
+					holderListInt.Add(currentColumn);
+					RobotDictionary[robotID] = holderListInt;
+					Console.WriteLine("row = {0}, column = {1}, id = {2}", currentRow, currentColumn, robotID);
+					mutex.ReleaseMutex();
+				}
+				else
+				{
+					Console.WriteLine("sleeping at pickup");
+					Thread.Sleep(100);
+				}
+			}
 			Console.WriteLine("Arrived at stocking truck");
-			
 		}
 
 		public void returnAfterTaking(Dictionary<int, List <int>> RobotDictionary)
@@ -438,15 +425,14 @@ namespace AmazoomWeb
 			Console.WriteLine("Return to dock station");
 			while (currentColumn > 0)
 			{
-
 				//int[,] holderArray4 = new int[currentRow, currentColumn - 1];
 				List<int> holderArray4 = new List<int>();
 				holderArray4.Add(currentRow);
 				holderArray4.Add(currentColumn - 1);
 				int count = 0;
+				mutex.WaitOne();
 				foreach (KeyValuePair<int, List<int>> k in RobotDictionary)
 				{
-
 					bool seeIfTrue = holderArray4.SequenceEqual(k.Value);
 					List<int> zeroArray = new List<int>();
 					zeroArray.Add(0);
@@ -457,6 +443,7 @@ namespace AmazoomWeb
 						count++;
 					}
 				}
+				mutex.ReleaseMutex();
 				if (count == 0)
 				{
 					mutex.WaitOne();
@@ -467,7 +454,6 @@ namespace AmazoomWeb
 					RobotDictionary[robotID] = holderListInt;
 					Console.WriteLine("row = {0}, column = {1}, id = {2}", currentRow, currentColumn, robotID);
 					mutex.ReleaseMutex();
-
 				}
 				else
 				{
@@ -485,13 +471,12 @@ namespace AmazoomWeb
 			Console.WriteLine("About to return after restocking Item");
 			while (currentRow < maxRow)
 			{
-
-
 				//int[,] holderArray3 = new int[currentRow + 1, currentColumn];
 				List<int> holderArray3 = new List<int>();
 				holderArray3.Add(currentRow + 1);
 				holderArray3.Add(currentColumn);
 				int count = 0;
+				mutex.WaitOne();
 				foreach (KeyValuePair<int, List<int>> k in RobotDictionary)
 				{
 					bool seeIfTrue = holderArray3.SequenceEqual(k.Value);
@@ -500,7 +485,7 @@ namespace AmazoomWeb
 						count++;
 					}
 				}
-
+				mutex.ReleaseMutex();
 				if (count == 0)
 				{
 					mutex.WaitOne();
@@ -511,7 +496,6 @@ namespace AmazoomWeb
 					RobotDictionary[robotID] = holderListInt;
 					Console.WriteLine("row = {0}, column = {1}, id = {2}", currentRow, currentColumn, robotID);
 					mutex.ReleaseMutex();
-
 				}
 				else
 				{
@@ -528,6 +512,7 @@ namespace AmazoomWeb
 				holderArray4.Add(currentRow);
 				holderArray4.Add(currentColumn - 1);
 				int count = 0;
+				mutex.WaitOne();
 				foreach (KeyValuePair<int, List<int>> k in RobotDictionary)
 				{
 
@@ -541,6 +526,7 @@ namespace AmazoomWeb
 						count++;
 					}
 				}
+				mutex.ReleaseMutex();
 				if (count == 0)
 				{
 					mutex.WaitOne();
@@ -551,7 +537,6 @@ namespace AmazoomWeb
 					RobotDictionary[robotID] = holderListInt;
 					Console.WriteLine("row = {0}, column = {1}, id = {2}", currentRow, currentColumn, robotID);
 					mutex.ReleaseMutex();
-
 				}
 				else
 				{

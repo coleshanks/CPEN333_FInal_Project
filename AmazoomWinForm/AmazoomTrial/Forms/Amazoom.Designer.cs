@@ -134,7 +134,7 @@ namespace AmazoomTrial
             label1.Name = "label1";
             label1.Size = new System.Drawing.Size(114, 32);
             label1.TabIndex = 20;
-            label1.Text = "Catelog";
+            label1.Text = "Catalog";
             // 
             // labelPrice
             // 
@@ -228,7 +228,6 @@ namespace AmazoomTrial
             this.pictureBoxSearchIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBoxSearchIcon.TabIndex = 14;
             this.pictureBoxSearchIcon.TabStop = false;
-            this.pictureBoxSearchIcon.Click += new System.EventHandler(this.pictureBoxSearchIcon_Click);
             // 
             // pictureBox2
             // 
