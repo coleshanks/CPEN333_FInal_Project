@@ -658,29 +658,36 @@ namespace AmazoomWeb
                     ItemLocation_Y = r.Next(1, WarehouseY - 2);
 
                     string query0 = @"
-                        Select * from dbo.ItemInventory where (ItemLocation_x = " + ItemLocation_X + " and ItemLocation_y = " + ItemLocation_Y + " and ShelfNum = " + ShelfNum + " and WarehouseID = " + WarehouseID + ")";
+                        Select count(*) from dbo.ItemInventory where (ItemLocation_x = " + ItemLocation_X + " and ItemLocation_y = " + ItemLocation_Y + " and ShelfNum = " + ShelfNum + " and WarehouseID = " + WarehouseID + ")";
 
                     using (SqlConnection myCon = new SqlConnection(sqlDataSource))
                     {
                         myCon.Open();
                         using (SqlCommand myCommand = new SqlCommand(query0, myCon))
                         {
-                            myReader = myCommand.ExecuteReader();
-                            try
-                            {
-                                table.Load(myReader); ;
-                            }
-                            catch
+                            //myReader = myCommand.ExecuteScalar();
+                            int count = (int)myCommand.ExecuteScalar();
+                            myCon.Close();
+                            //try
+                            //{
+                            //    table.Load(myReader); ;
+                            //}
+                            //catch
+                            //{
+                            //    LocationOccupied = false;
+                            //}
+                            //finally
+                            //{
+                            //    myReader.Close();
+                            //    myCon.Close();
+                            //}\
+                            if (count == 0)
                             {
                                 LocationOccupied = false;
                             }
-                            finally
-                            {
-                                myReader.Close();
-                                myCon.Close();
-                            }
                         }
                     }
+
 
                 } while (LocationOccupied);
 
