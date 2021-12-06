@@ -148,11 +148,5 @@ namespace AmazoomTrial
                 }
             }
         }
-
-        private void amazoomButtonAvailability_Click(object sender, EventArgs e)
-        {
-            ViewItemCount form1 = new ViewItemCount();
-            form1.ShowDialog();
-        }
     }
 }

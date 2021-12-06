@@ -11,9 +11,10 @@ namespace AmazoomWeb
         public List<Warehouse> warehouses = new List<Warehouse>();
         public WarehouseList(TruckQueue deliveryTrucks, TruckQueue stockingTrucks)
         {
-
-            for(int i = 0; i <= DatabaseInterface.WarehouseLoad(); i++)
+            int warehouseCount = DatabaseInterface.WarehouseLoad();
+            for (int i = 0; i <= warehouseCount; i++)
             {
+                warehouseCount = DatabaseInterface.WarehouseLoad();
                 warehouses.Add(new Warehouse(DatabaseInterface.warehouseXsize(i), DatabaseInterface.warehouseYsize(i), 10, i, ref deliveryTrucks, ref stockingTrucks));
             }
         }
