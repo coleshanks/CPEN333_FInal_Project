@@ -25,8 +25,8 @@ namespace AmazoomTrial
                 comboBoxItems.Items.Add(obj[i].ItemName);
             }
 
-            int NumWarehouse = DatabaseInterface.CustomGet(@"SELECT MAX(WarehouseID) from dbo.WarehouseData") + 1;
-            int NumItem = DatabaseInterface.CustomGet(@"SELECT MAX(ItemID) from dbo.ItemInventory");
+            int NumWarehouse = DatabaseInterface.CustomGet(@"SELECT COUNT(*) from dbo.WarehouseData");
+            int NumItem = DatabaseInterface.CustomGet(@"SELECT COUNT(*) from dbo.ItemInventory");
             int NumUsers = Login.usernameCSV.Count();
             double totalRev = Amazoom.TotalRevenue;
 
@@ -55,7 +55,7 @@ namespace AmazoomTrial
                 MessageBox.Show("Warehouse Created!");
             }
 
-            int NumWarehouse = DatabaseInterface.CustomGet(@"SELECT MAX(WarehouseID) from dbo.WarehouseData") + 1;
+            int NumWarehouse = DatabaseInterface.CustomGet(@"SELECT COUNT(*) from dbo.WarehouseData");
             NumWarehousesLabel.Text = "Number of Warehouses: " + NumWarehouse.ToString();
             textBoxxDim.Clear();
             textBoxyDim.Clear();
@@ -146,8 +146,7 @@ namespace AmazoomTrial
                 {
                     MessageBox.Show("Unable to add new item: warehouse chosen is full");
                 }
-
-                int NumItem = DatabaseInterface.CustomGet(@"SELECT MAX(ItemID) from dbo.ItemInventory");
+                int NumItem = DatabaseInterface.CustomGet(@"SELECT COUNT(*) from dbo.ItemInventory");
                 NumTotalItemsLabel.Text = "Number of Total Items: " + NumItem.ToString();
 
                 ItemNameText.Clear();
@@ -169,8 +168,8 @@ namespace AmazoomTrial
 
         private void label12_Click(object sender, EventArgs e)
         {
-            int NumWarehouse = DatabaseInterface.CustomGet(@"SELECT MAX(WarehouseID) from dbo.WarehouseData") + 1;
-            int NumItem = DatabaseInterface.CustomGet(@"SELECT MAX(ItemID) from dbo.ItemInventory");
+            int NumWarehouse = DatabaseInterface.CustomGet(@"SELECT COUNT(*) from dbo.WarehouseData");
+            int NumItem = DatabaseInterface.CustomGet(@"SELECT COUNT(*) from dbo.ItemInventory");
             int NumUsers = Login.usernameCSV.Count();
             double totalRev = Amazoom.TotalRevenue;
 

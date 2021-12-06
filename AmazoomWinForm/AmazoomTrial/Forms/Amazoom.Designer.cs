@@ -236,7 +236,7 @@ namespace AmazoomTrial
             this.pictureBox2.Location = new System.Drawing.Point(320, 58);
             this.pictureBox2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(43, 38);
+            this.pictureBox2.Size = new System.Drawing.Size(43, 35);
             this.pictureBox2.TabIndex = 16;
             this.pictureBox2.TabStop = false;
             // 
