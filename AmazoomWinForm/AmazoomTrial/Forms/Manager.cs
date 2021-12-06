@@ -173,7 +173,7 @@ namespace AmazoomTrial
         private void label12_Click(object sender, EventArgs e)
         {
             int NumWarehouse = DatabaseInterface.CustomGet(@"SELECT MAX(WarehouseID) from dbo.WarehouseData") + 1;
-            int NumItem = DatabaseInterface.CustomGet(@"SELECT MAX(ItemID) from dbo.ItemInventory");
+            int NumItem = DatabaseInterface.CustomGet(@"SELECT COUNT(*) from dbo.ItemInventory");
             int NumUsers = Login.usernameCSV.Count();
             double totalRev = Amazoom.TotalRevenue;
 
