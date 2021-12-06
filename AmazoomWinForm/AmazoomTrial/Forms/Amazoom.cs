@@ -90,16 +90,18 @@ namespace AmazoomTrial
 
         private void buttonBuyItems_Click(object sender, EventArgs e)
         {
+
             if (listBoxSelectedItems.Items.Count == 0)
             {
                 MessageBox.Show("No items in Cart");
             }
+
             else
             {
                 // check the item is still available (edge case for manager deleting item while item in cart)
                 //if (DatabaseInterface.CustomGet)
 
-                foreach(var item in listBoxSelectedItems.Items)
+                foreach (var item in listBoxSelectedItems.Items)
                 {
                     Task buy = Task.Run(() =>
                     {
@@ -110,10 +112,9 @@ namespace AmazoomTrial
                 TotalRevenue += Convert.ToDouble(labelAmount.Text);
                 listBoxSelectedItems.Items.Clear();
                 listBoxPrice.Items.Clear();
-                MessageBox.Show("Order placed!");
                 labelAmount.Text = "0.00";
+                MessageBox.Show("Order placed!");
 
-                
             }
         }
 

@@ -611,8 +611,6 @@ namespace AmazoomWeb
             int ItemLocation_X = 0;
             int ItemLocation_Y = 0;
             double ItemPrice = double.Parse(Math.Round(r.NextDouble() * 100.00, 2).ToString());
-
-            bool LocationOccupied = true;
             DataTable table = new DataTable();
             string sqlDataSource = connectionString;
             SqlDataReader myReader;

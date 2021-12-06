@@ -142,7 +142,7 @@ namespace AmazoomTrial
             labelPrice.AutoSize = true;
             labelPrice.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             labelPrice.ForeColor = System.Drawing.Color.Black;
-            labelPrice.Location = new System.Drawing.Point(332, 12);
+            labelPrice.Location = new System.Drawing.Point(337, 15);
             labelPrice.Name = "labelPrice";
             labelPrice.Size = new System.Drawing.Size(74, 29);
             labelPrice.TabIndex = 24;
@@ -153,7 +153,7 @@ namespace AmazoomTrial
             labelItem.AutoSize = true;
             labelItem.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             labelItem.ForeColor = System.Drawing.Color.Black;
-            labelItem.Location = new System.Drawing.Point(28, 12);
+            labelItem.Location = new System.Drawing.Point(32, 15);
             labelItem.Name = "labelItem";
             labelItem.Size = new System.Drawing.Size(76, 29);
             labelItem.TabIndex = 23;
@@ -164,7 +164,7 @@ namespace AmazoomTrial
             labelDollar.AutoSize = true;
             labelDollar.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F);
             labelDollar.ForeColor = System.Drawing.Color.Black;
-            labelDollar.Location = new System.Drawing.Point(269, 518);
+            labelDollar.Location = new System.Drawing.Point(303, 648);
             labelDollar.Name = "labelDollar";
             labelDollar.Size = new System.Drawing.Size(31, 32);
             labelDollar.TabIndex = 20;
@@ -175,7 +175,7 @@ namespace AmazoomTrial
             labelTotal.AutoSize = true;
             labelTotal.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F);
             labelTotal.ForeColor = System.Drawing.Color.Black;
-            labelTotal.Location = new System.Drawing.Point(27, 518);
+            labelTotal.Location = new System.Drawing.Point(30, 648);
             labelTotal.Name = "labelTotal";
             labelTotal.Size = new System.Drawing.Size(87, 32);
             labelTotal.TabIndex = 19;
@@ -189,7 +189,7 @@ namespace AmazoomTrial
             this.labelLogOut.Cursor = System.Windows.Forms.Cursors.Hand;
             this.labelLogOut.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelLogOut.ForeColor = System.Drawing.Color.White;
-            this.labelLogOut.Location = new System.Drawing.Point(1002, 20);
+            this.labelLogOut.Location = new System.Drawing.Point(1016, 23);
             this.labelLogOut.Name = "labelLogOut";
             this.labelLogOut.Size = new System.Drawing.Size(77, 25);
             this.labelLogOut.TabIndex = 5;
@@ -236,7 +236,7 @@ namespace AmazoomTrial
             this.pictureBox2.Location = new System.Drawing.Point(320, 58);
             this.pictureBox2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(43, 35);
+            this.pictureBox2.Size = new System.Drawing.Size(48, 44);
             this.pictureBox2.TabIndex = 16;
             this.pictureBox2.TabStop = false;
             // 
@@ -306,7 +306,7 @@ namespace AmazoomTrial
             this.listBoxPrice.Name = "listBoxPrice";
             this.listBoxPrice.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.listBoxPrice.SelectionMode = System.Windows.Forms.SelectionMode.None;
-            this.listBoxPrice.Size = new System.Drawing.Size(96, 464);
+            this.listBoxPrice.Size = new System.Drawing.Size(96, 435);
             this.listBoxPrice.TabIndex = 22;
             this.listBoxPrice.TabStop = false;
             // 
@@ -332,7 +332,7 @@ namespace AmazoomTrial
             this.listBoxSelectedItems.Location = new System.Drawing.Point(11, 48);
             this.listBoxSelectedItems.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.listBoxSelectedItems.Name = "listBoxSelectedItems";
-            this.listBoxSelectedItems.Size = new System.Drawing.Size(287, 464);
+            this.listBoxSelectedItems.Size = new System.Drawing.Size(287, 435);
             this.listBoxSelectedItems.TabIndex = 9;
             this.listBoxSelectedItems.SelectedIndexChanged += new System.EventHandler(this.listBoxSelectedItems_SelectedIndexChanged);
             // 
@@ -442,10 +442,10 @@ namespace AmazoomTrial
             // progressBar1
             // 
             this.progressBar1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(153)))), ((int)(((byte)(0)))));
-            this.progressBar1.Location = new System.Drawing.Point(264, 360);
+            this.progressBar1.Location = new System.Drawing.Point(240, 388);
             this.progressBar1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.progressBar1.Name = "progressBar1";
-            this.progressBar1.Size = new System.Drawing.Size(577, 28);
+            this.progressBar1.Size = new System.Drawing.Size(649, 35);
             this.progressBar1.TabIndex = 0;
             // 
             // RefreshLabel
@@ -456,7 +456,7 @@ namespace AmazoomTrial
             this.RefreshLabel.Cursor = System.Windows.Forms.Cursors.Hand;
             this.RefreshLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Underline, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.RefreshLabel.ForeColor = System.Drawing.Color.White;
-            this.RefreshLabel.Location = new System.Drawing.Point(908, 20);
+            this.RefreshLabel.Location = new System.Drawing.Point(915, 23);
             this.RefreshLabel.Name = "RefreshLabel";
             this.RefreshLabel.Size = new System.Drawing.Size(79, 25);
             this.RefreshLabel.TabIndex = 30;
@@ -468,7 +468,7 @@ namespace AmazoomTrial
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
-            this.ClientSize = new System.Drawing.Size(1097, 730);
+            this.ClientSize = new System.Drawing.Size(1097, 728);
             this.Controls.Add(this.RefreshLabel);
             this.Controls.Add(this.labelUsername);
             this.Controls.Add(labeldotca);
