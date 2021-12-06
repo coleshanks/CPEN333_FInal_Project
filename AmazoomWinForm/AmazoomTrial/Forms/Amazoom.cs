@@ -96,6 +96,9 @@ namespace AmazoomTrial
             }
             else
             {
+                // check the item is still available (edge case for manager deleting item while item in cart)
+                //if (DatabaseInterface.CustomGet)
+
                 foreach(var item in listBoxSelectedItems.Items)
                 {
                     Task buy = Task.Run(() =>
@@ -146,6 +149,20 @@ namespace AmazoomTrial
                         DatabaseInterface.InventoryChange(item.ToString(), ++numberOfStock);
                     }
                 }
+            }
+        }
+
+        private void RefreshLabel_Click(object sender, EventArgs e)
+        {
+            //Update Combo box items
+            checkedListBoxItems.Items.Clear();
+
+            List<UpdateStockList> obj = DatabaseInterface.AllItemsList();
+
+            for (int i = 0; i < obj.Count; i++)
+            {
+                checkedListBoxItems.Items.Add(obj[i].ItemName);
+                inStockItems.Add(obj[i].ItemName);
             }
         }
     }

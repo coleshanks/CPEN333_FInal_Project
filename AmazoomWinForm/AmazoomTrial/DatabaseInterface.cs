@@ -658,26 +658,18 @@ namespace AmazoomWeb
                     ItemLocation_Y = r.Next(1, WarehouseY - 2);
 
                     string query0 = @"
-                        Select * from dbo.ItemInventory where (ItemLocation_x = " + ItemLocation_X + " and ItemLocation_y = " + ItemLocation_Y + " and ShelfNum = " + ShelfNum + " and WarehouseID = " + WarehouseID + ")";
+                        Select count(*) from dbo.ItemInventory where (ItemLocation_x = " + ItemLocation_X + " and ItemLocation_y = " + ItemLocation_Y + " and ShelfNum = " + ShelfNum + " and WarehouseID = " + WarehouseID + ")";
 
                     using (SqlConnection myCon = new SqlConnection(sqlDataSource))
                     {
                         myCon.Open();
                         using (SqlCommand myCommand = new SqlCommand(query0, myCon))
                         {
-                            myReader = myCommand.ExecuteReader();
-                            try
-                            {
-                                table.Load(myReader); ;
-                            }
-                            catch
-                            {
+                            int count = (int)myCommand.ExecuteScalar();
+                            myCon.Close();
+
+                            if (count == 0){
                                 LocationOccupied = false;
-                            }
-                            finally
-                            {
-                                myReader.Close();
-                                myCon.Close();
                             }
                         }
                     }
@@ -694,10 +686,6 @@ namespace AmazoomWeb
                     myCon.Open();
                     using (SqlCommand myCommand = new SqlCommand(query1, myCon))
                     {
-                        myReader = myCommand.ExecuteReader();
-                        table.Load(myReader); ;
-
-                        myReader.Close();
                         myCon.Close();
                     }
                 }
@@ -707,7 +695,7 @@ namespace AmazoomWeb
 
             else
             {
-                Console.WriteLine("Warehouse {0} full, please create another warehouse before adding new item", WarehouseID);
+                Console.WriteLine("Warehouse {0} full", WarehouseID);
                 return false;
             }
 

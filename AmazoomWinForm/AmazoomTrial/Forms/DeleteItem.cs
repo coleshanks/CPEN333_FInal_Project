@@ -44,7 +44,6 @@ namespace AmazoomTrial.Forms
             {
                 comboBox.Items.Add(obj[i].ItemName);
             }
-
             comboBox.SelectedIndex = -1;
 
             this.Close();
