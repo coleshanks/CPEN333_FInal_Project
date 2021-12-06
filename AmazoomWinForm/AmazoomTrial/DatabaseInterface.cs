@@ -607,36 +607,23 @@ namespace AmazoomWeb
             int ItemCount = 0;
             int ItemWeight = r.Next(1,3);
             int ItemVolume = r.Next(1, 3); 
-            int ShelfNum;
-            int ItemLocation_X;
-            int ItemLocation_Y;
+            int ShelfNum = 0;
+            int ItemLocation_X = 0;
+            int ItemLocation_Y = 0;
             double ItemPrice = double.Parse(Math.Round(r.NextDouble() * 100.00, 2).ToString());
-
-            bool LocationOccupied = true;
             DataTable table = new DataTable();
             string sqlDataSource = connectionString;
             SqlDataReader myReader;
 
             // CHECK FOR AVAILBLE WAREHOUSE 
-            string query2 = @"
-            DECLARE @MaxCapacity int
-            DECLARE @ID int
-            SET @ID = " + WarehouseID.ToString() + @"
-            SET @MaxCapacity = (((Select Xsize from dbo.WarehouseData where WarehouseID = @ID) - 2)* ((Select Xsize from dbo.WarehouseData where WarehouseID = @ID)-2) * 3)
-            IF @MaxCapacity <= (Select WarehouseCapacity from dbo.WarehouseData where WarehouseID = @ID)
-	            UPDATE dbo.WarehouseData set WarehouseFull = 1 where WarehouseID = @ID;
-            ELSE
-	            begin
-	            update dbo.WarehouseData set WarehouseCapacity = WarehouseCapacity + 1 where WarehouseID = @ID
-	            IF @MaxCapacity <= (Select WarehouseCapacity from dbo.WarehouseData where WarehouseID = @ID)
-		            update dbo.WarehouseData set WarehouseFull = 1 where WarehouseID = @ID;
-	            end
-            SELECT WarehouseFull from dbo.WarehouseData where WarehouseID = @ID";
+            string query3 = @"
+            SELECT WarehouseFull from dbo.WarehouseData where WarehouseID = " + WarehouseID.ToString() + @"
+            ";
 
             using (SqlConnection myCon = new SqlConnection(sqlDataSource))
             {
                 myCon.Open();
-                using (SqlCommand myCommand = new SqlCommand(query2, myCon))
+                using (SqlCommand myCommand = new SqlCommand(query3, myCon))
                 {
                     myReader = myCommand.ExecuteReader();
                     table.Load(myReader); 
@@ -646,55 +633,81 @@ namespace AmazoomWeb
                 }
             }
 
-
             //IF THERE IS CAPACITY IN WAREHOUSE
-            if (table.Rows[0].Field<bool>(0) == false || table.Rows[0].Field<bool>(0) == true && lastWarehouseBool == false) 
+            if (table.Rows[0].Field<bool>(0) == false) //  || table.Rows[0].Field<bool>(0) == true && lastWarehouseBool == false) 
             {
                 // SEARCH FOR EMPTY LOCATION (keep randomly generating location and match to see if location is used)
-                do
+                //do
+                //{
+                //    ShelfNum = r.Next(1, 3);
+                //    ItemLocation_X = r.Next(1, WarehouseX - 2);
+                //    ItemLocation_Y = r.Next(1, WarehouseY - 2);
+
+                //    string query0 = @"
+                //        Select count(*) from dbo.ItemInventory where (ItemLocation_x = " + ItemLocation_X + " and ItemLocation_y = " + ItemLocation_Y + " and ShelfNum = " + ShelfNum + " and WarehouseID = " + WarehouseID + ")";
+
+                //    using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+                //    {
+                //        myCon.Open();
+                //        using (SqlCommand myCommand = new SqlCommand(query0, myCon))
+                //        {
+                //            int count = (int)myCommand.ExecuteScalar();
+                //            myCon.Close();
+
+                //            if (count == 0)
+                //            {
+                //                LocationOccupied = false;
+                //            }
+                //        }
+                //    }
+
+                //} while (LocationOccupied);
+
+                for (int i = 1; i <= WarehouseX - 2; i++)
                 {
-                    ShelfNum = r.Next(1, 3);
-                    ItemLocation_X = r.Next(1, WarehouseX - 2);
-                    ItemLocation_Y = r.Next(1, WarehouseY - 2);
-
-                    string query0 = @"
-                        Select count(*) from dbo.ItemInventory where (ItemLocation_x = " + ItemLocation_X + " and ItemLocation_y = " + ItemLocation_Y + " and ShelfNum = " + ShelfNum + " and WarehouseID = " + WarehouseID + ")";
-
-                    using (SqlConnection myCon = new SqlConnection(sqlDataSource))
+                    for (int j = 1; i <= WarehouseY - 2; j++)
                     {
-                        myCon.Open();
-                        using (SqlCommand myCommand = new SqlCommand(query0, myCon))
+                        for (int k = 1; k <= 3; k++)
                         {
-                            //myReader = myCommand.ExecuteScalar();
-                            int count = (int)myCommand.ExecuteScalar();
-                            myCon.Close();
-                            //try
-                            //{
-                            //    table.Load(myReader); ;
-                            //}
-                            //catch
-                            //{
-                            //    LocationOccupied = false;
-                            //}
-                            //finally
-                            //{
-                            //    myReader.Close();
-                            //    myCon.Close();
-                            //}\
-                            if (count == 0)
+                            ItemLocation_X = i;
+                            ItemLocation_Y = j;
+                            ShelfNum = k;
+
+                            string query0 = @"
+                                 Select count(*) from dbo.ItemInventory where (ItemLocation_x = " + ItemLocation_X + " and ItemLocation_y = " + ItemLocation_Y + " and ShelfNum = " + ShelfNum + " and WarehouseID = " + WarehouseID + ")";
+
+                            using (SqlConnection myCon = new SqlConnection(sqlDataSource))
                             {
-                                LocationOccupied = false;
+                                myCon.Open();
+                                using (SqlCommand myCommand = new SqlCommand(query0, myCon))
+                                {
+                                    int count = (int)myCommand.ExecuteScalar();
+                                    myCon.Close();
+
+                                    if (count == 0)
+                                    {
+                                        goto FoundEmpty;
+                                    }
+                                }
                             }
                         }
                     }
+                }
 
-
-                } while (LocationOccupied);
+            FoundEmpty:
+                Console.WriteLine("Found empty location!");
 
                 // UPDATE ITEMINVENTORY TABLE
                 string query1 = @"
-                insert into dbo.ItemInventory values 
-                ('" + ItemName + "', " + ItemCount + ", " + ItemWeight + ", " + ItemVolume + ", " + ItemLocation_X + ", " + ItemLocation_Y + ", " + ShelfNum + ", " + WarehouseID + ", " + ItemPrice + ")";
+                    DECLARE @MaxCapacity int
+                    DECLARE @ID int
+                    SET @ID = " + WarehouseID.ToString() + @"
+                    SET @MaxCapacity = (((Select Xsize from dbo.WarehouseData where WarehouseID = @ID) -2)*((Select Xsize from dbo.WarehouseData where WarehouseID = @ID)-2) *3) 
+                    update dbo.WarehouseData set WarehouseCapacity = WarehouseCapacity + 1 where WarehouseID = @ID
+                    IF @MaxCapacity <= (Select WarehouseCapacity from dbo.WarehouseData where WarehouseID = @ID)
+                    update dbo.WarehouseData set WarehouseFull = 1 where WarehouseID = @ID
+                    insert into dbo.ItemInventory values ('" + ItemName + "', " + ItemCount + ", " + ItemWeight + ", " + ItemVolume + ", " + ItemLocation_X + ", " + ItemLocation_Y + ", " + ShelfNum + ", " + WarehouseID + ", " + ItemPrice + ")";
+                    
 
                 using (SqlConnection myCon = new SqlConnection(sqlDataSource))
                 {
@@ -702,23 +715,24 @@ namespace AmazoomWeb
                     using (SqlCommand myCommand = new SqlCommand(query1, myCon))
                     {
                         myReader = myCommand.ExecuteReader();
-                        table.Load(myReader); ;
+                        //table.Load(myReader); ;
 
                         myReader.Close();
                         myCon.Close();
                     }
                 }
-                Console.WriteLine("{0} now added to Warehouse: {1} in Location: ({1},{2}) on shelf: {3}", ItemName, WarehouseID, ItemLocation_X, ItemLocation_Y, ShelfNum);
+                Console.WriteLine("{0} now added to Warehouse: {1} in Location: ({2},{3}) on shelf: {4}", ItemName, WarehouseID, ItemLocation_X, ItemLocation_Y, ShelfNum);
                 return true;
             }
 
             else
             {
-                Console.WriteLine("Warehouse {0} full, please create another warehouse before adding new item", WarehouseID);
+                Console.WriteLine("Warehouse {0} full", WarehouseID);
                 return false;
             }
 
-            lastWarehouseBool = table.Rows[0].Field<bool>(0);
+
+
         }        
         public static double ItemPrice(string Item)
         {
@@ -749,22 +763,18 @@ namespace AmazoomWeb
 
         public static int CustomGet(string query)
         {
-            DataTable table = new DataTable();
             string sqlDataSource = connectionString;
-            SqlDataReader myReader;
+            int count;
             using (SqlConnection myCon = new SqlConnection(sqlDataSource))
             {
                 myCon.Open();
                 using (SqlCommand myCommand = new SqlCommand(query, myCon))
                 {
-                    myReader = myCommand.ExecuteReader();
-                    table.Load(myReader); ;
-
-                    myReader.Close();
+                    count = (int)myCommand.ExecuteScalar();
                     myCon.Close();
                 }
             }
-            return (table.Rows[0].Field<int>(0));
+            return count;
         }
 
         public static void DeleteItem(string ItemName)

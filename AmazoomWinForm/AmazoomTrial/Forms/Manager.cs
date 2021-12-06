@@ -25,8 +25,8 @@ namespace AmazoomTrial
                 comboBoxItems.Items.Add(obj[i].ItemName);
             }
 
-            int NumWarehouse = DatabaseInterface.CustomGet(@"SELECT MAX(WarehouseID) from dbo.WarehouseData") + 1;
-            int NumItem = DatabaseInterface.CustomGet(@"SELECT MAX(ItemID) from dbo.ItemInventory");
+            int NumWarehouse = DatabaseInterface.CustomGet(@"SELECT COUNT(*) from dbo.WarehouseData");
+            int NumItem = DatabaseInterface.CustomGet(@"SELECT COUNT(*) from dbo.ItemInventory");
             int NumUsers = Login.usernameCSV.Count();
             double totalRev = Amazoom.TotalRevenue;
 
@@ -55,7 +55,7 @@ namespace AmazoomTrial
                 MessageBox.Show("Warehouse Created!");
             }
 
-            int NumWarehouse = DatabaseInterface.CustomGet(@"SELECT MAX(WarehouseID) from dbo.WarehouseData") + 1;
+            int NumWarehouse = DatabaseInterface.CustomGet(@"SELECT COUNT(*) from dbo.WarehouseData");
             NumWarehousesLabel.Text = "Number of Warehouses: " + NumWarehouse.ToString();
             textBoxxDim.Clear();
             textBoxyDim.Clear();
@@ -133,7 +133,7 @@ namespace AmazoomTrial
 
         private void AddItemButton_Click(object sender, EventArgs e)
         {
-            if (ItemNameText.Text != "")
+            if (ItemNameText.Text != "" && comboBoxWarehouseList.SelectedIndex != -1)
             {
                 bool successful = Warehouse.addProduct(Convert.ToInt32(comboBoxWarehouseList.SelectedItem), ItemNameText.Text);
 
@@ -146,8 +146,7 @@ namespace AmazoomTrial
                 {
                     MessageBox.Show("Unable to add new item: warehouse chosen is full");
                 }
-
-                int NumItem = DatabaseInterface.CustomGet(@"SELECT MAX(ItemID) from dbo.ItemInventory");
+                int NumItem = DatabaseInterface.CustomGet(@"SELECT COUNT(*) from dbo.ItemInventory");
                 NumTotalItemsLabel.Text = "Number of Total Items: " + NumItem.ToString();
 
                 ItemNameText.Clear();
@@ -158,7 +157,10 @@ namespace AmazoomTrial
 
                 for (int i = 0; i < obj.Count; i++)
                 {
-                    comboBoxItems.Items.Add(obj[i].ItemName);
+                    if (comboBoxItems.Items.Contains(obj[i].ItemName) == false)
+                    {
+                        comboBoxItems.Items.Add(obj[i].ItemName);
+                    }
                 }
             }
             else
@@ -169,15 +171,33 @@ namespace AmazoomTrial
 
         private void label12_Click(object sender, EventArgs e)
         {
-            int NumWarehouse = DatabaseInterface.CustomGet(@"SELECT MAX(WarehouseID) from dbo.WarehouseData") + 1;
-            int NumItem = DatabaseInterface.CustomGet(@"SELECT MAX(ItemID) from dbo.ItemInventory");
+            int NumWarehouse = DatabaseInterface.CustomGet(@"SELECT COUNT(*) from dbo.WarehouseData");
+            int NumItem = DatabaseInterface.CustomGet(@"SELECT COUNT(*) from dbo.ItemInventory");
             int NumUsers = Login.usernameCSV.Count();
             double totalRev = Amazoom.TotalRevenue;
+            labelNumberInStock.Hide();
 
             NumWarehousesLabel.Text = "Number of Warehouses: " + NumWarehouse.ToString();
             NumTotalItemsLabel.Text = "Number of Total Items: " + NumItem.ToString();
             NumUsersLabel.Text = "Number of Users: " + NumUsers.ToString();
             TotalRevenueLabel.Text = "Total Revenue: $ " + totalRev.ToString("n");
+
+            //Update combobox Items
+            comboBoxItems.Items.Clear();
+            List<UpdateStockList> obj = DatabaseInterface.AllItemsList();
+            for (int i = 0; i < obj.Count; i++)
+            {
+                comboBoxItems.Items.Add(obj[i].ItemName);
+            }
+            comboBoxItems.SelectedIndex = -1;
+
+
+            //Update warehouse combobox
+            comboBoxWarehouseList.Items.Clear();
+            for (int i = 0; i < NumWarehouse; i++)
+            {
+                comboBoxWarehouseList.Items.Add(i);
+            }
         }
 
         private void comboBoxWarehouseList_SelectedIndexChanged(object sender, EventArgs e)
@@ -187,10 +207,25 @@ namespace AmazoomTrial
 
         private void DeleteItemButton_Click(object sender, EventArgs e)
         {
-            // Update Catalog Combobox
-            
+            labelNumberInStock.Hide();
+
             DeleteItem Form = new DeleteItem(comboBoxItems.SelectedItem.ToString(), comboBoxItems);
             Form.ShowDialog();
+
+            List<UpdateStockList> obj = DatabaseInterface.AllItemsList();
+
+            comboBoxItems.Items.Clear();
+            for (int i = 0; i < obj.Count; i++)
+            {
+                comboBoxItems.Items.Add(obj[i].ItemName);
+            }
+            comboBoxItems.SelectedIndex = -1;
+
+            int NumItem = DatabaseInterface.CustomGet(@"SELECT COUNT(*) from dbo.ItemInventory");
+            NumTotalItemsLabel.Text = "Number of Total Items: " + NumItem.ToString();
+
+            buttonCheckStock.Enabled = false;
+            DeleteItemButton.Enabled = false;
         }
     }
 }

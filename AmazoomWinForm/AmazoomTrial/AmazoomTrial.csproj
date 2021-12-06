@@ -100,6 +100,12 @@
     <Compile Include="Forms\Inventory.Designer.cs">
       <DependentUpon>Inventory.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\ViewItemCount.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\ViewItemCount.Designer.cs">
+      <DependentUpon>ViewItemCount.cs</DependentUpon>
+    </Compile>
     <Compile Include="Item.cs" />
     <Compile Include="Models\ItemInventory.cs" />
     <Compile Include="Robot.cs" />
@@ -135,6 +141,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Manager.resx">
       <DependentUpon>Manager.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\ViewItemCount.resx">
+      <DependentUpon>ViewItemCount.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
