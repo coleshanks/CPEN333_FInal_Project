@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using AmazoomTrial.Models;
 using AmazoomWeb;
+using AmazoomTrial.Forms;
 
 namespace AmazoomTrial
 {
@@ -108,6 +109,7 @@ namespace AmazoomTrial
         private void comboBoxItems_SelectedIndexChanged(object sender, EventArgs e)
         {
             buttonCheckStock.Enabled = true;
+            DeleteItemButton.Enabled = true;
             labelNumberInStock.Hide();
         }
 
@@ -142,17 +144,26 @@ namespace AmazoomTrial
 
                 else
                 {
-                    MessageBox.Show("Unable to add new item: all warehouses are full, please add new warehouse first");
+                    MessageBox.Show("Unable to add new item: warehouse chosen is full");
                 }
 
                 int NumItem = DatabaseInterface.CustomGet(@"SELECT MAX(ItemID) from dbo.ItemInventory");
                 NumTotalItemsLabel.Text = "Number of Total Items: " + NumItem.ToString();
 
                 ItemNameText.Clear();
+                comboBoxWarehouseList.SelectedIndex = -1;
+
+                // Update Catalog Combobox
+                List<UpdateStockList> obj = DatabaseInterface.AllItemsList();
+
+                for (int i = 0; i < obj.Count; i++)
+                {
+                    comboBoxItems.Items.Add(obj[i].ItemName);
+                }
             }
             else
             {
-                MessageBox.Show("Please enter an item");
+                MessageBox.Show("Please enter an item and choose Warehouse");
             }
         }
 
@@ -172,6 +183,14 @@ namespace AmazoomTrial
         private void comboBoxWarehouseList_SelectedIndexChanged(object sender, EventArgs e)
         {
             AddItemButton.Enabled = true;
+        }
+
+        private void DeleteItemButton_Click(object sender, EventArgs e)
+        {
+            // Update Catalog Combobox
+            
+            DeleteItem Form = new DeleteItem(comboBoxItems.SelectedItem.ToString(), comboBoxItems);
+            Form.ShowDialog();
         }
     }
 }

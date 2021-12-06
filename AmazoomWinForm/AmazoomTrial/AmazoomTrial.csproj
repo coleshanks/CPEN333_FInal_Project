@@ -82,6 +82,12 @@
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="DatabaseInterface.cs" />
+    <Compile Include="Forms\DeleteItem.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\DeleteItem.Designer.cs">
+      <DependentUpon>DeleteItem.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\SignUp.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -93,12 +99,6 @@
     </Compile>
     <Compile Include="Forms\Inventory.Designer.cs">
       <DependentUpon>Inventory.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Forms\ViewItemCount.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\ViewItemCount.Designer.cs">
-      <DependentUpon>ViewItemCount.cs</DependentUpon>
     </Compile>
     <Compile Include="Item.cs" />
     <Compile Include="Models\ItemInventory.cs" />
@@ -124,6 +124,9 @@
     <EmbeddedResource Include="Forms\Amazoom.resx">
       <DependentUpon>Amazoom.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Forms\DeleteItem.resx">
+      <DependentUpon>DeleteItem.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\Inventory.resx">
       <DependentUpon>Inventory.cs</DependentUpon>
     </EmbeddedResource>
@@ -145,9 +148,6 @@
     </Compile>
     <EmbeddedResource Include="Forms\SignUp.resx">
       <DependentUpon>SignUp.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\ViewItemCount.resx">
-      <DependentUpon>ViewItemCount.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Files\Usernames.csv" />
     <None Include="packages.config" />
