@@ -26,7 +26,7 @@ namespace AmazoomTrial
             }
 
             int NumWarehouse = DatabaseInterface.CustomGet(@"SELECT MAX(WarehouseID) from dbo.WarehouseData") + 1;
-            int NumItem = DatabaseInterface.CustomGet(@"SELECT MAX(ItemID) from dbo.ItemInventory");
+            int NumItem = DatabaseInterface.CustomGet(@"SELECT COUNT(*) from dbo.ItemInventory");
             int NumUsers = Login.usernameCSV.Count();
             double totalRev = Amazoom.TotalRevenue;
 
@@ -133,7 +133,7 @@ namespace AmazoomTrial
 
         private void AddItemButton_Click(object sender, EventArgs e)
         {
-            if (ItemNameText.Text != "")
+            if (ItemNameText.Text != "" && comboBoxWarehouseList.SelectedIndex != -1)
             {
                 bool successful = Warehouse.addProduct(Convert.ToInt32(comboBoxWarehouseList.SelectedItem), ItemNameText.Text);
 
@@ -147,7 +147,7 @@ namespace AmazoomTrial
                     MessageBox.Show("Unable to add new item: warehouse chosen is full");
                 }
 
-                int NumItem = DatabaseInterface.CustomGet(@"SELECT MAX(ItemID) from dbo.ItemInventory");
+                int NumItem = DatabaseInterface.CustomGet(@"SELECT COUNT(*) from dbo.ItemInventory");
                 NumTotalItemsLabel.Text = "Number of Total Items: " + NumItem.ToString();
 
                 ItemNameText.Clear();
@@ -158,7 +158,10 @@ namespace AmazoomTrial
 
                 for (int i = 0; i < obj.Count; i++)
                 {
-                    comboBoxItems.Items.Add(obj[i].ItemName);
+                    if (comboBoxItems.Items.Contains(obj[i].ItemName) == false)
+                    {
+                        comboBoxItems.Items.Add(obj[i].ItemName);
+                    }
                 }
             }
             else
@@ -187,10 +190,25 @@ namespace AmazoomTrial
 
         private void DeleteItemButton_Click(object sender, EventArgs e)
         {
-            // Update Catalog Combobox
-            
-            DeleteItem Form = new DeleteItem(comboBoxItems.SelectedItem.ToString(), comboBoxItems);
+            labelNumberInStock.Hide();
+
+            DeleteItem Form = new DeleteItem(comboBoxItems.SelectedItem.ToString());
             Form.ShowDialog();
+
+            List<UpdateStockList> obj = DatabaseInterface.AllItemsList();
+
+            comboBoxItems.Items.Clear();
+            for (int i = 0; i < obj.Count; i++)
+            {
+                comboBoxItems.Items.Add(obj[i].ItemName);
+            }
+            comboBoxItems.SelectedIndex = -1;
+
+            int NumItem = DatabaseInterface.CustomGet(@"SELECT COUNT(*) from dbo.ItemInventory");
+            NumTotalItemsLabel.Text = "Number of Total Items: " + NumItem.ToString();
+
+            buttonCheckStock.Enabled = false;
+            DeleteItemButton.Enabled = false;
         }
     }
 }
