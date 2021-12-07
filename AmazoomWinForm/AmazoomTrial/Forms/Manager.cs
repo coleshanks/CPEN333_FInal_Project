@@ -74,10 +74,9 @@ namespace AmazoomTrial
         {
             Task stock = Task.Run(() =>
             {
-                Program.StockItems();
+                ItemsRestocking form = new ItemsRestocking();
+                form.ShowDialog();
             });
-
-            MessageBox.Show("Items restocked!");
         }
 
         private void buttonViewInventory_Click(object sender, EventArgs e)
