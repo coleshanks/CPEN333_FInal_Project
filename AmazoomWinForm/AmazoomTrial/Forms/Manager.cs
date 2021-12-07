@@ -72,11 +72,25 @@ namespace AmazoomTrial
 
         private void buttonStockItems_Click(object sender, EventArgs e)
         {
+            buttonStockItems.Enabled = false;
             Task stock = Task.Run(() =>
             {
                 ItemsRestocking form = new ItemsRestocking();
                 form.ShowDialog();
+                EnableButtonAgain();
             });
+        }
+
+        private delegate void EnableButtonDelegate();
+
+        private void EnableButtonAgain()
+        {
+            buttonStockItems.Invoke(new EnableButtonDelegate(EnableButton));
+        }
+
+        private void EnableButton()
+        {
+            buttonStockItems.Enabled = true;
         }
 
         private void buttonViewInventory_Click(object sender, EventArgs e)

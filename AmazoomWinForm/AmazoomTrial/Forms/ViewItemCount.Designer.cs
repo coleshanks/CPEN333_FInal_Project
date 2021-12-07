@@ -29,6 +29,7 @@ namespace AmazoomTrial
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ViewItemCount));
             this.comboBoxItems = new System.Windows.Forms.ComboBox();
             this.label1 = new System.Windows.Forms.Label();
             this.labelNumberInStock = new System.Windows.Forms.Label();
@@ -110,7 +111,9 @@ namespace AmazoomTrial
             this.Controls.Add(this.labelNumberInStock);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.comboBoxItems);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "ViewItemCount";
+            this.Text = "ItemCount";
             this.Load += new System.EventHandler(this.ViewItemCount_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
