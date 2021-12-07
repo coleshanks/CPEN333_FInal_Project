@@ -8,6 +8,7 @@ using AmazoomTrial.Models;
 using System.Threading;
 using System.IO;
 using AmazoomTrial.Properties;
+using AmazoomTrial.Forms;
 
 namespace AmazoomTrial
 {
@@ -27,7 +28,7 @@ namespace AmazoomTrial
             //Initialization
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Login());
+            Application.Run(new Login()); 
         }
 
         public static void BuyProduct(string stringName)
