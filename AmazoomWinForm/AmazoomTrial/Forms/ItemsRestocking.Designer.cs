@@ -29,6 +29,7 @@ namespace AmazoomTrial.Forms
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ItemsRestocking));
             this.labelRestockMessage = new System.Windows.Forms.Label();
             this.progressBarRestocking = new System.Windows.Forms.ProgressBar();
             this.SuspendLayout();
@@ -63,6 +64,7 @@ namespace AmazoomTrial.Forms
             this.ClientSize = new System.Drawing.Size(513, 135);
             this.Controls.Add(this.labelRestockMessage);
             this.Controls.Add(this.progressBarRestocking);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "ItemsRestocking";
             this.Text = "ItemsRestocking";
             this.Load += new System.EventHandler(this.ItemsRestocking_Load);
