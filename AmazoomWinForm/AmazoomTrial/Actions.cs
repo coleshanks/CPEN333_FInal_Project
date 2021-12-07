@@ -20,13 +20,14 @@ namespace AmazoomWeb
 
         }
         public void BuyProduct (string ItemName){
-          int InventoryNumber = DatabaseInterface.InventoryNumber(ItemName) + 1;
-          int warehouseNumber = DatabaseInterface.FindWarehouseID(ItemName);
-          if (InventoryNumber > 0 )
-          {
-              Console.WriteLine("there is stock");
-              Console.WriteLine("it is in warehouse {0} ",warehouseNumber);
-              Console.WriteLine("There are {0}", InventoryNumber);
+            
+            int InventoryNumber = DatabaseInterface.InventoryNumber(ItemName) + 1;
+            int warehouseNumber = DatabaseInterface.FindWarehouseID(ItemName);
+            if (InventoryNumber > 0 )
+            {
+                Console.WriteLine("there is stock");
+                Console.WriteLine("it is in warehouse {0} ",warehouseNumber);
+                Console.WriteLine("There are {0}", InventoryNumber);
 
                 mutex.WaitOne();
                 Robot holderRobot;
@@ -41,7 +42,7 @@ namespace AmazoomWeb
                 }
                 else{
                 Console.WriteLine("no stock");
-               ShowError();
+                ShowError();
                 }
                 if (check == true)
                 {
@@ -49,8 +50,8 @@ namespace AmazoomWeb
                 }
                 
             }
-          else
-          {
+            else
+            {
             ShowError();
             }
         }

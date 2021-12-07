@@ -90,13 +90,18 @@ namespace AmazoomTrial
 
         private void buttonBuyItems_Click(object sender, EventArgs e)
         {
+
             if (listBoxSelectedItems.Items.Count == 0)
             {
                 MessageBox.Show("No items in Cart");
             }
+
             else
             {
-                foreach(var item in listBoxSelectedItems.Items)
+                // check the item is still available (edge case for manager deleting item while item in cart)
+                //if (DatabaseInterface.CustomGet)
+
+                foreach (var item in listBoxSelectedItems.Items)
                 {
                     Task buy = Task.Run(() =>
                     {
@@ -107,10 +112,9 @@ namespace AmazoomTrial
                 TotalRevenue += Convert.ToDouble(labelAmount.Text);
                 listBoxSelectedItems.Items.Clear();
                 listBoxPrice.Items.Clear();
-                MessageBox.Show("Order placed!");
                 labelAmount.Text = "0.00";
+                MessageBox.Show("Order placed!");
 
-                
             }
         }
 
@@ -149,10 +153,18 @@ namespace AmazoomTrial
             }
         }
 
-        private void amazoomButtonAvailability_Click(object sender, EventArgs e)
+        private void RefreshLabel_Click(object sender, EventArgs e)
         {
-            ViewItemCount form = new ViewItemCount();
-            form.ShowDialog();
+            //Update Combo box items
+            checkedListBoxItems.Items.Clear();
+
+            List<UpdateStockList> obj = DatabaseInterface.AllItemsList();
+
+            for (int i = 0; i < obj.Count; i++)
+            {
+                checkedListBoxItems.Items.Add(obj[i].ItemName);
+                inStockItems.Add(obj[i].ItemName);
+            }
         }
     }
 }
