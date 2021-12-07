@@ -83,6 +83,9 @@ namespace AmazoomTrial
 
         private void labelSignUp_Click(object sender, EventArgs e)
         {
+            textBoxUsername.Text = "";
+            textBoxPassword.Text = "";
+
             SignUp form1 = new SignUp();
             form1.ShowDialog();
         }

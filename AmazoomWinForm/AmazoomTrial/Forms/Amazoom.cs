@@ -99,8 +99,6 @@ namespace AmazoomTrial
 
             else
             {
-                // check the item is still available (edge case for manager deleting item while item in cart)
-                //if (DatabaseInterface.CustomGet)
                 List<UpdateStockList> obj = DatabaseInterface.AllItemsList();
                 List<string> checkingDeletedItems = new List<string>();
 
@@ -109,6 +107,8 @@ namespace AmazoomTrial
                     checkingDeletedItems.Add(obj[i].ItemName);
                 }
 
+                int count = 0;
+                double price;
                 foreach (var item in listBoxSelectedItems.Items)
                 {
                     if (checkingDeletedItems.Contains(item.ToString()))
@@ -120,8 +120,11 @@ namespace AmazoomTrial
                     }
                     else
                     {
-                        MessageBox.Show(item.ToString() + " is no longer available at Amazoom.");
+                        MessageBox.Show(item.ToString() + " is no longer available at Amazoom. ");
+                        price = Convert.ToDouble(listBoxPrice.Items[count]);
+                        labelAmount.Text = (Convert.ToDouble(labelAmount.Text) - price).ToString("n");
                     }
+                    count++;
                 }
 
                 TotalRevenue += Convert.ToDouble(labelAmount.Text);
