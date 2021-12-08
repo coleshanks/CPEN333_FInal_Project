@@ -233,10 +233,6 @@ namespace AmazoomWeb
 				else
 				{
 					mutex.WaitOne();
-					QueueofDeliveryTrucks.TruckList.TryPeek(out holderTruck);
-					holderTruck.truckWeightCapacity += ItemsPicked[0].weight; //looks at top of queue and adds the weight
-					QueueofDeliveryTrucks.TruckList.TryPeek(out holderTruck);
-					holderTruck.truckVolumeCapacity += ItemsPicked[0].volume;//looks at top of queue and adds the volume
 					ItemsPicked.RemoveAt(0);
 					Console.WriteLine("Item put into truck");
 					mutex.ReleaseMutex();
@@ -330,6 +326,8 @@ namespace AmazoomWeb
 			if (DeliveryTruck.truckWeightCapacity + ItemsPicked[0].weight <= DeliveryTruck.maxWeight &&
 				DeliveryTruck.truckVolumeCapacity + ItemsPicked[0].volume <= DeliveryTruck.maxVolume) //checks if not over truck weight and volume capacity
 			{
+				DeliveryTruck.truckWeightCapacity += ItemsPicked[0].weight;
+				DeliveryTruck.truckVolumeCapacity += ItemsPicked[0].volume;
 				DeliveryTruck.TruckItems.Enqueue(ItemsPicked[0]); // add items if you can
 				return true;
 			}

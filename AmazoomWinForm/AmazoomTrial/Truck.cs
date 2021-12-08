@@ -21,6 +21,7 @@ namespace AmazoomWeb
         }
         public void SendForDelivery(Truck TruckForDelivery, ConcurrentQueue<Truck> QueueofDeliveryTrucks)
         {
+            Console.WriteLine("Sent truck {0} for delivery",TruckForDelivery.IDNum);
             TruckForDelivery.truckVolumeCapacity = 0;
             TruckForDelivery.truckWeightCapacity = 0;
             QueueofDeliveryTrucks.Enqueue(TruckForDelivery); //put it at end of queue
