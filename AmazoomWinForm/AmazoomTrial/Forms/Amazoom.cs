@@ -6,6 +6,7 @@ using AmazoomTrial.Models;
 using AmazoomWeb;
 using System.Threading;
 using AmazoomTrial.Forms;
+using AmazoomTrial.Components;
 
 namespace AmazoomTrial
 {
@@ -19,6 +20,7 @@ namespace AmazoomTrial
 
         List<string> inStockItems = new List<string>();
         string username;
+        Mutex mutex = new Mutex();
 
         private void Amazoom_Load(object sender, EventArgs e)
         {
@@ -33,6 +35,46 @@ namespace AmazoomTrial
                 inStockItems.Add(obj[i].ItemName);
             }
 
+            DisplayOrder();
+        }
+
+        private void DisplayOrder()
+        {
+            mutex.WaitOne();
+            foreach(var item in Login.ordersCSV)
+            {
+                if (item.Value[0] == username)
+                {
+                    AmazoomPanel newPanel = new AmazoomPanel();
+                    newPanel.Width = flowLayoutPanel1.Width - 10;
+                    newPanel.AutoSize = true;
+
+                    Label order = new Label();
+                    order.AutoSize = true;
+                    order.Padding = new Padding(10);
+                    order.ForeColor = System.Drawing.Color.Black;
+                    order.Font = new System.Drawing.Font("Microsoft Sans Serif", 12);
+
+                    order.Text = "Order #" + item.Key.ToString() + ":\n";
+                    for (int i = 1; i < item.Value.Count - 1; i++)
+                    {
+                        order.Text = order.Text + "\n" + item.Value[i];
+                    }
+
+                    Label price = new Label();
+                    price.Text = "Total: $ " + item.Value[item.Value.Count - 1];
+                    price.AutoSize = true;
+                    price.Padding = new Padding(10);
+                    price.ForeColor = System.Drawing.Color.Black;
+                    price.Font = new System.Drawing.Font("Microsoft Sans Serif", 12);
+                    price.Location = new System.Drawing.Point(flowLayoutPanel1.Width - price.Width - 100, order.Location.Y);
+
+                    flowLayoutPanel1.Controls.Add(newPanel);
+                    newPanel.Controls.Add(order);
+                    newPanel.Controls.Add(price);
+                }
+            }
+            mutex.ReleaseMutex();
         }
 
         private void labelLogOut_Click(object sender, EventArgs e)
@@ -109,10 +151,14 @@ namespace AmazoomTrial
 
                 int count = 0;
                 double price;
+                List<string> ItemsBought = new List<string>();
+                ItemsBought.Add(username);
+
                 foreach (var item in listBoxSelectedItems.Items)
                 {
                     if (checkingDeletedItems.Contains(item.ToString()))
                     {
+                        ItemsBought.Add(item.ToString());
                         Task buy = Task.Run(() =>
                         {
                             Program.BuyProduct(item.ToString());
@@ -128,12 +174,56 @@ namespace AmazoomTrial
                 }
 
                 TotalRevenue += Convert.ToDouble(labelAmount.Text);
+                ItemsBought.Add(labelAmount.Text);
                 listBoxSelectedItems.Items.Clear();
                 listBoxPrice.Items.Clear();
                 labelAmount.Text = "0.00";
                 MessageBox.Show("Order placed!");
 
+                addOrder(ItemsBought);
             }
+        }
+
+        private void addOrder(List<string> BoughtItems)
+        {
+            Random rand = new Random();
+            int OrderID = rand.Next(100000, 999999);
+
+            mutex.WaitOne();
+            while (Login.ordersCSV.ContainsKey(OrderID))
+            {
+                OrderID = rand.Next(100000, 999999);
+            }
+            Login.ordersCSV.Add(OrderID, BoughtItems);
+            mutex.ReleaseMutex();
+
+            AmazoomPanel newPanel = new AmazoomPanel();
+            newPanel.Width = flowLayoutPanel1.Width - 10;
+            newPanel.AutoSize = true;
+
+            Label order = new Label();
+            order.AutoSize = true;
+            order.Padding = new Padding(10);
+            order.ForeColor = System.Drawing.Color.Black;
+            order.Font = new System.Drawing.Font("Microsoft Sans Serif", 12);
+
+            order.Text = "Order #" + OrderID.ToString() + ":\n";
+            for (int i = 1; i < BoughtItems.Count - 1; i++)
+            {
+                order.Text = order.Text + "\n" + BoughtItems[i];
+            }
+
+            Label price = new Label();
+            price.Text = "Total: $ " + BoughtItems[BoughtItems.Count - 1];
+            price.AutoSize = true;
+            price.Padding = new Padding(10);
+            price.ForeColor = System.Drawing.Color.Black;
+            price.Font = new System.Drawing.Font("Microsoft Sans Serif", 12);
+            price.Location = new System.Drawing.Point(flowLayoutPanel1.Width - price.Width - 100, order.Location.Y);
+
+            flowLayoutPanel1.Controls.Add(newPanel);
+            newPanel.Controls.Add(order);
+            newPanel.Controls.Add(price);
         }
 
         private void textBoxSearch_KeyUp(object sender, KeyEventArgs e)

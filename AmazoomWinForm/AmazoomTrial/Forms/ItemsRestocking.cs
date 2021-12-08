@@ -46,7 +46,7 @@ namespace AmazoomTrial.Forms
 
         private void labelRestockMessage_TabIndexChanged(object sender, EventArgs e)
         {
-            Thread.Sleep(2000);
+            //Thread.Sleep(2000);
             progressBarRestocking.Enabled = false;
         }
     }
