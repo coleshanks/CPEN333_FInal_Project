@@ -1,0 +1,385 @@
+ItemName,ItemCount,ItemWeight,ItemVolume,ItemLocation_x,ItemLocation_y,ShelfNum,WarehouseID,Price
+Caterpillar costume,1,2,1,1,1,1,0,26.19
+Dimetrodon skull,2,1,3,1,1,2,0,32.71
+Harmonious wall,10,1,2,1,1,3,0,35.44
+Halo,6,3,3,2,1,1,0,50.42
+Heart hairpin,6,1,1,2,1,2,0,14.73
+Firefly model,4,2,2,2,1,3,0,91.63
+Infused-water dispenser,5,2,1,3,1,1,0,17.61
+Knights helmet,10,3,3,3,1,2,0,67.86
+Hammock,1,3,3,3,1,3,0,67.05
+Jockeys helmet,9,1,1,4,1,1,0,49.25
+Iron garden bench,2,1,1,4,1,2,0,23.27
+Inflatable sofa,3,1,2,4,1,3,0,63.26
+Garden gnome,4,2,3,5,1,1,0,56.51
+Cavalier hat,5,1,2,5,1,2,0,26.09
+Gar model,4,3,2,5,1,3,0,89.42
+Exercise bike,10,3,3,6,1,1,0,28.98
+High-end stereo,1,2,3,6,1,2,0,96.52
+Galaxy flooring,6,2,1,6,1,3,0,87.76
+Evening bag,3,1,2,7,1,1,0,88.12
+Froggy chair,1,1,3,7,1,2,0,9.82
+Highway flooring,6,3,3,7,1,3,0,56.49
+Harp,9,1,1,8,1,1,0,65.92
+Embroidered-pattern skirt,5,1,3,8,1,2,0,14.66
+Garden bench,7,3,2,8,1,3,0,12.73
+Gas mask,6,1,1,1,2,1,0,55.60
+Garbage can,4,2,3,1,2,2,0,16.24
+Cat cap,6,3,2,1,2,3,0,50.10
+Fax machine,9,2,2,2,2,1,0,74.24
+Fence,9,2,1,2,2,2,0,1.47
+Garbage bin,2,1,3,2,2,3,0,76.28
+Hakama,5,3,1,3,2,1,0,25.85
+Catfish model,4,2,3,3,2,2,0,59.42
+Knit cap with earflaps,3,1,3,3,2,3,0,54.45
+Helmet with goggles,4,2,2,4,2,1,0,37.84
+Gumdrop shoulder bag,2,2,1,4,2,2,0,13.53
+Future-tech wall,6,1,3,4,2,3,0,58.50
+Hi-fi stereo,1,3,1,5,2,1,0,24.23
+Essay set,7,2,3,5,2,2,0,96.29
+Hickory-stripe pants,9,2,1,5,2,3,0,38.64
+Homework set,5,3,2,6,2,1,0,91.14
+Palm tree,6,2,1,6,2,2,0,42.88
+Pit fall,3,2,2,6,2,3,0,21.71
+Festive tree,6,2,3,7,2,1,0,89.55
+Fire pit,3,2,1,7,2,2,0,42.00
+Sailors uniform,3,2,1,7,2,3,0,42.61
+Firefighter uniform,3,2,2,8,2,1,0,34.13
+Emperor butterfly model,4,3,1,8,2,2,0,62.87
+Acid-washed jeans,9,3,1,8,2,3,0,68.39
+Fancy party dress,1,1,2,1,3,1,0,72.77
+Future-tech flooring,1,3,1,1,3,2,0,31.99
+Eusthenopteron,9,1,3,1,3,3,0,71.29
+Kisses wall,8,2,2,2,3,1,0,85.82
+Funny glasses,6,3,2,2,3,2,0,5.88
+Hanging terrarium,2,1,2,2,3,3,0,65.65
+Exit sign,8,1,2,3,3,1,0,2.40
+Hermit crab model,8,3,3,3,3,2,0,94.83
+Kitty litter box,8,3,2,3,3,3,0,7.88
+Heart doorplate,9,2,1,4,3,1,0,64.63
+Everyday tights,6,1,3,4,3,2,0,11.04
+Garbage pail,10,2,3,4,3,3,0,14.51
+Handcart,4,1,3,5,3,1,0,18.64
+Judogi,1,3,1,5,3,2,0,77.88
+Baby-chick costume,4,3,2,5,3,3,0,78.25
+Judges bell,2,1,1,6,3,1,0,42.54
+Headkerchief,5,3,2,6,3,2,0,14.57
+Digital alarm clock,9,2,1,6,3,3,0,58.28
+Jogging shorts,2,2,3,7,3,1,0,61.92
+Cat nose,5,3,3,7,3,2,0,41.57
+Funny-face socks,7,3,1,7,3,3,0,80.91
+Academy uniform,6,3,3,8,3,1,0,20.07
+Iron armor,2,1,3,8,3,2,0,38.50
+Cat dress,8,2,3,8,3,3,0,38.41
+Diner counter chair,6,3,2,1,4,1,0,9.87
+Acorn knit cap,2,1,3,1,4,2,0,41.03
+Formal dress,6,1,2,1,4,3,0,9.62
+Festive-tree dress,6,1,3,2,4,1,0,76.29
+HMD,2,1,2,2,4,2,0,91.87
+Cat tower,3,2,1,2,4,3,0,95.60
+Fedora,10,3,3,3,4,1,0,94.40
+Hexagonal floral flooring,4,2,3,3,4,2,0,58.11
+Kitchen island,10,3,1,3,4,3,0,87.46
+Garbage-heap flooring,8,3,1,4,4,1,0,35.20
+Kitschy tile,5,3,2,4,4,2,0,74.63
+Embroidered-flower tights,3,1,3,4,4,3,0,70.50
+Hamster cage,9,2,1,5,4,1,0,72.72
+High-tops,5,2,1,5,4,2,0,53.44
+Caveman tank,5,1,2,5,4,3,0,34.37
+Holey socks,5,3,3,6,4,1,0,81.13
+Knife block,10,2,1,6,4,2,0,2.12
+Firefighters hat,9,2,2,6,4,3,0,98.01
+Firefighters jacket,9,2,2,7,4,1,0,12.47
+Strawberry flooring,10,1,2,7,4,2,0,45.53
+Field flooring,10,1,2,7,4,3,0,57.24
+Hakama with crest,1,1,2,8,4,1,0,30.49
+Hibiscus muumuu,5,2,3,8,4,2,0,75.12
+Accessories stand,2,1,3,8,4,3,0,62.39
+Espresso maker,4,1,1,1,5,1,0,32.91
+Jointed-mat flooring,7,1,3,1,5,2,0,30.28
+Diner dining table,10,2,3,1,5,3,0,65.45
+Festive dress,9,2,2,2,5,1,0,67.10
+Jeans,9,2,1,2,5,2,0,4.41
+Jinbei,1,3,2,2,5,3,0,96.41
+Everyday socks,5,1,3,3,5,1,0,86.68
+Kiwi umbrella,4,3,3,3,5,2,0,59.97
+Diner counter table,6,1,3,3,5,3,0,90.96
+Hammerhead model,2,3,1,4,5,1,0,10.98
+Handmade crown,9,1,2,4,5,2,0,27.50
+Jolly painting,6,1,3,4,5,3,0,92.48
+Holey tights,8,2,1,5,5,1,0,67.74
+Exercise ball,3,1,3,5,5,2,0,37.43
+Figure-skating costume,5,3,3,5,5,3,0,46.60
+Figure-skates,5,3,1,6,5,1,0,74.38
+Fireplace,8,3,1,6,5,2,0,30.94
+Garden faucet,7,3,3,6,5,3,0,1.92
+Evening cicada model,4,3,3,7,5,1,0,56.46
+Digital scale,2,2,2,7,5,2,0,63.56
+Figure-skating dress,8,3,2,7,5,3,0,96.73
+Funky dress,8,3,2,8,5,1,0,48.54
+Jingle wall,1,1,3,8,5,2,0,83.96
+Jungle flooring,5,1,1,8,5,3,0,54.96
+Junihitoe kimono,2,2,1,1,6,1,0,93.08
+Hearth,5,1,2,1,6,2,0,85.12
+Baby romper,10,1,2,1,6,3,0,97.37
+Backyard-fence wall,5,1,3,2,6,1,0,84.11
+Garbage-heap wall,3,1,3,2,6,2,0,89.94
+Jukebox,8,1,1,2,6,3,0,69.75
+Hi-tech sneakers,5,1,2,3,6,1,0,36.66
+Iron entrance mat,2,1,1,3,6,2,0,9.80
+Academic painting,6,1,3,3,6,3,0,41.01
+Knit hat,5,3,2,4,6,1,0,66.49
+Garter socks,3,1,1,4,6,2,0,58.39
+Instant-muscles suit,5,3,1,4,6,3,0,33.08
+King salmon model,5,1,2,5,6,1,0,79.28
+Knapsack,8,1,2,5,6,2,0,21.71
+Futon,4,2,3,5,6,3,0,10.46
+Jungle wall,1,1,1,6,6,1,0,82.78
+ACNH Nintendo Switch,9,3,2,6,6,2,0,47.02
+Garden lantern,3,2,3,6,6,3,0,99.10
+Iron doorplate,2,2,1,7,6,1,0,91.60
+Babys hat,7,2,2,7,6,2,0,61.99
+Handy water cooler,5,1,3,7,6,3,0,77.85
+Cello,7,2,2,8,6,1,0,91.32
+Heavy-curtain wall,2,2,1,8,6,2,0,47.28
+Guppy model,10,3,1,8,6,3,0,36.22
+Honeybee model,10,3,1,1,7,1,0,60.18
+Firewood,4,2,2,1,7,2,0,95.74
+Lighter,4,2,2,1,7,3,0,27.43
+Kiwi hat,4,3,3,2,7,1,0,28.37
+Cat grass,7,2,3,2,7,2,0,36.00
+Hedge standee,3,2,2,2,7,3,0,16.82
+Acanthostega,3,1,2,3,7,1,0,86.29
+Jewel beetle model,4,2,3,3,7,2,0,6.54
+Catchers mask,7,2,2,3,7,3,0,28.94
+Baby panda,1,1,2,4,7,1,0,46.11
+Back-bow socks,10,1,1,4,7,2,0,18.05
+Dimetrodon torso,7,3,2,4,7,3,0,25.39
+Hanging scroll,8,1,1,5,7,1,0,84.01
+Film projector,4,3,3,5,7,2,0,15.80
+Film,4,3,2,5,7,3,0,50.28
+Iron frame,2,1,2,6,7,1,0,50.57
+Hibiscus hairpin,8,1,2,6,7,2,0,4.51
+Kiwi dress,7,3,1,6,7,3,0,27.33
+Heart shades,7,3,3,7,7,1,0,34.29
+Iron closet,1,3,2,7,7,2,0,34.40
+Diner chair,9,2,1,7,7,3,0,69.89
+Gas range,5,3,1,8,7,1,0,21.68
+Hockey mask,3,3,1,8,7,2,0,14.77
+Hard-shell backpack,10,3,1,8,7,3,0,77.90
+Gumdrop dress,3,3,1,1,8,1,0,97.71
+Baby chair,9,2,2,1,8,2,0,20.04
+Garden wagon,8,2,2,1,8,3,0,62.59
+Informative statue,1,2,2,2,8,1,0,68.74
+Abstract wall,1,1,3,2,8,2,0,83.86
+Hand-knit socks,2,1,3,2,8,3,0,60.19
+Acorn pochette,6,2,1,3,8,1,0,2.40
+Handlebar mustache,9,3,1,3,8,2,0,75.82
+Gallant statue,2,3,2,3,8,3,0,19.71
+Hand-knit pouch,8,1,2,4,8,1,0,13.77
+Garden rock,10,1,1,4,8,2,0,67.48
+HHA pennant,6,1,3,4,8,3,0,57.44
+Diner mini table,2,3,1,5,8,1,0,88.94
+Festive top set,1,2,3,5,8,2,0,34.20
+Festive pants,1,2,3,5,8,3,0,67.09
+Holiday candle,6,2,3,6,8,1,0,2.36
+Jockey uniform,2,2,3,6,8,2,0,71.12
+Backyard lawn,9,3,3,6,8,3,0,21.99
+Bagworm model,7,3,1,7,8,1,0,49.05
+Celebratory candles,3,1,3,7,8,2,0,11.20
+Juicy-apple TV,4,3,2,7,8,3,0,26.26
+Intercom monitor,4,2,2,8,8,1,0,43.64
+Knit pants,3,1,2,8,8,2,0,94.48
+Knit skirt,7,2,2,8,8,3,0,93.91
+Knitted-grass backpack,7,1,2,1,1,1,1,21.04
+Koi model,3,2,2,1,1,2,1,83.43
+Kotatsu,5,2,3,1,1,3,1,61.93
+Kung-fu pants,3,1,3,2,1,1,1,28.28
+Kung-fu shoes,2,1,1,2,1,2,1,30.38
+Lab-experiments set,9,1,3,2,1,3,1,15.79
+Large cardboard boxes,6,3,1,3,1,1,1,93.13
+Lattice wall,1,3,2,3,1,2,1,25.87
+Lava flooring,7,2,1,3,1,3,1,25.44
+Lawn chair,1,1,3,4,1,1,1,84.00
+Lawn mower,3,2,2,4,1,2,1,32.36
+Layered sleeveless dress,2,2,2,4,1,3,1,79.59
+Layered socks,5,2,2,5,1,1,1,19.40
+Layered tank dress,7,2,2,5,1,2,1,84.51
+LCD TV (20 in.),9,1,3,5,1,3,1,14.99
+LCD TV (50 in.),7,1,2,6,1,1,1,93.97
+Leaf,4,1,2,6,1,2,1,48.49
+Leaf campfire,1,2,2,6,1,3,1,43.00
+Leaf mask,5,2,3,7,1,1,1,42.72
+Leaf stool,4,3,2,7,1,2,1,38.78
+Leaf umbrella,1,3,1,7,1,3,1,98.13
+Lucky cat,9,1,2,8,1,1,1,57.04
+Lucky gold cat,7,1,2,8,1,2,1,47.64
+Lucky K.K.,1,1,2,8,1,3,1,50.61
+Lunar lander,1,1,1,1,2,1,1,12.22
+Lunar rover,10,1,1,1,2,2,1,36.02
+Lunar surface,10,1,2,1,2,3,1,5.05
+M. sunset moth model,6,1,3,2,2,1,1,94.51
+Macrame tapestry,4,2,2,2,2,2,1,30.88
+Magazine,4,1,2,2,2,3,1,47.61
+Magazine rack,9,3,1,3,2,1,1,48.78
+Mages booties,10,1,3,3,2,2,1,53.78
+Mages hat,2,2,1,3,2,3,1,52.15
+Mages robe,3,1,2,4,2,1,1,85.01
+Magic kit,2,3,3,4,2,2,1,5.20
+Magic-circle rug,8,3,1,4,2,3,1,99.63
+Magical dress,2,2,3,5,2,1,1,27.51
+Magma-cavern wall,4,3,1,5,2,2,1,86.64
+Magnetic knife rack,7,3,2,5,2,3,1,49.54
+Mahi-mahi model,2,3,3,6,2,1,1,77.11
+Maid dress,2,2,3,6,2,2,1,6.26
+Mama bear,5,1,1,6,2,3,1,73.14
+Mama panda,3,2,3,7,2,1,1,40.88
+Mammoth skull,3,2,2,7,2,2,1,1.72
+Mesh cap,9,2,1,7,2,3,1,10.00
+Messenger bag,3,1,1,8,2,1,1,1.79
+Metal can,8,3,1,8,2,2,1,95.03
+Metronome,9,2,3,8,2,3,1,35.45
+Mic stand,8,2,1,1,3,1,1,3.88
+Microscope,8,2,3,1,3,2,1,35.74
+Microwave,1,2,3,1,3,3,1,16.30
+Migratory locust model,6,1,2,2,3,1,1,21.34
+Miko attire,10,1,1,2,3,2,1,78.24
+Milkmaid dress,1,1,1,2,3,3,1,84.55
+Milkmaid hat,2,1,1,3,3,1,1,63.63
+Mini DIY workbench,8,2,3,3,3,2,1,65.56
+Mini fridge,5,1,3,3,3,3,1,84.94
+Mini pleather bag,7,1,3,4,3,1,1,69.09
+Mini-cactus set,1,2,1,4,3,2,1,52.80
+Mini-flower-print umbrella,9,2,3,4,3,3,1,6.79
+Mint dot flooring,6,2,2,5,3,1,1,56.42
+Mint umbrella,5,3,2,5,3,2,1,6.73
+Nose drip,2,1,1,5,3,3,1,12.59
+Nova light,1,1,3,6,3,1,1,20.38
+Nurses cap,10,3,1,6,3,2,1,29.20
+Nurses dress uniform,1,2,1,6,3,3,1,22.30
+Nurses jacket,6,1,3,7,3,1,1,36.04
+Nutcracker,3,3,3,7,3,2,1,27.52
+Nylon jacket,8,1,2,7,3,3,1,51.61
+Oarfish model,10,3,3,8,3,1,1,40.42
+Oasis flooring,1,3,1,8,3,2,1,7.38
+Ocean sunfish model,9,3,3,8,3,3,1,26.38
+Ocean-horizon wall,8,2,3,1,4,1,1,14.74
+Octagonal glasses,2,1,2,1,4,2,1,3.96
+Office desk,3,2,2,1,4,3,1,86.13
+Office uniform,10,3,1,2,4,1,1,56.00
+Office wall,5,3,2,2,4,2,1,82.94
+Oil barrel,1,2,1,2,4,3,1,22.94
+Oil lamp,6,2,2,3,4,1,1,84.37
+Oil-barrel bathtub,4,1,2,3,4,2,1,51.46
+Oilskin coat,4,1,3,3,4,3,1,72.47
+OK Motors cap,7,1,2,4,4,1,1,66.00
+OK motors jacket,4,2,1,4,4,2,1,71.38
+Old commoners kimono,10,2,2,4,4,3,1,81.38
+Old sewing machine,9,3,3,5,4,1,1,25.97
+Paper lantern,8,2,2,5,4,2,1,21.23
+Paper parasol,8,1,2,5,4,3,1,82.12
+Paper tiger,5,1,3,6,4,1,1,34.02
+Paperboy cap,2,2,2,6,4,2,1,83.98
+Parabolic antenna,3,2,2,6,4,3,1,15.18
+Parasaur skull,3,3,1,7,4,1,1,29.99
+Parasaur tail,5,1,2,7,4,2,1,21.45
+Parasaur torso,9,3,3,7,4,3,1,27.64
+Park clock,8,3,3,8,4,1,1,49.13
+Parka and shirtdress,1,1,3,8,4,2,1,18.16
+Parka dress,1,3,1,8,4,3,1,21.50
+Parka undercoat,4,1,2,1,5,1,1,73.27
+Parking flooring,8,2,2,1,5,2,1,96.94
+Party flooring,4,3,1,1,5,3,1,49.29
+Party garland,7,1,3,2,5,1,1,51.51
+Party wall,9,2,2,2,5,2,1,31.45
+Peach wall,10,3,3,2,5,3,1,76.25
+Peacoat,2,2,2,3,5,1,1,31.35
+Peacoat-and-skirt combo,8,3,2,3,5,2,1,70.10
+Peacock butterfly model,6,2,2,3,5,3,1,41.90
+Pear bed,8,3,3,4,5,1,1,89.76
+Pear dress,7,1,2,4,5,2,1,50.00
+Pear hat,1,1,2,4,5,3,1,34.48
+Pear rug,3,3,1,5,5,1,1,81.20
+Pear umbrella,1,3,3,5,5,2,1,87.68
+Pear wall,10,2,3,5,5,3,1,63.61
+Pear wardrobe,6,1,2,6,5,1,1,63.98
+Pearl skirt,5,2,2,6,5,2,1,87.05
+Peasant blouse,2,1,1,6,5,3,1,99.89
+Pedal board,1,1,2,7,5,1,1,19.01
+Round tinted shades,7,3,1,7,5,2,1,87.89
+Rounded beard,5,3,2,7,5,3,1,33.92
+Rovers briefcase,3,2,3,8,5,1,1,51.20
+Royal crown,10,3,1,8,5,2,1,18.40
+Royal shirt,6,2,2,8,5,3,1,81.67
+Rubber apron,10,3,1,1,6,1,1,77.92
+Rubber mud mat,10,2,2,1,6,2,1,53.73
+Rubber-tile flooring,3,3,3,1,6,3,1,58.18
+Rubber-toe high tops,9,3,3,2,6,1,1,21.25
+Rubber-toe sneakers,8,1,3,2,6,2,1,41.46
+Ruffled dress,7,1,3,2,6,3,1,22.47
+Rugby uniform,10,3,2,3,6,1,1,52.46
+Ruins wall,1,3,1,3,6,2,1,88.95
+Rumba costume,3,2,2,3,6,3,1,9.06
+Rumba dress,10,1,1,4,6,1,1,80.38
+Running tights,4,2,2,4,6,2,1,78.65
+Rush tatami,7,1,2,4,6,3,1,34.14
+Sailor-collar dress,10,1,2,5,6,1,1,54.19
+Sailor-style shirt,1,2,3,5,6,2,1,49.65
+Sailors hat,8,1,1,5,6,3,1,38.32
+Sailors tee,4,3,3,6,6,1,1,77.84
+Sakura-wood flooring,7,2,1,6,6,2,1,13.14
+Sakura-wood wall,6,1,1,6,6,3,1,13.96
+Salmon model,3,1,3,7,6,1,1,1.18
+Samurai greaves,5,3,1,7,6,2,1,77.71
+Samurai helmet,3,2,2,7,6,3,1,88.33
+Samurai shirt,5,3,1,8,6,1,1,36.94
+Samurai wig,6,3,3,8,6,2,1,72.07
+Sand castle,4,2,3,8,6,3,1,30.24
+Sandbox,9,2,3,1,7,1,1,44.48
+Sandlot,4,3,1,1,7,2,1,60.07
+Sandy-beach flooring,9,1,2,1,7,3,1,21.00
+Sari,9,2,2,2,7,1,1,63.03
+Satellite,3,3,1,2,7,2,1,10.50
+Satin dress,2,3,3,2,7,3,1,95.69
+Satin pants,8,1,1,3,7,1,1,45.94
+Sauna heater,9,1,2,3,7,2,1,36.54
+Saw shark model,1,1,1,3,7,3,1,26.15
+Saw stag model,4,2,3,4,7,1,1,7.04
+Toilet,3,2,3,4,7,2,1,65.69
+Toilet-cleaning set,2,3,1,4,7,3,1,63.67
+Tool bag,9,3,1,5,7,1,1,91.82
+Tool cart,10,3,3,5,7,2,1,49.34
+Tool shelf,3,2,1,5,7,3,1,60.11
+Toolbox,7,3,3,6,7,1,1,24.93
+Top coat,10,1,2,6,7,2,1,82.82
+Top hat,6,1,2,6,7,3,1,89.32
+Torn pants,10,1,3,7,7,1,1,14.57
+Tortoise specs,1,2,1,7,7,2,1,31.26
+Tourist telescope,6,1,1,7,7,3,1,79.23
+Tower of Pisa,9,2,1,8,7,1,1,40.88
+Town backpack,10,3,3,8,7,2,1,14.29
+Toy box,4,1,2,8,7,3,1,52.67
+Toy centipede,9,1,1,1,8,1,1,2.07
+Toy cockroach,4,2,1,1,8,2,1,86.60
+Track jacket,1,3,3,1,8,3,1,22.11
+Track pants,1,2,2,2,8,1,1,26.22
+Traditional balancing toy,2,1,2,2,8,2,1,35.40
+Traditional flower shoes,1,1,1,2,8,3,1,74.30
+Traditional monpe pants,8,3,3,3,8,1,1,22.62
+Traditional straw coat,9,3,3,3,8,2,1,12.05
+Traditional suteteko pants,8,1,3,3,8,3,1,15.60
+Traditional tea set,4,3,1,4,8,1,1,93.11
+Train set,1,3,3,4,8,2,1,99.89
+Train-station flooring,6,3,2,4,8,3,1,61.47
+Trash bags,2,1,1,5,8,1,1,92.85
+Utility pole,1,1,3,5,8,2,1,81.39
+Utility sink,4,1,3,5,8,3,1,16.23
+Vampire costume,9,1,1,6,8,1,1,95.37
+Veil,6,3,2,6,8,2,1,97.79
+Veiled gardening hat,9,2,3,6,8,3,1,17.71
+Velour boots,1,3,2,7,8,1,1,90.52
+Velvet stool,3,1,2,7,8,2,1,44.36
+Ventilation fan,1,1,1,7,8,3,1,77.62
+Vertical-stripes shirt,4,1,3,8,8,1,1,6.63
+Velociraptor,10,2,1,8,8,2,1,74.22
+Walrus,5,1,3,8,8,3,1,66.50
