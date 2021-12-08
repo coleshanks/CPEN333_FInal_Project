@@ -5,3 +5,15 @@
 #### Class Diagram: https://lucid.app/lucidchart/f2eea0d1-b3cf-4432-a397-b95ae5725797/edit?invitationId=inv_93e2dcc6-2cb6-489f-967f-bdad797e3b58
 #### Object Interaction Diagram: https://lucid.app/lucidchart/45833cb5-2ffd-46ee-9774-6a6455889958/edit?invitationId=inv_05701740-c717-4b80-b465-244a85a519e3
 #### Sequence Diagram: https://lucid.app/lucidchart/27faa377-ce7b-45a5-9634-fcb1b96600c5/edit?invitationId=inv_0c2d013c-7778-47b3-b439-310a16a27ff2
+
+### Pre-requisites before running program
+### Does not work on MacOS run on bootcamp or Windows system
+#### Download the two following
+##### SQL Server Manager : https://docs.microsoft.com/en-us/sql/ssms/release-notes-ssms?view=sql-server-ver15#1791
+##### SQL Server: https://go.microsoft.com/fwlink/?linkid=866662
+##### Start server with server name: localhost
+##### Import ItemInventory.csv to server as table
+###### Ensure that datatype of Itemname is varchar(50)
+##### Run SqlQuery2.Sql
+###### after run once run the "insert into WarehouseData values (10,10,192,1);" command one more time
+##### Run Program.cs
