@@ -59,8 +59,8 @@ namespace AmazoomTrial
             this.buttonAddtoCart = new AmazoomTrial.Components.AmazoomButton();
             this.buttonBuyItems = new AmazoomTrial.Components.AmazoomButton();
             this.tabPage1 = new System.Windows.Forms.TabPage();
-            this.progressBar1 = new System.Windows.Forms.ProgressBar();
             this.RefreshLabel = new System.Windows.Forms.Label();
+            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             labelAmazoom = new System.Windows.Forms.Label();
             labelCart = new System.Windows.Forms.Label();
             labeldotca = new System.Windows.Forms.Label();
@@ -421,24 +421,15 @@ namespace AmazoomTrial
             // 
             // tabPage1
             // 
-            this.tabPage1.Controls.Add(this.progressBar1);
+            this.tabPage1.Controls.Add(this.flowLayoutPanel1);
             this.tabPage1.Location = new System.Drawing.Point(4, 25);
             this.tabPage1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.tabPage1.Name = "tabPage1";
             this.tabPage1.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.tabPage1.Size = new System.Drawing.Size(967, 503);
             this.tabPage1.TabIndex = 1;
-            this.tabPage1.Text = "Shipment Info";
+            this.tabPage1.Text = "Order Info";
             this.tabPage1.UseVisualStyleBackColor = true;
-            // 
-            // progressBar1
-            // 
-            this.progressBar1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(153)))), ((int)(((byte)(0)))));
-            this.progressBar1.Location = new System.Drawing.Point(213, 310);
-            this.progressBar1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.progressBar1.Name = "progressBar1";
-            this.progressBar1.Size = new System.Drawing.Size(577, 28);
-            this.progressBar1.TabIndex = 0;
             // 
             // RefreshLabel
             // 
@@ -454,6 +445,17 @@ namespace AmazoomTrial
             this.RefreshLabel.TabIndex = 30;
             this.RefreshLabel.Text = "Refresh";
             this.RefreshLabel.Click += new System.EventHandler(this.RefreshLabel_Click);
+            // 
+            // flowLayoutPanel1
+            // 
+            this.flowLayoutPanel1.AutoScroll = true;
+            this.flowLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.flowLayoutPanel1.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.flowLayoutPanel1.Location = new System.Drawing.Point(3, 2);
+            this.flowLayoutPanel1.Name = "flowLayoutPanel1";
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(961, 499);
+            this.flowLayoutPanel1.TabIndex = 0;
+            this.flowLayoutPanel1.WrapContents = false;
             // 
             // Amazoom
             // 
@@ -509,8 +511,8 @@ namespace AmazoomTrial
         private System.Windows.Forms.TabControl TabControl;
         private System.Windows.Forms.TabPage tabPage2;
         private System.Windows.Forms.TabPage tabPage1;
-        private System.Windows.Forms.ProgressBar progressBar1;
         private System.Windows.Forms.Label RefreshLabel;
+        private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
     }
 }
 
