@@ -12,8 +12,9 @@
 ##### SQL Server Manager : https://docs.microsoft.com/en-us/sql/ssms/release-notes-ssms?view=sql-server-ver15#1791
 ##### SQL Server: https://go.microsoft.com/fwlink/?linkid=866662
 ##### Start server with server name: localhost
-##### Import ItemInventory.csv to server as table
+##### create database by running SQLQuery2.sql line 1 
+##### Import ItemInventory.csv to server as table, name table as ItemInventory
 ###### Ensure that datatype of Itemname is varchar(50)
-##### Run SqlQuery2.Sql
-###### after run once run the "insert into WarehouseData values (10,10,192,1);" command one more time
+##### Run rest of SqlQuery2.Sql (all commands after line 1)
+###### Make sure there are 2 entries in WarehouseData (warehouseID = 0 and warehouseID = 1)
 ##### Run Program.cs
